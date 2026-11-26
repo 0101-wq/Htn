@@ -279,6 +279,44 @@ input.bpin.bad{border-color:var(--crit)}
 .segsel.col label:first-child{border-top:0}
 .segsel.is-disabled{opacity:.6;pointer-events:none}
 .field.wide{grid-column:1/-1}
+
+/* --- v9: source marker (i) and source sheet --- */
+.srcbtn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin-block:-12px;margin-inline:-6px -12px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);vertical-align:middle;-webkit-tap-highlight-color:transparent}
+.srcbtn i{display:block;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;font:700 12px/17px var(--f-mono);font-style:normal;text-align:center}
+.srcbtn.ext{color:var(--info)}
+@media (hover:hover){.srcbtn:hover i{background:var(--sunk)}}
+.srcbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+.card.bl dd p{display:flex;gap:8px;align-items:flex-start}
+.rule .src{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dnote .srcbtn{margin-inline:0 -12px}
+html:has(dialog.srcdlg[open]){overflow:hidden}
+dialog.srcdlg{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:min(86vh,760px);margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--surface);color:var(--fg);box-shadow:0 -8px 32px rgba(0,0,0,.28);overflow:auto;overscroll-behavior:contain}
+dialog.srcdlg::backdrop{background:rgba(10,15,13,.5)}
+@media (min-width:700px){dialog.srcdlg{margin:auto;border-radius:16px}}
+.sd-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+[dir=rtl] .sd-head{padding:6px 16px 6px 8px}
+.sd-head h2{margin:0;font-family:var(--f-display);font-size:17px}
+.sd-x{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:18px;line-height:1}
+.sd-body{padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.sd-item{margin:0;font-weight:600}
+.sd-raw{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
+.sd-src{border:1px solid var(--line);border-radius:10px;padding:10px 12px 4px;background:var(--bg)}
+.sd-src.ext{background:var(--info-soft)}
+.sd-src h3{margin:0 0 6px;font-family:var(--f-display);font-size:14.5px}
+.sd-src.ext h3{color:var(--info)}
+.sd-pages{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.sd-pages li{display:flex;flex-wrap:wrap;gap:2px 8px}
+.sd-pages b{font-weight:600;white-space:nowrap}
+.sd-title{margin:0 0 2px;font-size:13.5px;font-weight:600;text-align:start}
+.sd-cite{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.sd-note{margin:0 0 6px;font-size:13.5px}
+.sd-links{margin:0;display:flex;flex-wrap:wrap;gap:0 16px}
+.sd-links a,.linkish{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+ul.biblio{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.biblio li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 0;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+ul.biblio li b{font-size:14px}
+ul.biblio li span{color:var(--muted)}
+ul.biblio li a{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
 </style>
 
 <!-- PWA: added by build_pwa.py -->
@@ -575,6 +613,9 @@ input.bpin.bad{border-color:var(--crit)}
     <h2 id="rules-h">הכללים שהכלי מפעיל</h2>
     <p class="sub">ההחלטות שאושרו בבניית הכלי. כשההנחיה סותרת את עצמה, כתוב מה נבחר ולמה.</p>
     <div class="rulegrid" id="rulegrid"></div>
+    <h2 style="margin-top:24px">מקורות</h2>
+    <p class="sub">הקישורים נבדקו בנובמבר 2026. מספרי העמודים בכלי מפנים לספר ההנחיות המודפס.</p>
+    <ul class="biblio" id="biblio"></ul>
     <h2 style="margin-top:24px">דוגמאות לבדיקה</h2>
     <p class="sub">טוענות נתוני דוגמה לטופס ומחליפות את מה שהוזן.</p>
     <div class="samples">
@@ -587,10 +628,11 @@ input.bpin.bad{border-color:var(--crit)}
     </div>
   </section>
 
-  <footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל - אבחנה, טיפול ואיזון״, מהדורה שנייה (2026), ההסתדרות הרפואית בישראל. מספרי העמודים מפנים לספר ההנחיות. סימון כחול = מקור שאינו ההנחיה הישראלית. הכלי לא שומר נתונים.</footer>
+  <footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל - אבחנה, טיפול ואיזון״, מהדורה שנייה (2026), ההסתדרות הרפואית בישראל. מספרי העמודים מפנים לספר ההנחיות. סימון i ליד המלצה פותח את המקור: פרק, עמוד וקישור. כחול = מקור שאינו ההנחיה הישראלית. הכלי לא שומר נתונים.</footer>
 </div>
 <div class="mbar"><button type="button" id="mgo"><span class="mtxt" id="mtxt"></span><span class="chip c-crit" id="mwarn" hidden></span><span class="go">להמלצה ‹</span></button></div>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<dialog id="srcdlg" class="srcdlg" aria-labelledby="srcdlg-h"><div class="sd-head"><h2 id="srcdlg-h">מקור</h2><button type="button" class="sd-x" data-close-src aria-label="סגירה">✕</button></div><div id="srcdlg-body" class="sd-body"></div></dialog>
 
 <script>
 (function(){
@@ -1543,13 +1585,130 @@ function followTreated(x,changed){
 }
 function finishTreated(x,label){ x.O.mbar=x.c.l+' · '+label; }
 
+/* ---------- v9: source marker (i) and source sheet ----------
+   Every link below was checked in November 2026. Page numbers in the tool refer to the printed book;
+   chapters come from the book's table of contents. */
+const GL={
+  name:'יתר לחץ דם בישראל - אבחנה, טיפול ואיזון',
+  ed:'מהדורה שנייה, יוני 2026. ההסתדרות הרפואית בישראל, המכון לאיכות ברפואה, החברה ליתר לחץ דם.',
+  pdf:'https://www.ish.org.il/images/hbp-guidelines2026.pdf',
+  home:'https://www.ish.org.il/clinical-guidelines/guidelines2026/'
+};
+const CHAP=[[1,5,'יתר לחץ דם: הגדרה, אבחנה וצורות מדידה'],[2,14,'ניהול חולה עם יל״ד ראשוני ושניוני'],[3,20,'נזק לאיברי מטרה: כליות ועיניים'],
+ [4,26,'אורחות חיים ופעילות גופנית'],[5,40,'תזונה ולחץ דם'],[6,49,'מתי להתחיל טיפול תרופתי ומהם יעדי הטיפול'],[7,54,'טיפול ביל״ד: מפתוגנזה לפרמקולוגיה'],
+ [8,61,'טיפול פרמקולוגי לאיזון יל״ד'],[9,82,'יל״ד עמיד ויל״ד עיקש (רפרקטורי)'],[10,86,'מעקב אחר חולה עם יל״ד מטופל'],[11,91,'טיפול ביל״ד באוכלוסייה מבוגרת'],
+ [12,101,'יל״ד בילדים ובצעירים'],[13,138,'יל״ד במבוגרים עם מחלת כליות כרונית'],[14,148,'יל״ד במטופלי דיאליזה ובמושתלי כליה'],[15,153,'יל״ד בשל מחלה בעורקי הכליות'],
+ [16,159,'יל״ד אנדוקריני'],[17,168,'היפראלדוסטרוניזם ראשוני'],[18,175,'תרופות הגורמות ליל״ד'],[19,183,'יל״ד בבית החולים ובמצבי חירום'],[20,197,'יל״ד בסוכרת'],
+ [21,207,'מחלת ההשמנה ולחץ הדם'],[22,214,'לחץ דם והמוח'],[23,218,'יל״ד, הלב וכלי הדם'],[24,228,'השפעות סביבתיות ותעסוקתיות'],[25,236,'טכנולוגיות חדשות'],
+ [26,245,'יל״ד בהריון'],[27,252,'יל״ד בנשים'],[28,255,'יל״ד ומחלות ממאירות'],[29,263,'עקה, חרדה ויל״ד'],[30,277,'תת לחץ דם']];
+const XSRC={
+ esh23:{tag:'ESH 2023',title:'2023 ESH Guidelines for the management of arterial hypertension',cite:'Mancia G, et al. J Hypertens 2023;41(12):1874-2071',url:'https://doi.org/10.1097/HJH.0000000000003480'},
+ esc24:{tag:'ESC 2024',title:'2024 ESC Guidelines for the management of elevated blood pressure and hypertension',cite:'McEvoy JW, et al. Eur Heart J 2024;45(38):3912-4018',url:'https://doi.org/10.1093/eurheartj/ehae178'},
+ kdigo24:{tag:'KDIGO 2024',title:'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease',cite:'Kidney Int 2024;105(4S):S117-S314',url:'https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf'},
+ ada24:{tag:'ADA 2024',title:'11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes—2024',cite:'Diabetes Care 2024;47(Suppl 1):S219-S230',url:'https://doi.org/10.2337/dc24-S011'},
+ afp23:{tag:'AFP 2023',title:'Hypertension in Adults: Initial Evaluation and Management',cite:'Clarke SL. Am Fam Physician 2023;108(4):352-359',url:'https://www.aafp.org/pubs/afp/issues/2023/1000/hypertension-adults.html'},
+ lactmed:{tag:'LactMed',title:'Drugs and Lactation Database (LactMed): Hydrochlorothiazide',cite:'NLM / NICHD, revised September 2025',url:'https://www.ncbi.nlm.nih.gov/books/NBK500965/'},
+ kerendia:{tag:'עלון Kerendia',title:'Kerendia (finerenone): Summary of Product Characteristics',cite:'EMA, EPAR: Summary of Product Characteristics',url:'https://www.ema.europa.eu/en/medicines/human/EPAR/kerendia'}
+};
+// name in the tool's reference text -> source ids (longest first)
+const XKEYS=[['ADA/KDIGO 2024',['kdigo24','ada24']],['KDIGO 2024',['kdigo24']],['ESC 2024',['esc24']],['ESH 2023',['esh23']],['AFP 2023',['afp23']],['LactMed',['lactmed']]];
+const XLBL=[
+ ['ההנחיה לא מפרטת','ההנחיה הישראלית לא מתייחסת למצב הזה במפורש.'],
+ ['פרקטיקה מקובלת','נוהג קליני מקובל, בלי מקור ספציפי.'],
+ ['נכתב לאשפוז','הקטע בהנחיה נכתב לטיפול באשפוז. הכלי מיישם אותו גם במרפאה.'],
+ ['החלטה','כלל שנקבע בבניית הכלי: כשההנחיה לא מפרטת, כשפרקים בה לא עקביים, או לפי בחירה קלינית מפורשת. אינו ציטוט מההנחיה.'],
+ ['הערכה','השלמה של הכלי למצב שההנחיה לא מפרטת. שיקול קליני, לא כלל מההנחיה.']
+];
+// what the external source says, shown only when it matches the item (each line checked against the source)
+const XNOTE=[
+ ['esh23',/./,'טבלה 15: ברדיקרדיה (דופק מתחת ל-60) היא התווית נגד מחייבת ל-BB ול-NDHP.'],
+ ['esc24',/3 חודשי אורח חיים|"מיד"/,'Elevated BP עם סיכון CV גבוה: קודם אורח חיים, ואם אחרי 3 חודשים ל״ד עדיין 130/80 ומעלה, טיפול תרופתי.'],
+ ['esc24',/^מונותרפיה|מגיל 85|שבריריות/,'מונותרפיה התחלתית היא אפשרות מגיל 85, בשבריריות בינונית עד קשה, בתת ל״ד תנוחתי תסמיני, וב-Elevated BP (130-139/80-89) עם סיכון גבוה.'],
+ ['esc24',/^משתן לולאה/,'סעיף 9.13.3: ב-eGFR מתחת ל-30 נדרש משתן לולאה במינון מותאם כדי להגדיר יל״ד עמיד. בכלי הסף הוא 45 (החלטה).'],
+ ['esc24',/ספירונולקטון|תרופה רביעית/,'סעיף 9.13.3: ספירונולקטון רק ב-eGFR 30 ומעלה ו-K עד 4.5. MRA סטרואידלי הוא התווית נגד ב-eGFR מתחת ל-30. ביל״ד עמיד: ספירונולקטון, אחריו BB, ואחר כך תרופות נוספות כמו חוסם אלפא.'],
+ ['esc24',/SCORE2|הערכת סיכון|גבוה אוטומטית/,'סיכון CV גבוה: מצבים בסיכון גבוה, או סיכון ל-10 שנים של 10% ומעלה.'],
+ ['kdigo24',/SGLT2i/,'המלצות 3.7.1-3.7.3: SGLT2i ב-eGFR 20 ומעלה (סוכרת סוג 2 עם CKD; CKD עם ACR 200 ומעלה או אי-ספיקת לב; eGFR 20-45 גם עם ACR נמוך יותר). אפשר להמשיך מתחת ל-20 עד דיאליזה או השתלה.'],
+ ['kdigo24',/finerenone|קרנדיה/,'המלצה 3.8.1: nsMRA בסוכרת סוג 2 עם eGFR מעל 25, K תקין ואלבומינוריה (מעל 30 מ״ג/ג׳) למרות RASi במינון מרבי נסבל.'],
+ ['ada24',/finerenone|קרנדיה/,'המלצה 11.5c: להפחתת סיכון CV בסוכרת סוג 2 עם CKD, לשקול nsMRA ב-eGFR 25 ומעלה.'],
+ ['afp23',/./,'אבחנה לפי ממוצע של 3 ביקורים או יותר, אלא אם ל״ד מעל 180/110, או מעל 160/100 עם עדות לנזק לאיברי מטרה.'],
+ ['lactmed',/./,'הידרוכלורותיאזיד עד 50 מ״ג ליום מקובל בהנקה. דיורזה חזקה במינון גבוה עלולה להפחית את ייצור החלב.'],
+ ['kerendia',/./,'התחלה ב-K עד 4.8 (4.8-5.0: לשקול עם ניטור K; מעל 5.0: לא להתחיל). מינון התחלה 10 מ״ג ב-eGFR 25-59, 20 מ״ג ב-eGFR 60 ומעלה, לא מתחת ל-25. K ו-eGFR אחרי 4 שבועות.']
+];
+const EXT_RE=/ESC 2024|ESH 2023|KDIGO|ADA\/|AFP 2023|LactMed/;
+const isExtRef=(r,ext)=>!!ext||EXT_RE.test(String(r||''));
+function chapterOf(p){let c=null;for(const x of CHAP){if(x[1]<=p)c=x;else break;}return c;}
+function parseRef(r){
+  const o={pages:[],chapters:[],ext:[],labels:[]};
+  let s=String(r||'');
+  XKEYS.forEach(([k,ids])=>{if(s.includes(k)){ids.forEach(id=>{if(!o.ext.includes(id))o.ext.push(id);});s=s.split(k).join(' ');}});
+  XLBL.forEach(([k])=>{if(s.includes(k)){o.labels.push(k);s=s.split(k).join(' ');}});
+  s=s.replace(/פרק(?:ים)?\s+((?:\d+\s*,\s*)*\d+)/g,(m,list)=>{list.split(',').forEach(n=>{n=+n;if(!o.chapters.includes(n))o.chapters.push(n);});return ' ';});
+  (s.match(/\d+(?:-\d+)?/g)||[]).forEach(p=>{if(!o.pages.includes(p))o.pages.push(p);});
+  return o;
+}
+function chapterGroups(o){
+  const g=new Map();
+  const add=(n,page)=>{const c=CHAP[n-1];if(!c)return;if(!g.has(n))g.set(n,{n,title:c[2],pages:[]});if(page)g.get(n).pages.push(page);};
+  o.chapters.forEach(n=>add(n,null));
+  o.pages.forEach(p=>{const c=chapterOf(parseInt(p,10));if(c)add(c[0],p);});
+  return [...g.values()].map(x=>(x.pages.sort((a,b)=>parseInt(a,10)-parseInt(b,10)),x)).sort((a,b)=>a.n-b.n);
+}
+const lnk=(href,txt)=>'<a href="'+href+'" target="_blank" rel="noopener">'+esc(txt)+'</a>';
+function srcHTML(t,r){
+  const o=parseRef(r);
+  // finerenone dose and potassium details come from the product label, so the label is shown with the guideline sources
+  if((o.ext.includes('kdigo24')||o.ext.includes('ada24'))&&/finerenone/.test(t)&&/eGFR|K /.test(t)) o.ext.push('kerendia');
+  let h='<p class="sd-item">'+esc(t)+'</p>';
+  if(r) h+='<p class="sd-raw">ההפניה בכלי: <span>'+esc(r)+'</span></p>';
+  const gs=chapterGroups(o);
+  if(gs.length){
+    h+='<section class="sd-src"><h3>ההנחיה הישראלית 2026</h3><ul class="sd-pages">'+gs.map(x=>'<li>'+(x.pages.length?'<b>עמ׳ '+esc(x.pages.join(', '))+'</b>':'')+'<span>פרק '+x.n+': '+esc(x.title)+'</span></li>').join('')+'</ul>'+
+      '<p class="sd-cite">'+esc(GL.name)+'. '+esc(GL.ed)+' העמודים לפי הספר המודפס.</p>'+
+      '<p class="sd-links">'+lnk(GL.pdf,'ספר ההנחיות (PDF)')+lnk(GL.home,'באתר החברה ליתר לחץ דם')+'</p></section>';
+  }
+  o.ext.forEach(id=>{
+    const X=XSRC[id]; if(!X) return;
+    const notes=XNOTE.filter(n=>n[0]===id&&n[1].test(t)).map(n=>n[2]);
+    h+='<section class="sd-src ext"><h3>'+esc(X.tag)+'</h3><p class="sd-title" dir="ltr">'+esc(X.title)+'</p><p class="sd-cite" dir="ltr">'+esc(X.cite)+'</p>'+
+      notes.map(n=>'<p class="sd-note">'+esc(n)+'</p>').join('')+'<p class="sd-links">'+lnk(X.url,'פתיחת המקור')+'</p></section>';
+  });
+  o.labels.forEach(k=>{
+    const L=XLBL.find(x=>x[0]===k);
+    h+='<section class="sd-src lbl"><h3>'+esc(k)+'</h3><p class="sd-note">'+esc(L[1])+'</p>'+(k==='החלטה'?'<p class="sd-links"><button type="button" class="linkish" data-goto-rules>לכללים ולהחלטות</button></p>':'')+'</section>';
+  });
+  return h;
+}
+let SREG=[];   // items of the current render, for the source sheet
+function srcBtn(t,r,ext,key){
+  if(!r) return '';
+  const k=key||('i'+(SREG.push({t,r})-1));
+  return '<button type="button" class="srcbtn'+(isExtRef(r,ext)?' ext':'')+'" data-src="'+k+'" aria-label="מקור ההמלצה" title="מקור"><i aria-hidden="true">i</i></button>';
+}
+function openSrc(key){
+  let it=null;
+  if(/^i\d+$/.test(key)) it=SREG[+key.slice(1)];
+  else if(/^r\d+$/.test(key)){const R=RULES[+key.slice(1)];if(R)it={t:R[0]+': '+R[1],r:R[2]};}
+  else if(key.indexOf('d:')===0){const D=DRUGS[key.slice(2)];if(D)it={t:D.label+': '+D.note,r:P(D.ref)};}
+  if(!it) return;
+  $('srcdlg-body').innerHTML=srcHTML(it.t,it.r);
+  const d=$('srcdlg');
+  if(typeof d.showModal==='function'){if(!d.open)d.showModal();}else d.setAttribute('open','');
+  d.scrollTop=0;
+}
+function closeSrc(){const d=$('srcdlg');if(typeof d.close==='function')d.close();else d.removeAttribute('open');}
+function biblioHTML(){
+  const rows=[['ההנחיה הישראלית 2026',GL.name+'. '+GL.ed,GL.pdf,'ספר ההנחיות (PDF)']]
+    .concat(['esh23','esc24','kdigo24','ada24','afp23','lactmed','kerendia'].map(id=>{const X=XSRC[id];return [X.tag,X.title+'. '+X.cite,X.url,'פתיחה'];}));
+  return rows.map(r=>'<li><b>'+esc(r[0])+'</b><span'+(/[א-ת]/.test(r[1])?'':' dir="ltr"')+'>'+esc(r[1])+'</span>'+lnk(r[2],r[3])+'</li>').join('');
+}
+
 /* ---------- render ---------- */
 let showRefs=false, settled=null, settleT=null;
 const openCards=new Set(['alerts']), openCats=new Set();
 function li(i){
   const chg=settled&&!settled.has(i.t);
   const cls=[i.l?'l-'+i.l:'',chg?'chg':''].filter(Boolean).join(' ');
-  return '<li'+(cls?' class="'+cls+'"':'')+'><span class="mk" aria-hidden="true"></span><span class="tx">'+esc(i.t)+(i.r?' <span class="ref'+(i.ext?' ext':'')+'">'+esc(i.r)+'</span>':'')+'</span></li>';
+  return '<li'+(cls?' class="'+cls+'"':'')+'><span class="mk" aria-hidden="true"></span><span class="tx">'+esc(i.t)+(i.r?' <span class="ref'+(isExtRef(i.r,i.ext)?' ext':'')+'">'+esc(i.r)+'</span>':'')+'</span>'+srcBtn(i.t,i.r,i.ext)+'</li>';
 }
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 function card(key,title,items,extra){
@@ -1569,7 +1728,7 @@ function drugHTML(keys,lowEnd){
     const D=DRUGS[k]; if(!D) return;
     h+='<details class="dg"><summary>'+esc(D.label)+' <span class="ref">'+P(D.ref)+'</span></summary><div class="dlist">'+
       D.items.map(r=>'<div class="ditem"><div class="dmain"><span class="dname">'+esc(r[0])+'</span><span class="dheb">'+esc(r[1])+'</span><div class="dbrand">'+esc(r[2])+'</div></div><div class="dspecs"><span class="dtag">טבליות: <b>'+esc(r[3])+'</b> מ״ג</span><span class="dtag d-range'+(lowEnd?' lowend':'')+'">טווח: <b>'+esc(r[4])+'</b> מ״ג/יום</span><span class="dtag"><b>'+esc(r[5])+'</b>/יום</span></div></div>').join('')+
-      '</div><div class="dnote">'+esc(D.note)+(lowEnd?' <b class="lowend">להתחיל בקצה התחתון של הטווח.</b>':'')+'</div></details>';
+      '</div><div class="dnote">'+esc(D.note)+(lowEnd?' <b class="lowend">להתחיל בקצה התחתון של הטווח.</b>':'')+' '+srcBtn(D.label,P(D.ref),false,'d:'+k)+'</div></details>';
   });
   return h+'<p class="dnote" style="padding:0">† לא רשום במאגר התרופות, יבוא בתקנה 29ג. טווחים מטבלה 3; ההנחיה לא נותנת מינון התחלה.</p></div>';
 }
@@ -1600,9 +1759,10 @@ function bottomLine(O){
   const rows=[['מה עכשיו',keys(O.decision,2)],['טיפול',O.plan.filter(i=>i.l==='key').slice(0,2)],['יעד',keys(O.target,1)],['מעקב',keys(O.follow,1)]].filter(r=>r[1].length);
   return {warn,rows};
 }
-function plain(i){const chg=settled&&!settled.has(i.t);return '<p'+(chg?' class="chg"':'')+'>'+esc(i.t)+(i.r?' <span class="ref'+(i.ext?' ext':'')+'">'+esc(i.r)+'</span>':'')+'</p>';}
+function plain(i){const chg=settled&&!settled.has(i.t);return '<p'+(chg?' class="chg"':'')+'><span class="tx">'+esc(i.t)+(i.r?' <span class="ref'+(isExtRef(i.r,i.ext)?' ext':'')+'">'+esc(i.r)+'</span>':'')+'</span>'+srcBtn(i.t,i.r,i.ext)+'</p>';}
 function render(){ renderCore(); syncSegs(); }   // v5: keep the segmented buttons in step with the selects
 function renderCore(){
+  SREG=[];   // v9
   const S=readForm();
   const [os,od]=[S.sbp,S.dbp];
   const pregShown=S.sex==='f'&&!(S.age>55);
@@ -1723,7 +1883,8 @@ const RULES=[
  ['מינונים','טווחים מטבלה 3. קצה תחתון מגיל 80, בשבריריות, ב-CKD ובשילוב ראשוני.','החלטה; '+P('72-76')],
  ['מחוץ להיקף','ילדים, דיאליזה והשתלה, טיפול באשפוז.','פרקים 12, 14, 19']
 ];
-$('rulegrid').innerHTML=RULES.map(r=>'<div class="rule"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p><div class="src">'+esc(r[2])+'</div></div>').join('');
+$('rulegrid').innerHTML=RULES.map((r,n)=>'<div class="rule"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p><div class="src"><span>'+esc(r[2])+'</span>'+srcBtn(r[0],r[2],false,'r'+n)+'</div></div>').join('');
+$('biblio').innerHTML=biblioHTML();   // v9
 
 /* ---------- samples, tabs, events ---------- */
 const SAMPLES={
@@ -1747,6 +1908,10 @@ document.addEventListener('click',e=>{
     $('share-menu').hidden=true;
     $('share-btn').setAttribute('aria-expanded','false');
   }
+  const sb=e.target.closest('.srcbtn');   // v9: source sheet
+  if(sb){e.preventDefault();openSrc(sb.dataset.src);return;}
+  if(e.target.closest('[data-close-src]')){closeSrc();return;}
+  if(e.target.closest('[data-goto-rules]')){closeSrc();setView('rules');return;}
   const s=e.target.closest('[data-sample]');
   if(s){load(s.dataset.sample);setView('form');return;}
   const cb=e.target.closest('.cat-btn[data-cat]');
@@ -1772,6 +1937,11 @@ $('clear').addEventListener('click',()=>{
   }
 });
 $('mgo').addEventListener('click',()=>setView('result'));
+$('srcdlg').addEventListener('click',e=>{   // v9: a tap outside the sheet closes it
+  const d=e.currentTarget; if(e.target!==d) return;
+  const b=d.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) closeSrc();
+});
 $('f').addEventListener('input',e=>{
   const el=e.target;
   if(el.classList&&el.classList.contains('bpin')&&e.inputType&&e.inputType.indexOf('insert')===0&&/^\d+$/.test(el.value)){
@@ -1874,6 +2044,8 @@ function getCleanHTML(){
   const rg=clone.querySelector('#rulegrid'); if(rg) rg.innerHTML='';
   const sm=clone.querySelector('#share-menu'); if(sm) sm.setAttribute('hidden','');
   const tst=clone.querySelector('#toast'); if(tst) tst.setAttribute('hidden','');
+  const dl=clone.querySelector('#srcdlg'); if(dl){dl.removeAttribute('open');const b=dl.querySelector('#srcdlg-body');if(b)b.innerHTML='';}   // v9
+  const bb=clone.querySelector('#biblio'); if(bb) bb.innerHTML='';
   return '<!doctype html>\n'+clone.outerHTML;
 }
 if(location.protocol==='http:'||location.protocol==='https:') $('sh-link').hidden=false;
@@ -1939,7 +2111,7 @@ document.querySelectorAll('.segsel[data-for]').forEach(g=>{
   g.addEventListener('change',pickSeg);
 });
 
-window.__htn={evaluate,category,parseBP};
+window.__htn={evaluate,category,parseBP,parseRef,chapterGroups,srcHTML,isExtRef};
 setView('form');
 if(!loadStateFromHash()) writeForm({mode:'new'});
 render();
