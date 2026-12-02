@@ -540,10 +540,11 @@ ul.biblio li a{align-self:flex-start;display:inline-flex;align-items:center;min-
               <label><input type="checkbox" id="asthma">אסתמה</label>
               <label><input type="checkbox" id="gout">שגדון פעיל בלי טיפול</label>
               <label><input type="checkbox" id="angio">אנגיואדמה בעבר מ-ACEi</label>
-              <label><input type="checkbox" id="ras">היצרות דו״צ של עורקי הכליה</label>
+              <label><input type="checkbox" id="ras">היצרות דו״צ של עורקי הכליה או בכליה יחידה</label>
               <label><input type="checkbox" id="retino">רטינופתיה היפרטנסיבית</label>
               <label><input type="checkbox" id="sudden">הופעה פתאומית או החמרה של יל״ד מאוזן</label>
             </div>
+            <p class="hint" id="ras-hint" style="margin:8px 0 0">היצרות חד-צדדית עם כליה שנייה: לא לסמן, ACEi/ARB מותרים. אזהרה: ההיצרות עלולה להתקדם לדו״צ (החלטה). קריאטינין ו-K שבוע עד שבועיים אחרי התחלה או העלאת מינון (עמ׳ 157). עליית קריאטינין מעל 30%: להפסיק ולשלול היצרות דו״צ (עמ׳ 71).</p>
           </div>
         </div>
         <div class="grid" style="margin-top:12px">
@@ -614,7 +615,7 @@ ul.biblio li a{align-self:flex-start;display:inline-flex;align-items:center;min-
     <p class="sub">ההחלטות שאושרו בבניית הכלי. כשההנחיה סותרת את עצמה, כתוב מה נבחר ולמה.</p>
     <div class="rulegrid" id="rulegrid"></div>
     <h2 style="margin-top:24px">מקורות</h2>
-    <p class="sub">הקישורים נבדקו בנובמבר 2026. מספרי העמודים בכלי מפנים לספר ההנחיות המודפס.</p>
+    <p class="sub">הקישורים נבדקו בנובמבר ובדצמבר 2026. מספרי העמודים בכלי מפנים לספר ההנחיות המודפס.</p>
     <ul class="biblio" id="biblio"></ul>
     <h2 style="margin-top:24px">דוגמאות לבדיקה</h2>
     <p class="sub">טוענות נתוני דוגמה לטופס ומחליפות את מה שהוזן.</p>
@@ -937,7 +938,7 @@ function comboAlerts(x){
   if(S.t_acei&&S.t_arb&&!stopAll) it(O.plan,'ACEi ו-ARB יחד: שילוב אסור. להשאיר '+(S.angio?'ARB בלבד.':'אחד מהם.'),P(65),'crit');
   if(S.t_acei&&S.angio&&!stopAll) it(O.plan,'אנגיואדמה מ-ACEi בעבר ומקבל ACEi: להפסיק. ARB רק 6 שבועות אחרי.',P(71),'crit');
   if(S.t_bb&&S.t_ndhp) it(O.plan,'BB עם NDHP: שילוב לא מומלץ (ברדיקרדיה).',P(65),'crit');
-  if((S.t_acei||S.t_arb)&&S.ras&&!stopAll) it(O.plan,'היצרות דו״צ ומקבל ACEi/ARB: מעקב קריאטינין ו-K. עלייה של יותר מ-30%: להפסיק.',P('71-72'),'warn');
+  if((S.t_acei||S.t_arb)&&S.ras&&!stopAll) it(O.plan,'היצרות דו״צ או בכליה יחידה ומקבל ACEi/ARB: מעקב קריאטינין ו-K. עלייה של יותר מ-30%: להפסיק.',P('71-72')+'; עלון Ramipril','warn');
   if(S.t_thz&&S.na!=null&&S.na<135) it(O.plan,'מקבל תיאזיד ו-Na '+S.na+': להפסיק את התיאזיד ולבחור חלופה (משתן לולאה רק באי-ספיקת לב). הגבלת שתייה ומעקב Na ו-K.','החלטה; '+P(71),'crit');
   if((S.t_thz||S.t_loop)&&S.k!=null&&S.k<3.5) it(O.plan,preg==='pregnant'?'מקבלת משתן בהריון ו-K '+S.k+': לתקן אשלגן, ולשקול מעבר לתרופה מקובלת בהריון (לבטלול, ניפדיפין, מתילדופה).':'מקבל משתן ו-K '+S.k+': תזונה עשירה באשלגן, ולשלב '+kFix(x)+'. בהיפוקלמיה חמורה להשהות את המשתן.',preg==='pregnant'?P('71, 251'):P(71),'alert');
   if((S.t_acei||S.t_arb)&&S.k!=null&&S.k>5&&!stopAll) it(O.plan,'מקבל ACEi/ARB ו-K '+S.k+': משתן, דיאטה דלת אשלגן, קושרי אשלגן. היפרקלמיה עיקשת או חמורה: להפסיק. ב-CKD לנסות לאזן את K לפני הפסקה.',P('71, 143'),'alert');
@@ -976,7 +977,7 @@ function postpartumBranch(x){
   it(O.decision,'אחרי לידה: ב-150/100 ומעלה בשתי מדידות בהפרש 4-6 שעות, לשקול טיפול.',P(249),'key');
   it(O.decision,'רעלת יכולה להופיע לראשונה עד 6 שבועות אחרי הלידה, לרוב עם כאב ראש ולא בהכרח עם חלבון בשתן.',P(249),'warn');
   if(S.mode==='treated') comboAlerts(x);
-  if(noACEi) it(O.plan,'הנקה: אמלודיפין, ניפדיפין ומתילדופה נחשבים בטוחים. קפטופריל ואנלפריל לא מתאימים כאן ('+(F.noACE?'אנגיואדמה מ-ACEi':(S.ras?'היצרות דו״צ של עורקי הכליה':'K מעל 5.0'))+').',P('249, 71-72'),'key');
+  if(noACEi) it(O.plan,'הנקה: אמלודיפין, ניפדיפין ומתילדופה נחשבים בטוחים. קפטופריל ואנלפריל לא מתאימים כאן ('+(F.noACE?'אנגיואדמה מ-ACEi':(S.ras?'היצרות דו״צ או בכליה יחידה':'K מעל 5.0'))+').',P('249, 71-72'),'key');
   else{
     it(O.plan,'הנקה: אמלודיפין, ניפדיפין, מתילדופה, קפטופריל ואנלפריל נחשבים בטוחים.',P(249),'key');
     it(O.plan,'אם ניתן ACEi או ARB: להחליף לפני ההיריון הבא.',P(249));
@@ -1173,7 +1174,7 @@ function regimenFlags(x){
     naLow: S.na!=null&&S.na<130&&!S.t_thz            // v7: no new thiazide while Na is below 130
   };
   F.noRAS=F.noRAS||F.kHigh;
-  F.noRASwhy=S.ras?'היצרות דו״צ':(F.kHigh?'K מעל 5.0':'');
+  F.noRASwhy=S.ras?'היצרות דו״צ או בכליה יחידה':(F.kHigh?'K מעל 5.0':'');
   F.naThz=F.naLow&&!F.loopInstead;   // the planned diuretic would be a thiazide
   F.rasTxt=F.noACE?(F.breast?'ARB (בהנקה ההנחיה מפרטת כבטוחים רק את קפטופריל ואנלפריל)':'ARB'):(F.breast?'ACEi (אנלפריל או קפטופריל)':'ACEi או ARB');
   F.rasList=F.noACE?'ARB':'ACEi, ARB';
@@ -1216,7 +1217,7 @@ function initialRegimen(x,act,elevRange,ph){
     return;
   }
   if(F.noRAS){
-    const rr=S.ras?(why||P(65))+', 72':'החלטה; '+P('65, 71');
+    const rr=S.ras?(why||P(65))+', 72; עלון Ramipril':'החלטה; '+P('65, 71');
     if(mono) it(O.plan,'מונותרפיה בלי ACEi/ARB ('+F.noRASwhy+'): CCB (DHP)'+((F.gout||F.naThz)?'':' או '+F.diuTxt)+'.',rr,'key');
     else if(F.naThz) it(O.plan,'בלי ACEi/ARB ('+F.noRASwhy+') ובלי תיאזיד (Na מתחת ל-130): CCB (DHP) לבד עד בירור, ואחר כך להחליט על תרופה שנייה לפי התוצאה. ההנחיה לא מפרטת מצב זה.','הערכה; '+P(65),'key');
     else it(O.plan,'שילוב בלי ACEi/ARB ('+F.noRASwhy+'): CCB (DHP) + '+F.diuTxt+'. שילוב שלא מופיע ברשימת השילובים המועדפים בהנחיה.',rr,'key');
@@ -1299,7 +1300,7 @@ function commonAvoid(x){
   if(S.metsyn) it(O.avoid,'תסמונת מטבולית: BB ותיאזידים פחות מומלצים.',P(70));
   if(S.pad) it(O.avoid,'PAD: זהירות בהורדה מהירה בטרשת חסימתית מתקדמת.',P(223));
   if(S.angio) it(O.avoid,'אנגיואדמה מ-ACEi: לא ACEi. ARB רק 6 שבועות אחרי, ואנגיואדמה נדירה גם בו.',P(71),'warn');
-  if(S.ras) it(O.avoid,'היצרות דו״צ של עורקי הכליה: לא חוסמי RAS (ACEi, ARB). סכנת AKI.','החלטה; '+P(72),'warn');
+  if(S.ras) it(O.avoid,'היצרות דו״צ של עורקי הכליה או בכליה יחידה: לא חוסמי RAS (ACEi, ARB). סכנת AKI.','החלטה; '+P(72)+'; עלון Ramipril','warn');
   if(preg==='nocontra') it(O.avoid,'גיל פוריות בלי אמצעי מניעה: ACEi, ARB ו-MRA אסורים.',P(203),'crit');
   if(old||S.frail||S.dementia) it(O.avoid,'מבוגרים, שבריריים ובדמנציה: חוסמי אלפא (אורתוסטטיזם) ו-BB לא כקו ראשון.',P('63, 93-94'));
   if(S.k!=null&&S.k>5) it(O.avoid,'K מעל 5: להימנע מ-MRA.',P(63),'alert');
@@ -1492,7 +1493,7 @@ function escalate(x,status){
       const {opt,cards,no}=thirdOptions(x,false);
       it(O.plan,'CCB + משתן, ו-ACEi/ARB לא אפשריים ('+F.noRASwhy+'). ההנחיה לא מפרטת תרופה שלישית במצב זה. '+(opt.length?'אפשרויות: '+opt.join(', ')+'.':'אין אפשרות מתאימה מהרשימה.'),'הערכה; '+P(84),'key');
       if(no.length) it(O.plan,'לא מוצע כאן: '+no.join(', ')+'.','החלטה; '+P('63, 70, 74, 83'));
-      if(S.ras) it(O.plan,'היצרות דו״צ עם יל״ד עמיד או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה.',P(157));
+      if(S.ras) it(O.plan,'היצרות דו״צ או בכליה יחידה, עם יל״ד עמיד או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה.',P(157));
       O.drugs=cards; tail(); return;
     }
     if(ras&&ccb&&F.naThz){   // v7 (Nov 2026 decision): Na below 130, no thiazide as the third drug
@@ -1606,10 +1607,11 @@ const XSRC={
  ada24:{tag:'ADA 2024',title:'11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes—2024',cite:'Diabetes Care 2024;47(Suppl 1):S219-S230',url:'https://doi.org/10.2337/dc24-S011'},
  afp23:{tag:'AFP 2023',title:'Hypertension in Adults: Initial Evaluation and Management',cite:'Clarke SL. Am Fam Physician 2023;108(4):352-359',url:'https://www.aafp.org/pubs/afp/issues/2023/1000/hypertension-adults.html'},
  lactmed:{tag:'LactMed',title:'Drugs and Lactation Database (LactMed): Hydrochlorothiazide',cite:'NLM / NICHD, revised September 2025',url:'https://www.ncbi.nlm.nih.gov/books/NBK500965/'},
+ ramipril:{tag:'עלון Ramipril',title:'Ramipril 10 mg tablets: Summary of Product Characteristics',cite:'emc (medicines.org.uk), last updated 9 January 2025',url:'https://www.medicines.org.uk/emc/product/10157/smpc'},
  kerendia:{tag:'עלון Kerendia',title:'Kerendia (finerenone): Summary of Product Characteristics',cite:'EMA, EPAR: Summary of Product Characteristics',url:'https://www.ema.europa.eu/en/medicines/human/EPAR/kerendia'}
 };
 // name in the tool's reference text -> source ids (longest first)
-const XKEYS=[['ADA/KDIGO 2024',['kdigo24','ada24']],['KDIGO 2024',['kdigo24']],['ESC 2024',['esc24']],['ESH 2023',['esh23']],['AFP 2023',['afp23']],['LactMed',['lactmed']]];
+const XKEYS=[['ADA/KDIGO 2024',['kdigo24','ada24']],['KDIGO 2024',['kdigo24']],['ESC 2024',['esc24']],['ESH 2023',['esh23']],['AFP 2023',['afp23']],['LactMed',['lactmed']],['עלון Ramipril',['ramipril']]];
 const XLBL=[
  ['ההנחיה לא מפרטת','ההנחיה הישראלית לא מתייחסת למצב הזה במפורש.'],
  ['פרקטיקה מקובלת','נוהג קליני מקובל, בלי מקור ספציפי.'],
@@ -1630,10 +1632,11 @@ const XNOTE=[
  ['ada24',/finerenone|קרנדיה/,'המלצה 11.5c: להפחתת סיכון CV בסוכרת סוג 2 עם CKD, לשקול nsMRA ב-eGFR 25 ומעלה.'],
  ['afp23',/./,'אבחנה לפי ממוצע של 3 ביקורים או יותר, אלא אם ל״ד מעל 180/110, או מעל 160/100 עם עדות לנזק לאיברי מטרה.'],
  ['lactmed',/./,'הידרוכלורותיאזיד עד 50 מ״ג ליום מקובל בהנקה. דיורזה חזקה במינון גבוה עלולה להפחית את ייצור החלב.'],
+ ['ramipril',/./,'סעיף 4.3: התווית נגד בהיצרות משמעותית דו״צ של עורקי הכליה, או בהיצרות עורק הכליה בכליה יחידה מתפקדת. סעיף 4.4: היצרות חד-צדדית עם כליה שנייה מתפקדת אינה התווית נגד, אבל נמנית בין המצבים שבהם נדרש מעקב רפואי.'],
  ['kerendia',/MRA סטרואידלי/,'סעיפים 4.4-4.5: אין לתת יחד עם MRA אחר (ספירונולקטון, אפלרנון) או עם משתן חוסך אשלגן (אמילוריד, טריאמטרן).'],
  ['kerendia',/eGFR|K /,'התחלה ב-K עד 4.8 (4.8-5.0: לשקול עם ניטור K; מעל 5.0: לא להתחיל). מינון התחלה 10 מ״ג ב-eGFR 25-59, 20 מ״ג ב-eGFR 60 ומעלה, לא מתחת ל-25. K ו-eGFR אחרי 4 שבועות.']
 ];
-const EXT_RE=/ESC 2024|ESH 2023|KDIGO|ADA\/|AFP 2023|LactMed/;
+const EXT_RE=/ESC 2024|ESH 2023|KDIGO|ADA\/|AFP 2023|LactMed|עלון Ramipril/;
 const isExtRef=(r,ext)=>!!ext||EXT_RE.test(String(r||''));
 function chapterOf(p){let c=null;for(const x of CHAP){if(x[1]<=p)c=x;else break;}return c;}
 function parseRef(r){
@@ -1697,7 +1700,7 @@ function openSrc(key){
 function closeSrc(){const d=$('srcdlg');if(typeof d.close==='function')d.close();else d.removeAttribute('open');}
 function biblioHTML(){
   const rows=[['ההנחיה הישראלית 2026',GL.name+'. '+GL.ed,GL.pdf,'ספר ההנחיות (PDF)']]
-    .concat(['esh23','esc24','kdigo24','ada24','afp23','lactmed','kerendia'].map(id=>{const X=XSRC[id];return [X.tag,X.title+'. '+X.cite,X.url,'פתיחה'];}));
+    .concat(['esh23','esc24','kdigo24','ada24','afp23','lactmed','kerendia','ramipril'].map(id=>{const X=XSRC[id];return [X.tag,X.title+'. '+X.cite,X.url,'פתיחה'];}));
   return rows.map(r=>'<li><b>'+esc(r[0])+'</b><span'+(/[א-ת]/.test(r[1])?'':' dir="ltr"')+'>'+esc(r[1])+'</span>'+lnk(r[2],r[3])+'</li>').join('');
 }
 
@@ -1863,7 +1866,7 @@ const RULES=[
  ['יעד מגיל 80','לפי שבריריות ותפקוד: עצמאי 140-150, ואם נסבל 130-139 עם DBP 70 לפחות. שברירי או אובדן ADL חלקי 140-150. דמנציה 140-150/70-80. אובדן קשה: פרטני. גובר על יעדי סוכרת ו-CKD.','החלטה; '+P('52, 93-94, 96')],
  ['יעד ב-CKD','מתחת ל-130/80. עם סיכון CV נוסף: לשקול מתחת ל-120/80, כחריג לרצפה 120/70. שבריריות, OH או eGFR מתחת ל-30: מתחת ל-140/90.',P('52, 140-141')],
  ['WCH עם סיכון גבוה או HMOD','ABPM לאישור, ואז לשקול מונותרפיה.','החלטה; '+P('9, 12')],
- ['היצרות דו״צ של עורקי הכליה','בלי חוסמי RAS (ACEi, ARB): סכנת AKI (עמ׳ 72). ביל״ד רנו-וסקולרי ההנחיה ממליצה על ACEi/ARB כקו ראשון, עם מעקב קריאטינין ו-K אחרי 1-2 שבועות (עמ׳ 156-157), בלי התייחסות מפורשת להיצרות דו״צ. הכלי נמנע מהם רק בהיצרות דו״צ. CCB ומשתן, ובעמידות או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה (עמ׳ 157). תרופה שלישית (ספירונולקטון, BB, אלפא) מוצעת רק כשהכללים שלה מתקיימים: K, eGFR, אסתמה, NDHP ותרופות קיימות.','החלטה; '+P('72, 156-157')],
+ ['היצרות דו״צ או בכליה יחידה','בלי חוסמי RAS (ACEi, ARB): סכנת AKI. בהנחיה זה מופיע להיצרות דו״צ (עמ׳ 72). כליה יחידה נוספה לפי עלון Ramipril, שבו שני המצבים הם התווית נגד. ביל״ד רנו-וסקולרי ההנחיה ממליצה על ACEi/ARB כקו ראשון, עם מעקב קריאטינין ו-K אחרי 1-2 שבועות (עמ׳ 156-157). היצרות חד-צדדית עם כליה שנייה: ACEi/ARB מותרים, עם אזהרה שההיצרות עלולה להתקדם לדו״צ. עליית קריאטינין מעל 30%: להפסיק ולשלול היצרות דו״צ (עמ׳ 71). CCB ומשתן, ובעמידות או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה (עמ׳ 157). תרופה שלישית (ספירונולקטון, BB, אלפא) מוצעת רק כשהכללים שלה מתקיימים: K, eGFR, אסתמה, NDHP ותרופות קיימות.','החלטה; '+P('71-72, 156-157')+'; עלון Ramipril'],
  ['אלקטרוליטים','Na מתחת ל-135 או K מתחת ל-3.5: אזהרה בולטת על משתנים. היפונתרמיה מתיאזיד: להפסיק ולבחור חלופה; משתן לולאה רק באי-ספיקת לב. K מעל 5: לא להתחיל ACEi/ARB עד בדיקה חוזרת ובירור, ולא MRA. Na מתחת ל-130: לא להתחיל תיאזיד ולברר; 130-134: זהירות.','החלטה; '+P('63, 71, 73')],
  ['תסמינים חריפים','נשאלים מ-160/100, ובהריון או אחרי לידה מ-140/90. הריון או אחרי לידה עם תסמין: חשד לרעלת, הפניה דחופה לחדר לידה. אחרים מתחת ל-180/110: הערכה דחופה של התסמין עצמו.','החלטה; '+P('183-184, 245-246, 249')],
  ['הנקה במטופלת שכבר מקבלת טיפול','הגברה רק מתוך הרשימה הבטוחה: אמלודיפין, ניפדיפין, מתילדופה, קפטופריל ואנלפריל. ARB: לשקול מעבר לאנלפריל או קפטופריל.','החלטה; '+P(249)],
