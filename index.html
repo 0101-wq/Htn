@@ -540,6 +540,7 @@ ul.biblio li a{align-self:flex-start;display:inline-flex;align-items:center;min-
               <label><input type="checkbox" id="asthma">אסתמה</label>
               <label><input type="checkbox" id="gout">שגדון פעיל בלי טיפול</label>
               <label><input type="checkbox" id="angio">אנגיואדמה בעבר מ-ACEi</label>
+              <label><input type="checkbox" id="cough">שיעול מ-ACEi</label>
               <label><input type="checkbox" id="ras">היצרות דו״צ של עורקי הכליה או בכליה יחידה</label>
               <label><input type="checkbox" id="retino">רטינופתיה היפרטנסיבית</label>
               <label><input type="checkbox" id="sudden">הופעה פתאומית או החמרה של יל״ד מאוזן</label>
@@ -715,7 +716,7 @@ const SPC=[
 /* ---------- read form ---------- */
 const NUM=['age','hr','egfr','acr','score2','k','na','months'];
 const PAIRS={bp_office:['sbp','dbp'],bp_home:['hs','hd'],bp_24:['a24s','a24d'],bp_day:['ads','add'],bp_night:['ans','and']};
-const BOOL=['frail','oh','dementia','sudden','s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal','dm','ckd','cad','mi','stroke','hfref','hfpef','af','pad','aorta','lvh','retino','fh','asthma','metsyn','gout','ras','angio','t_acei','t_arb','t_ccb','t_thz','t_loop','t_mra','t_bb','t_alpha','t_ndhp','t_other','r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
+const BOOL=['frail','oh','dementia','sudden','s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal','dm','ckd','cad','mi','stroke','hfref','hfpef','af','pad','aorta','lvh','retino','fh','asthma','metsyn','gout','ras','angio','cough','t_acei','t_arb','t_ccb','t_thz','t_loop','t_mra','t_bb','t_alpha','t_ndhp','t_other','r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
 const SEL=['sex','preg','func80','visits','risk','maxdose','adh'];
 function parseBP(v){
   v=String(v||'').trim(); if(!v) return [null,null];
@@ -935,8 +936,9 @@ function comboAlerts(x){
   const stopAll=preg==='pregnant'||preg==='nocontra';
   const on=onRASMRA(S);
   if(preg==='nocontra'&&on) it(O.plan,'גיל פוריות בלי אמצעי מניעה ומקבלת '+on+': להפסיק ולהחליף ללבטלול, מתילדופה או ניפדיפין ארוך טווח.',P(203),'crit');
-  if(S.t_acei&&S.t_arb&&!stopAll) it(O.plan,'ACEi ו-ARB יחד: שילוב אסור. להשאיר '+(S.angio?'ARB בלבד.':'אחד מהם.'),P(65),'crit');
+  if(S.t_acei&&S.t_arb&&!stopAll) it(O.plan,'ACEi ו-ARB יחד: שילוב אסור. להשאיר '+((S.angio||S.cough)?'ARB בלבד.':'אחד מהם.'),P(65),'crit');
   if(S.t_acei&&S.angio&&!stopAll) it(O.plan,'אנגיואדמה מ-ACEi בעבר ומקבל ACEi: להפסיק. ARB רק 6 שבועות אחרי.',P(71),'crit');
+  else if(S.t_acei&&S.cough&&!stopAll) it(O.plan,'שיעול תחת ACEi: לשלול גורמים אחרים (למשל זיהום נשימתי, אסתמה, GERD, טפטוף אחורי, אי-ספיקת לב), ואז ניסיון מעבר ל-ARB, בלי המתנה.','החלטה; '+P(71),'warn');   // v13
   if(S.t_bb&&S.t_ndhp) it(O.plan,'BB עם NDHP: שילוב לא מומלץ (ברדיקרדיה).',P(65),'crit');
   if((S.t_acei||S.t_arb)&&S.ras&&!stopAll) it(O.plan,'היצרות דו״צ או בכליה יחידה ומקבל ACEi/ARB: מעקב קריאטינין ו-K. עלייה של יותר מ-30%: להפסיק.',P('71-72')+'; עלון Ramipril','warn');
   if(S.t_thz&&S.na!=null&&S.na<135) it(O.plan,'מקבל תיאזיד ו-Na '+S.na+': להפסיק את התיאזיד ולבחור חלופה (משתן לולאה רק באי-ספיקת לב). הגבלת שתייה ומעקב Na ו-K.','החלטה; '+P(71),'crit');
@@ -944,7 +946,7 @@ function comboAlerts(x){
   if((S.t_acei||S.t_arb)&&S.k!=null&&S.k>5&&!stopAll) it(O.plan,'מקבל ACEi/ARB ו-K '+S.k+': משתן, דיאטה דלת אשלגן, קושרי אשלגן. היפרקלמיה עיקשת או חמורה: להפסיק. ב-CKD לנסות לאזן את K לפני הפסקה.',P('71, 143'),'alert');
   if(S.t_mra&&S.k!=null&&S.k>5&&!stopAll) it(O.plan,'מקבל MRA ו-K '+S.k+': לטפל בהיפרקלמיה (דיאטה, משתן, קושרי אשלגן). אם לא נשלטת: להפחית או להפסיק MRA.',P('63, 143'),'alert');
   if(S.t_ndhp&&!S.t_ccb&&!S.af) it(O.plan,'NDHP אינו קו ראשון ליל״ד: להחליף ל-CCB (DHP), אלא אם יש התוויה אחרת.',P(62));
-  if(preg==='breast'&&S.t_arb) it(O.plan,'מניקה ומקבלת ARB: בהנקה ההנחיה מפרטת כבטוחים את קפטופריל ואנלפריל, ומזכירה ARB רק בהקשר של החלפה לפני ההריון הבא. לשקול מעבר '+((S.angio||S.ras||(S.k!=null&&S.k>5))?'לאמלודיפין, ניפדיפין או מתילדופה':'לאנלפריל או קפטופריל')+'.','החלטה; '+P(249),'warn');   // v7
+  if(preg==='breast'&&S.t_arb) it(O.plan,'מניקה ומקבלת ARB: בהנקה ההנחיה מפרטת כבטוחים את קפטופריל ואנלפריל, ומזכירה ARB רק בהקשר של החלפה לפני ההריון הבא. לשקול מעבר '+((S.angio||S.cough||S.ras||(S.k!=null&&S.k>5))?'לאמלודיפין, ניפדיפין או מתילדופה':'לאנלפריל או קפטופריל')+'.','החלטה; '+P(249),'warn');   // v7
 }
 
 function pregnancyBranch(x){
@@ -977,7 +979,7 @@ function postpartumBranch(x){
   it(O.decision,'אחרי לידה: ב-150/100 ומעלה בשתי מדידות בהפרש 4-6 שעות, לשקול טיפול.',P(249),'key');
   it(O.decision,'רעלת יכולה להופיע לראשונה עד 6 שבועות אחרי הלידה, לרוב עם כאב ראש ולא בהכרח עם חלבון בשתן.',P(249),'warn');
   if(S.mode==='treated') comboAlerts(x);
-  if(noACEi) it(O.plan,'הנקה: אמלודיפין, ניפדיפין ומתילדופה נחשבים בטוחים. קפטופריל ואנלפריל לא מתאימים כאן ('+(F.noACE?'אנגיואדמה מ-ACEi':(S.ras?'היצרות דו״צ או בכליה יחידה':'K מעל 5.0'))+').',P('249, 71-72'),'key');
+  if(noACEi) it(O.plan,'הנקה: אמלודיפין, ניפדיפין ומתילדופה נחשבים בטוחים. קפטופריל ואנלפריל לא מתאימים כאן ('+(F.noACE?(S.angio?'אנגיואדמה מ-ACEi':'שיעול מ-ACEi'):(S.ras?'היצרות דו״צ או בכליה יחידה':'K מעל 5.0'))+').',P('249, 71-72'),'key');
   else{
     it(O.plan,'הנקה: אמלודיפין, ניפדיפין, מתילדופה, קפטופריל ואנלפריל נחשבים בטוחים.',P(249),'key');
     it(O.plan,'אם ניתן ACEi או ARB: להחליף לפני ההיריון הבא.',P(249));
@@ -1164,7 +1166,7 @@ function regimenFlags(x){
   const {S,preg,alb,frailish,age}=x;
   const F={
     noRAS: preg==='nocontra'||S.ras,
-    noACE: S.angio,
+    noACE: S.angio||S.cough,   // v13: cough from ACEi too
     breast: preg==='breast',
     gout: S.gout,
     loopInstead: S.egfr!=null&&S.egfr<30,
@@ -1176,6 +1178,7 @@ function regimenFlags(x){
     naLow: S.na!=null&&S.na<130&&!S.t_thz            // v7: no new thiazide while Na is below 130
   };
   F.noRAS=F.noRAS||F.kHigh;
+  F.noACEwhy=S.angio?'אנגיואדמה בעבר; ARB רק 6 שבועות אחרי':(S.cough?'שיעול מ-ACEi':'');   // v13
   F.noRASwhy=S.ras?'היצרות דו״צ או בכליה יחידה':(F.kHigh?'K מעל 5.0':'');
   F.naThz=F.naLow&&!F.loopInstead;   // the planned diuretic would be a thiazide
   F.rasTxt=F.noACE?(F.breast?'ARB (בהנקה ההנחיה מפרטת כבטוחים רק את קפטופריל ואנלפריל)':'ARB'):(F.breast?'ACEi (אנלפריל או קפטופריל)':'ACEi או ARB');
@@ -1207,7 +1210,7 @@ function initialRegimen(x,act,elevRange,ph){
   }
   if(F.breast){
     if(F.noACE){
-      it(O.plan,'מניקה עם אנגיואדמה מ-ACEi בעבר: אמלודיפין, ניפדיפין או מתילדופה.',P('249, 71'),'key');
+      it(O.plan,'מניקה עם '+(S.angio?'אנגיואדמה מ-ACEi בעבר':'שיעול מ-ACEi')+': אמלודיפין, ניפדיפין או מתילדופה.',P('249, 71'),'key');
       O.drugs=['ccb','central'];
     } else if(F.noRAS){   // v7: bilateral RAS or K above 5.0
       it(O.plan,'מניקה ('+F.noRASwhy+'): אמלודיפין, ניפדיפין או מתילדופה.','החלטה; '+P(249),'key');
@@ -1229,11 +1232,11 @@ function initialRegimen(x,act,elevRange,ph){
     O.drugs=['ccb'].concat(F.naThz?[]:(F.gout&&mono?[]:[F.diuKey]));
     return;
   }
-  const ras=F.noACE?'ARB (לא ACEi, אנגיואדמה בעבר; ARB רק 6 שבועות אחרי)':'ACEi או ARB';
+  const ras=F.noACE?'ARB (לא ACEi, '+F.noACEwhy+')':'ACEi או ARB';
   const second=(F.gout||F.naThz)?'CCB (DHP)':(F.loopInstead?'CCB (DHP), או משתן לולאה ב-eGFR מתחת ל-30':'CCB (DHP) או thiazide-like');   // v7: Na below 130 drops the thiazide
   if(S.hfref){
     const gb=bbGate(x);   // v8
-    it(O.plan,'HFrEF: '+(gb==='no'?'':(gb==='caution'?'BB (בדופק 55-59 בזהירות, מינון נמוך), ':'BB, '))+(F.noACE?'ARB':'ACEi/ARB/ARNI')+', MRA, SGLT2i ומשתנים לפי הנחיות אי-ספיקת לב.'+(gb==='no'?' BB לא בדופק מתחת ל-55.':''),P('70, 222')+(gb==='ok'?'':'; החלטה'),'key');
+    it(O.plan,'HFrEF: '+(gb==='no'?'':(gb==='caution'?'BB (בדופק 55-59 בזהירות, מינון נמוך), ':'BB, '))+(F.noACE?(S.angio?'ARB':'ARB/ARNI'):'ACEi/ARB/ARNI')+', MRA, SGLT2i ומשתנים לפי הנחיות אי-ספיקת לב.'+(gb==='no'?' BB לא בדופק מתחת ל-55.':''),P('70, 222')+(gb==='ok'?'':'; החלטה'),'key');
   }
   const diuK=(F.gout||F.naThz)?[]:[F.diuKey];
   let monoKeys=F.rasKeys.concat(['ccb'],diuK);
@@ -1302,6 +1305,7 @@ function commonAvoid(x){
   if(S.metsyn) it(O.avoid,'תסמונת מטבולית: BB ותיאזידים פחות מומלצים.',P(70));
   if(S.pad) it(O.avoid,'PAD: זהירות בהורדה מהירה בטרשת חסימתית מתקדמת.',P(223));
   if(S.angio) it(O.avoid,'אנגיואדמה מ-ACEi: לא ACEi. ARB רק 6 שבועות אחרי, ואנגיואדמה נדירה גם בו.',P(71),'warn');
+  else if(S.cough) it(O.avoid,'שיעול מ-ACEi: לא ACEi. ARB במקומו, אחרי שלילת גורמים אחרים לשיעול.','החלטה; '+P(71),'warn');   // v13
   if(S.ras) it(O.avoid,'היצרות דו״צ של עורקי הכליה או בכליה יחידה: לא חוסמי RAS (ACEi, ARB). סכנת AKI.','החלטה; '+P(72)+'; עלון Ramipril','warn');
   if(preg==='nocontra') it(O.avoid,'גיל פוריות בלי אמצעי מניעה: ACEi, ARB ו-MRA אסורים.',P(203),'crit');
   if(old||S.frail||S.dementia) it(O.avoid,'מבוגרים, שבריריים ובדמנציה: חוסמי אלפא (אורתוסטטיזם) ו-BB לא כקו ראשון.',P('63, 93-94'));
@@ -1870,6 +1874,7 @@ const RULES=[
  ['יעד ב-CKD','מתחת ל-130/80. עם סיכון CV נוסף: לשקול מתחת ל-120/80, כחריג לרצפה 120/70. שבריריות, OH או eGFR מתחת ל-30: מתחת ל-140/90.',P('52, 140-141')],
  ['WCH עם סיכון גבוה או HMOD','ABPM לאישור, ואז לשקול מונותרפיה.','החלטה; '+P('9, 12')],
  ['היצרות דו״צ או בכליה יחידה','בלי חוסמי RAS (ACEi, ARB): סכנת AKI. בהנחיה זה מופיע להיצרות דו״צ (עמ׳ 72). כליה יחידה נוספה לפי עלון Ramipril. ב-Ramipril פועלים לפי עלון היצרן, ובו שני המצבים הם התווית נגד. ביל״ד רנו-וסקולרי ההנחיה ממליצה על ACEi/ARB כקו ראשון, עם מעקב קריאטינין ו-K אחרי 1-2 שבועות (עמ׳ 156-157). היצרות חד-צדדית עם כליה שנייה: ACEi/ARB מותרים, עם אזהרה שההיצרות עלולה להתקדם לדו״צ. עליית קריאטינין מעל 30%: להפסיק ולשלול היצרות דו״צ (עמ׳ 71). CCB ומשתן, ובעמידות או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה (עמ׳ 157). תרופה שלישית (ספירונולקטון, BB, אלפא) מוצעת רק כשהכללים שלה מתקיימים: K, eGFR, אסתמה, NDHP ותרופות קיימות.','החלטה; '+P('71-72, 156-157')+'; עלון Ramipril'],
+ ['אנגיואדמה או שיעול מ-ACEi','אנגיואדמה: לא ACEi. ARB רק 6 שבועות אחרי, ואנגיואדמה נדירה גם בו. שיעול: לשלול גורמים אחרים לשיעול, ואז ניסיון מעבר ל-ARB, בלי המתנה. בטבלה 2 (עמ׳ 71) ההערה על 6 שבועות יושבת בין שורת השיעול לשורת האנגיואדמה, והכלי משייך אותה לאנגיואדמה (החלטה).','החלטה; '+P(71)],
  ['אלקטרוליטים','Na מתחת ל-135 או K מתחת ל-3.5: אזהרה בולטת על משתנים. היפונתרמיה מתיאזיד: להפסיק ולבחור חלופה; משתן לולאה רק באי-ספיקת לב. K מעל 5: לא להתחיל ACEi/ARB עד בדיקה חוזרת ובירור, ולא MRA. Na מתחת ל-130: לא להתחיל תיאזיד ולברר; 130-134: זהירות.','החלטה; '+P('63, 71, 73')],
  ['תסמינים חריפים','נשאלים מ-160/100, ובהריון או אחרי לידה מ-140/90. הריון או אחרי לידה עם תסמין: חשד לרעלת, הפניה דחופה לחדר לידה. אחרים מתחת ל-180/110: הערכה דחופה של התסמין עצמו.','החלטה; '+P('183-184, 245-246, 249')],
  ['הנקה במטופלת שכבר מקבלת טיפול','הגברה רק מתוך הרשימה הבטוחה: אמלודיפין, ניפדיפין, מתילדופה, קפטופריל ואנלפריל. ARB: לשקול מעבר לאנלפריל או קפטופריל.','החלטה; '+P(249)],
