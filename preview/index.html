@@ -2250,8 +2250,19 @@ $('clear').addEventListener('click',()=>{
 });
 $('mgo').addEventListener('click',()=>{if($('mgo').dataset.act==='step2')setStep(2);else setView('result');});   // preview 4
 const KBD='input[type=text],input[type=number],input[type=tel],input[type=search],input:not([type]),textarea';   // preview 4
-document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(KBD))document.body.classList.add('kbd');});
-document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches(KBD)))document.body.classList.remove('kbd');},80);});
+// The bars step aside only while a text field is focused AND the keyboard really takes part of the screen.
+// Focus alone is not enough: on Android the back gesture closes the keyboard but leaves the field focused.
+let VH0=0;   // the tallest view seen: the screen without the keyboard
+function kbdSync(){
+  const a=document.activeElement, typing=!!(a&&a.matches&&a.matches(KBD));
+  const vv=window.visualViewport, h=vv?vv.height*(vv.scale||1):window.innerHeight;
+  VH0=Math.max(VH0,h,window.innerHeight);
+  document.body.classList.toggle('kbd',typing&&!!vv&&h<VH0-150);
+}
+document.addEventListener('focusin',kbdSync);
+document.addEventListener('focusout',()=>setTimeout(kbdSync,80));
+if(window.visualViewport) window.visualViewport.addEventListener('resize',kbdSync);
+window.addEventListener('orientationchange',()=>{VH0=0;setTimeout(kbdSync,400);});
 $('srcdlg').addEventListener('click',e=>{   // v9: a tap outside the sheet closes it
   const d=e.currentTarget; if(e.target!==d) return;
   const b=d.getBoundingClientRect();
