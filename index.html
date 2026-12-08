@@ -535,7 +535,7 @@ dialog.secdlg .hint{margin:0}
           </button>
           <button type="button" class="share-item" id="sh-file">
             <b>שליחת קובץ המחשבון (htn-2026.html)</b>
-            <small>שליחת הקובץ לעמיתים (יש לפתוח ב-Chrome/Safari)</small>
+            <small>שמירה במכשיר או שליחה לעמיתים (לפתוח ב-Chrome/Safari)</small>
           </button>
           <button type="button" class="share-item" id="sh-code">
             <b>העתקת קוד המחשבון (ל-Claude Artifact)</b>
@@ -805,7 +805,7 @@ dialog.secdlg .hint{margin:0}
 <dialog id="secdlg" class="srcdlg secdlg" aria-labelledby="secdlg-h"><div class="sd-head"><h2 id="secdlg-h"></h2><button type="button" class="sd-x" data-close-sec aria-label="סגירה">✕</button></div><div id="secdlg-body" class="sd-body"></div></dialog>
 <dialog id="srcdlg" class="srcdlg" aria-labelledby="srcdlg-h"><div class="sd-head"><h2 id="srcdlg-h">מקור</h2><button type="button" class="sd-x" data-close-src aria-label="סגירה">✕</button></div><div id="srcdlg-body" class="sd-body"></div></dialog>
 
-<script>
+<script id="htn-app">
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -2292,6 +2292,11 @@ $('results').addEventListener('change',e=>{if(e.target.id==='showrefs'){showRefs
 $('results').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k){if(d.open)openCards.add(d.dataset.k);else openCards.delete(d.dataset.k);}},true);
 
 /* ---------- sharing & URL state ---------- */
+// In the Claude viewer the page runs in a sandboxed frame: Web Share is refused, a link cannot carry the case
+// (only a plain #name reaches the page), and a file is saved only through the viewer's downloads capability.
+// Opened as a file or hosted elsewhere, the page keeps its earlier behavior.
+const IN_VIEWER=(()=>{try{if(window.self!==window.top)return true;}catch(e){return true;}return !!(window.claude&&typeof window.claude.use==='function');})();
+let DLS=null;   // the viewer's downloads namespace (DL is the drug-label table), once it answers
 let toastT=null;
 function showToast(msg){
   const t=$('toast'); t.textContent=msg; t.hidden=false;
@@ -2349,7 +2354,8 @@ function buildCaseSummary(){
   return lines.join('\n');
 }
 async function copyOrShareText(text,title,copiedMsg){
-  if(navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
+  // inside the viewer skip Web Share (refused there) and copy straight away, while the tap still counts
+  if(!IN_VIEWER && navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
     try{ await navigator.share({title,text}); return; }catch(e){ if(e&&e.name==='AbortError') return; }
   }
   try{
@@ -2357,8 +2363,9 @@ async function copyOrShareText(text,title,copiedMsg){
     showToast(copiedMsg);
   }catch(e){
     const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    showToast(copiedMsg);
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e2){}
+    document.body.removeChild(ta);
+    showToast(ok?copiedMsg:'ההעתקה לא הצליחה כאן');   // no "copied" message when nothing was copied
   }
 }
 $('share-btn').addEventListener('click',e=>{
@@ -2383,9 +2390,20 @@ function getCleanHTML(){
   const tst=clone.querySelector('#toast'); if(tst) tst.setAttribute('hidden','');
   const dl=clone.querySelector('#srcdlg'); if(dl){dl.removeAttribute('open');const b=dl.querySelector('#srcdlg-body');if(b)b.innerHTML='';}   // v9
   const bb=clone.querySelector('#biblio'); if(bb) bb.innerHTML='';
+  const sd=clone.querySelector('#secdlg'); if(sd){sd.removeAttribute('open');const b=sd.querySelector('#secdlg-body');if(b)b.innerHTML='';}   // v14
+  const mw=clone.querySelector('#more-wrap'); if(mw) mw.classList.remove('open');   // v14
+  clone.querySelectorAll('script:not(#htn-app):not(#pwa-script),meta[http-equiv]').forEach(n=>n.remove());   // the saved file keeps only the page's own script (and the app layer when hosted), not what the viewer adds
   return '<!doctype html>\n'+clone.outerHTML;
 }
-if(location.protocol==='http:'||location.protocol==='https:') $('sh-link').hidden=false;
+$('sh-link').hidden=IN_VIEWER||!(location.protocol==='http:'||location.protocol==='https:');
+$('sh-file').hidden=IN_VIEWER;   // in the viewer it appears once the downloads capability answers
+if(IN_VIEWER){
+  const useDL=()=>{const c=window.claude;return (c&&typeof c.use==='function')?Promise.resolve().then(()=>c.use('downloads')).catch(()=>null):null;};
+  const ready=d=>{if(d){DLS=d;$('sh-file').hidden=false;}};
+  const p=useDL();
+  if(p) p.then(ready);
+  else{let n=0;const t=setInterval(()=>{const q=useDL();if(q||++n>=20){clearInterval(t);if(q)q.then(ready);}},250);}
+}
 $('sh-case').addEventListener('click',async()=>{
   $('share-menu').hidden=true; $('share-btn').setAttribute('aria-expanded','false');
   const txt=buildCaseSummary();
@@ -2414,6 +2432,21 @@ $('sh-code').addEventListener('click',async()=>{
 $('sh-file').addEventListener('click',async()=>{
   $('share-menu').hidden=true; $('share-btn').setAttribute('aria-expanded','false');
   const htmlContent=getCleanHTML();
+  if(IN_VIEWER){   // inside the viewer a file is saved only through its downloads capability
+    if(!DLS){$('sh-file').hidden=true;showToast('שמירת קובץ לא זמינה כאן');return;}
+    try{
+      await DLS.save({filename:'htn-2026.html',data:htmlContent});
+      showToast('הקובץ htn-2026.html נשמר');
+    }catch(e){
+      const c=(e&&e.code)||'unavailable';
+      if(c==='declined') return;
+      if(c==='rate_limited'){showToast('חלון שמירה אחר עדיין פתוח. לנסות שוב בעוד רגע');return;}
+      if(c==='bad_request'||c==='transform_error'||c==='too_large'){showToast('השמירה נכשלה');return;}
+      $('sh-file').hidden=true;
+      showToast(c==='host_unavailable'?'האפליקציה הזו לא שומרת קבצים. לפתוח את הקישור בדפדפן או במחשב':'שמירת קובץ HTML לא זמינה כאן');
+    }
+    return;
+  }
   const blob=new Blob([htmlContent],{type:'text/html'});
   const file=new File([blob],'htn-2026.html',{type:'text/html'});
   if(navigator.canShare && navigator.canShare({files:[file]})){
