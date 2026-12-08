@@ -448,6 +448,10 @@ dialog.secdlg .hint{margin:0}
 
 /* --- preview 3: steps on phones, gauge back --- */
 .v2-stepnav,.v2-stepcount{display:none}
+.v2-symq{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
+.v2-symq input{width:22px;height:22px;accent-color:var(--accent)}
+#acute-list{margin-top:4px;padding:10px 12px;border-radius:12px;background:var(--warn-soft)}
+#acute-list .hint{margin:0 0 8px;color:var(--fg)}
 #go-rules{display:none}
 .v2-bg{margin-top:2px;font-size:15px;color:var(--muted)}
 .v2-link{background:none;border:0;padding:0 2px;margin:0;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0}
@@ -534,6 +538,21 @@ dialog.secdlg .hint{margin:0}
           <div class="field"><span id="lbl-sex">מין</span><select id="sex" hidden><option value="m">זכר</option><option value="f">נקבה</option></select><div class="seg segsel" data-for="sex" role="radiogroup" aria-labelledby="lbl-sex"><label><input type="radio" name="seg-sex" value="m">זכר</label><label><input type="radio" name="seg-sex" value="f">נקבה</label></div></div>
           <label class="field"><span>ל״ד במרפאה <span class="unit">mmHg</span></span><input type="text" class="bpin" id="bp_office" inputmode="numeric" placeholder="152/94" aria-label="לחץ דם במרפאה, סיסטולי ודיאסטולי"></label>
           <div class="field" id="w-visits"><span id="lbl-visits">ביקורים עם ערכים אלה</span><select id="visits" hidden><option value="1">ביקור אחד</option><option value="2">2 ביקורים נפרדים ומעלה</option></select><div class="seg segsel" data-for="visits" role="radiogroup" aria-labelledby="lbl-visits"><label><input type="radio" name="seg-visits" value="1">ביקור אחד</label><label><input type="radio" name="seg-visits" value="2">2 ומעלה</label></div></div>
+          <div class="field wide" id="w-acute" hidden>
+            <label class="v2-symq" id="s-open-wrap"><input type="checkbox" id="s_open">יש תסמין חריף?</label>
+            <div id="acute-list" hidden>
+              <p class="hint" id="acute-hint">איזה תסמין?</p>
+              <div class="pills">
+                <label><input type="checkbox" id="s_chest">כאב בחזה</label>
+                <label><input type="checkbox" id="s_dysp">קוצר נשימה</label>
+                <label><input type="checkbox" id="s_head">כאב ראש פתאומי וחמור</label>
+                <label><input type="checkbox" id="s_neuro">חסר נוירולוגי חדש</label>
+                <label><input type="checkbox" id="s_conf">בלבול</label>
+                <label><input type="checkbox" id="s_vis">הפרעת ראייה</label>
+                <label><input type="checkbox" id="s_renal">רמז לפגיעה כלייתית חריפה</label>
+              </div>
+            </div>
+          </div>
           <label class="field"><span>ל״ד בבית (HBPM) <span class="unit">ממוצע 4-7 ימים</span></span><input type="text" class="bpin" id="bp_home" inputmode="numeric" placeholder="אם יש" aria-label="לחץ דם ביתי, סיסטולי ודיאסטולי"></label>
           <label class="field"><span>דופק במנוחה</span><input type="number" id="hr" placeholder="bpm" inputmode="numeric"></label>
           <label class="field" id="w-preg"><span>מצב פוריות</span>
@@ -559,20 +578,6 @@ dialog.secdlg .hint{margin:0}
             <label class="field"><span>לילה</span><input type="text" class="bpin" id="bp_night" inputmode="numeric" placeholder="116/68" aria-label="ABPM לילה"></label>
           </div>
         </details>
-      </fieldset>
-
-      <fieldset id="fs-acute" data-step="1">
-        <legend>תסמינים חריפים</legend>
-        <p class="hint" id="acute-hint">ל״ד 180/110 ומעלה: יש אחד מאלה? (עמ׳ 183-184)</p>
-        <div class="pills">
-          <label><input type="checkbox" id="s_chest">כאב בחזה</label>
-          <label><input type="checkbox" id="s_dysp">קוצר נשימה</label>
-          <label><input type="checkbox" id="s_head">כאב ראש פתאומי וחמור</label>
-          <label><input type="checkbox" id="s_neuro">חסר נוירולוגי חדש</label>
-          <label><input type="checkbox" id="s_conf">בלבול</label>
-          <label><input type="checkbox" id="s_vis">הפרעת ראייה</label>
-          <label><input type="checkbox" id="s_renal">רמז לפגיעה כלייתית חריפה</label>
-        </div>
       </fieldset>
 
       <fieldset data-step="2">
@@ -931,7 +936,7 @@ function evaluate(S0){
   if(officeBad.length) return invalidOut(officeBad);
   const female=S.sex==='f', preg=(female&&!(S.age>55))?S.preg:'none';   // v6: same rule as the form, which hides the field above 55
   const severe=sbp>=180||dbp>=110;
-  const acute=acuteShown(sbp,dbp,preg)&&['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'].some(k=>S[k]);   // v7: counted wherever the form asks
+  const acute=['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'].some(k=>S[k]);   // preview 3: counted at any BP; the form asks briefly below 180/110
 
   if(severe&&acute){
     O.stop={h:'חשד ל-hypertensive emergency',items:[
@@ -941,7 +946,7 @@ function evaluate(S0){
     O.mbar='עצירה: חשד למצב חירום, הפניה למיון';
     return O;
   }
-  if(acute&&(preg==='pregnant'||preg==='postpartum')){   // v7 (Nov 2026 decision): symptoms in pregnancy or after birth, below 180/110
+  if(acute&&(preg==='pregnant'||preg==='postpartum')&&(sbp>=140||dbp>=90)){   // v7 (Nov 2026 decision): symptoms in pregnancy or after birth, below 180/110
     O.stop={h:'חשד לרעלת עם מאפיינים חמורים',items:[
       {t:(preg==='pregnant'?'הריון':'אחרי לידה')+' עם ל״ד 140/90 ומעלה ותסמינים: חשד לרעלת עם מאפיינים חמורים. הפניה דחופה לחדר לידה.',r:'החלטה; '+P('245-246, 249'),l:'crit'}]
       .concat(preg==='postpartum'?[{t:'רעלת יכולה להופיע לראשונה עד 6 שבועות אחרי הלידה, לרוב עם כאב ראש ולא בהכרח עם חלבון בשתן.',r:P(249)}]:[])
@@ -951,7 +956,7 @@ function evaluate(S0){
   }
   if(acute){   // v7 (Nov 2026 decision): an acute symptom at 160/100 or more, below 180/110
     O.stop={h:'תסמין חריף',items:[
-      {t:'תסמין חריף עם ל״ד 160/100 ומעלה: הערכה דחופה של התסמין עצמו (למשל כאב בחזה: ACS או דיסקציה), בלי קשר לרמת הל״ד.',r:'החלטה',l:'crit'},
+      {t:'תסמין חריף: הערכה דחופה של התסמין עצמו (למשל כאב בחזה: ACS או דיסקציה), בלי קשר לרמת הל״ד.',r:'החלטה',l:'crit'},
       {t:'מתחת ל-180/110 זה בדרך כלל לא hypertensive emergency, אבל התסמינים והנזק לאיבר המטרה חשובים מהערך המדויק. אין להוריד ל״ד מהר.',r:'החלטה; '+P('183-184, 188')}]};
     O.mbar='עצירה: תסמין חריף, הערכה דחופה';
     return O;
@@ -2056,8 +2061,15 @@ function renderCore(){
   $('w-preg').hidden=!pregShown;
   $('w-func').hidden=!(S.age>=80);
   $('w-visits').hidden=S.mode!=='new';
-  $('fs-acute').hidden=!acuteShown(os,od,S.preg);   // v7: same rule as the engine
-  if(has(os,od)) $('acute-hint').textContent=(os>=180||od>=110)?'ל״ד 180/110 ומעלה: יש אחד מאלה? (עמ׳ 183-184)':((S.preg==='pregnant'||S.preg==='postpartum')&&os<160&&od<100?'הריון או אחרי לידה עם 140/90 ומעלה: יש אחד מאלה? (חשד לרעלת)':'160/100 ומעלה: יש אחד מאלה? תסמין חריף מחייב הערכה דחופה.');
+  /* preview 3: a short question at any BP; the list opens by itself from 180/110, or from 140/90 in pregnancy or after birth */
+  const pregNow=S.preg==='pregnant'||S.preg==='postpartum', sev=os>=180||od>=110;
+  const autoOpen=has(os,od)&&(sev||(pregNow&&(os>=140||od>=90)));
+  const symOpen=autoOpen||$('s_open').checked;
+  $('w-acute').hidden=!has(os,od);
+  $('s-open-wrap').hidden=autoOpen;
+  $('acute-list').hidden=!symOpen;
+  $('acute-hint').textContent=sev?'ל״ד 180/110 ומעלה: יש אחד מאלה? (עמ׳ 183-184)':(autoOpen?'הריון או אחרי לידה עם 140/90 ומעלה: יש אחד מאלה? (חשד לרעלת)':'איזה תסמין? תסמין חריף מחייב הערכה דחופה של התסמין עצמו.');
+  if(!symOpen) ['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'].forEach(k=>S[k]=false);
   document.querySelectorAll('.bpin').forEach(el=>{const p=parseBP(el.value);el.classList.toggle('bad',el.value.trim()!==''&&p[0]==null&&document.activeElement!==el);});
   document.querySelectorAll('details[data-count]').forEach(d=>{const n=filled(d);d.querySelector('.cnt').textContent=n?n+' '+(d.dataset.count||'מסומנים'):'';});
   document.querySelectorAll('.cat-btn[data-cat]').forEach(btn=>{
@@ -2132,7 +2144,7 @@ const RULES=[
  ['היצרות דו״צ או בכליה יחידה','בלי חוסמי RAS (ACEi, ARB): סכנת AKI. בהנחיה זה מופיע להיצרות דו״צ (עמ׳ 72). כליה יחידה נוספה לפי עלון Ramipril. ב-Ramipril פועלים לפי עלון היצרן, ובו שני המצבים הם התווית נגד. ביל״ד רנו-וסקולרי ההנחיה ממליצה על ACEi/ARB כקו ראשון, עם מעקב קריאטינין ו-K אחרי 1-2 שבועות (עמ׳ 156-157). היצרות חד-צדדית עם כליה שנייה: ACEi/ARB מותרים, עם אזהרה שההיצרות עלולה להתקדם לדו״צ. עליית קריאטינין מעל 30%: להפסיק ולשלול היצרות דו״צ (עמ׳ 71). CCB ומשתן, ובעמידות או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה (עמ׳ 157). תרופה שלישית (ספירונולקטון, BB, אלפא) מוצעת רק כשהכללים שלה מתקיימים: K, eGFR, אסתמה, NDHP ותרופות קיימות.','החלטה; '+P('71-72, 156-157')+'; עלון Ramipril'],
  ['אנגיואדמה או שיעול מ-ACEi','אנגיואדמה: לא ACEi. ARB רק 6 שבועות אחרי, ואנגיואדמה נדירה גם בו. שיעול: לשלול גורמים אחרים לשיעול, ואז ניסיון מעבר ל-ARB, בלי המתנה. בטבלה 2 (עמ׳ 71) ההערה על 6 שבועות יושבת בין שורת השיעול לשורת האנגיואדמה, והכלי משייך אותה לאנגיואדמה (החלטה).','החלטה; '+P(71)],
  ['אלקטרוליטים','Na מתחת ל-135 או K מתחת ל-3.5: אזהרה בולטת על משתנים. היפונתרמיה מתיאזיד: להפסיק ולבחור חלופה; משתן לולאה רק באי-ספיקת לב. K מעל 5: לא להתחיל ACEi/ARB עד בדיקה חוזרת ובירור, ולא MRA. Na מתחת ל-130: לא להתחיל תיאזיד ולברר; 130-134: זהירות.','החלטה; '+P('63, 71, 73')],
- ['תסמינים חריפים','נשאלים מ-160/100, ובהריון או אחרי לידה מ-140/90. הריון או אחרי לידה עם תסמין: חשד לרעלת, הפניה דחופה לחדר לידה. אחרים מתחת ל-180/110: הערכה דחופה של התסמין עצמו.','החלטה; '+P('183-184, 245-246, 249')],
+ ['תסמינים חריפים','שאלה קצרה בכל ל״ד, מתחת לשדה הל״ד. הרשימה המלאה נפתחת לבד מ-180/110, ובהריון או אחרי לידה מ-140/90. הריון או אחרי לידה עם תסמין ול״ד 140/90 ומעלה: חשד לרעלת, הפניה דחופה לחדר לידה. תסמין חריף מתחת ל-180/110: הערכה דחופה של התסמין עצמו.','החלטה; '+P('183-184, 245-246, 249')],
  ['הנקה במטופלת שכבר מקבלת טיפול','הגברה רק מתוך הרשימה הבטוחה: אמלודיפין, ניפדיפין, מתילדופה, קפטופריל ואנלפריל. ARB: לשקול מעבר לאנלפריל או קפטופריל.','החלטה; '+P(249)],
  ['ל״ד 130-139/80-89 במרפאה, תקין מחוץ למרפאה','ABPM לפני החלטה על טיפול. ABPM תקין: בלי תרופה, מעקב שנתי.','החלטה; '+P('9, 12')],
  ['הערכת תפקוד','גיל 65-79: שאלה אם צריך הערכת ADL. מגיל 80: שדה תפקוד שקובע סף ויעד.',P('91, 93, 95-96')],
