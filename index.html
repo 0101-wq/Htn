@@ -468,6 +468,13 @@ dialog.secdlg .hint{margin:0}
   #go-rules{display:block}
   .v2-link{display:inline-block;min-height:44px;line-height:44px;margin-block:-14px}
 }
+/* --- v15: the bottom bar is the step's main button --- */
+@media (max-width:980px){
+  .mbar button{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))!important}
+  .mbar .go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--on-accent)!important;font-weight:600}
+  .v2-stepnav{display:none!important}
+  body.kbd .mbar,body.kbd .v2-nav{display:none!important}
+}
 </style>
 
 <!-- PWA: added by build_pwa.py -->
@@ -800,7 +807,7 @@ dialog.secdlg .hint{margin:0}
   <footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל - אבחנה, טיפול ואיזון״, מהדורה שנייה (2026), ההסתדרות הרפואית בישראל. מספרי העמודים מפנים לספר ההנחיות. לחיצה על המלצה פותחת את המקור: פרק, עמוד וקישור. הכלי לא שומר נתונים.</footer>
 </div>
 <nav class="v2-nav" aria-label="שלבים"><button type="button" data-view="form" data-step="1" class="on" aria-current="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg><span>1 · מדידה</span></button><button type="button" data-view="form" data-step="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg><span>2 · רקע</span></button><button type="button" data-view="result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>3 · המלצה</span></button></nav>
-<div class="mbar"><button type="button" id="mgo"><span class="mtxt" id="mtxt"></span><span class="chip c-crit" id="mwarn" hidden></span><span class="go">להמלצה ‹</span></button></div>
+<div class="mbar"><button type="button" id="mgo"><span class="mtxt" id="mtxt"></span><span class="chip c-crit" id="mwarn" hidden></span><span class="go" id="mgo-lab">להמלצה ‹</span></button></div>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <dialog id="secdlg" class="srcdlg secdlg" aria-labelledby="secdlg-h"><div class="sd-head"><h2 id="secdlg-h"></h2><button type="button" class="sd-x" data-close-sec aria-label="סגירה">✕</button></div><div id="secdlg-body" class="sd-body"></div></dialog>
 <dialog id="srcdlg" class="srcdlg" aria-labelledby="srcdlg-h"><div class="sd-head"><h2 id="srcdlg-h">מקור</h2><button type="button" class="sd-x" data-close-src aria-label="סגירה">✕</button></div><div id="srcdlg-body" class="sd-body"></div></dialog>
@@ -2148,14 +2155,17 @@ function renderCore(){
       '<button type="button" data-sample="g3">ל״ד חמור 188/112</button>'+
       '<button type="button" data-sample="preg">הריון</button>'+
       '</div></div></div></div>';
+    STOPNOW=false;barSync();
     setBar('הזן ל״ד במרפאה',0);announce('');settled=null;return;
   }
   if(O.invalid){
     R.innerHTML='<div class="verdict">'+readingHTML(O,S)+'</div><section class="card inval"><h2><span class="dot" aria-hidden="true"></span>'+esc(O.invalid.h)+'</h2><ul class="items">'+O.invalid.items.map(li).join('')+'</ul></section>';
+    STOPNOW=false;barSync();
     setBar(O.mbar,0); announce(O.mbar); return;
   }
   const V=v2HTML(O,S); const h=V.h, nWarn=V.nWarn;   // preview 2
   R.innerHTML=h;
+  STOPNOW=!!O.stop;barSync();
   setBar(O.mbar,nWarn);
   announce(O.mbar);
   const now=new Set(); ['alerts','decision','plan','avoid','target','workup','follow'].forEach(k=>O[k].forEach(i=>now.add(i.t)));
@@ -2213,10 +2223,17 @@ const SAMPLES={
 const APP=document.querySelector('.app');
 function navSync(){const v=APP.dataset.view, st=APP.dataset.step||'1';document.querySelectorAll('.v2-nav button').forEach(b=>{const on=b.dataset.view===v&&(!b.dataset.step||b.dataset.step===st);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
 function setStep(n){APP.dataset.step=String(n);setView('form');}
+let STOPNOW=false;   // v15: the current result is a stop card
+function barSync(){   // v15: on step 1 the bar moves on to the background; on step 2, or with a stop, it opens the result
+  const next=APP.dataset.view==='form'&&(APP.dataset.step||'1')==='1'&&!STOPNOW;
+  $('mgo').dataset.act=next?'step2':'result';
+  $('mgo-lab').textContent=next?'הבא: רקע רפואי ‹':'להמלצה ‹';
+}
 function setView(v){
   APP.dataset.view=v;
   document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));
   navSync();
+  barSync();
   window.scrollTo(0,0);
 }
 function load(k){settled=null;writeForm(Object.assign({},SAMPLES[k]));render();}
@@ -2271,7 +2288,21 @@ $('clear').addEventListener('click',()=>{
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}
   }
 });
-$('mgo').addEventListener('click',()=>setView('result'));
+$('mgo').addEventListener('click',()=>{if($('mgo').dataset.act==='step2')setStep(2);else setView('result');});   // v15
+const KBD='input[type=text],input[type=number],input[type=tel],input[type=search],input:not([type]),textarea';   // v15
+// The bars step aside only while a text field is focused AND the keyboard really takes part of the screen.
+// Focus alone is not enough: on Android the back gesture closes the keyboard but leaves the field focused.
+let VH0=0;   // the tallest view seen: the screen without the keyboard
+function kbdSync(){
+  const a=document.activeElement, typing=!!(a&&a.matches&&a.matches(KBD));
+  const vv=window.visualViewport, h=vv?vv.height*(vv.scale||1):window.innerHeight;
+  VH0=Math.max(VH0,h,window.innerHeight);
+  document.body.classList.toggle('kbd',typing&&!!vv&&h<VH0-150);
+}
+document.addEventListener('focusin',kbdSync);
+document.addEventListener('focusout',()=>setTimeout(kbdSync,80));
+if(window.visualViewport) window.visualViewport.addEventListener('resize',kbdSync);
+window.addEventListener('orientationchange',()=>{VH0=0;setTimeout(kbdSync,400);});
 $('srcdlg').addEventListener('click',e=>{   // v9: a tap outside the sheet closes it
   const d=e.currentTarget; if(e.target!==d) return;
   const b=d.getBoundingClientRect();
