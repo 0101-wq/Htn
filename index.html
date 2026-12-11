@@ -445,6 +445,45 @@ dialog.secdlg .hint{margin:0}
   form legend{font:600 19px var(--f-display);padding:0;margin:0 0 10px}
 }
 
+/* --- v16: the treatment recommendation is the highlight --- */
+.v2-hero{margin-top:20px;padding:14px 16px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent)}
+.v2-eyebrow{font-size:15px;font-weight:600;color:var(--accent)}
+.v2-head{font:700 28px/1.25 var(--f-display);margin:4px 0 0;text-wrap:balance}
+.v2-sub{margin:8px 0 0;font-size:19px;line-height:1.65;color:var(--fg)}
+.v2-extra{font-size:17px}
+.v2-drug{font-size:16px}
+.combo{unicode-bidi:isolate;direction:ltr}
+.nw{white-space:nowrap}
+.combo .slot{display:inline-block;padding:1px 10px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.combo .plus{font-weight:700;color:var(--muted)}
+
+/* --- v16: gauge with a low end and a high end; zones that worsen upward --- */
+:root{--gz-low:#93AEE3;--gz-below:#CFE2D6;--gz-ok:#3F9F62;--gz-1:#F0DB19;--gz-2:#F5993D;--gz-3:#DC5318;--gz-4:#9C201C;--gz-floor:#2F4A8C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gz-low:#5570AE;--gz-below:#2D4537;--gz-ok:#3E9A61;--gz-1:#F0DB19;--gz-2:#E9980C;--gz-3:#CA4C16;--gz-4:#8B1C18;--gz-floor:#B8C4FF}}
+:root[data-theme="dark"]{--gz-low:#5570AE;--gz-below:#2D4537;--gz-ok:#3E9A61;--gz-1:#F0DB19;--gz-2:#E9980C;--gz-3:#CA4C16;--gz-4:#8B1C18;--gz-floor:#B8C4FF}
+.gtrack{height:14px;margin-top:30px;margin-bottom:0;background:none;border:0;border-radius:999px}
+.gtrack:has(.gm.home){margin-bottom:0}
+.gzones{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.gz{position:absolute;top:0;bottom:0}
+.gz+.gz{border-left:2px solid var(--bg)}
+.gz.z-low{background:var(--gz-low)}.gz.z-below{background:var(--gz-below)}.gz.z-ok{background:var(--gz-ok)}
+.gz.z-1{background:var(--gz-1)}.gz.z-2{background:var(--gz-2)}.gz.z-3{background:var(--gz-3)}.gz.z-4{background:var(--gz-4)}
+.gfloor{top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--gz-floor);border-radius:2px;z-index:2}
+.gm.home{background:var(--muted)}
+.gm.home b{top:auto;bottom:calc(100% + 4px)}
+.gm b.r{left:-2px;transform:none}
+.gm b.l{left:auto;right:-2px;transform:none}
+.gticks{position:relative;height:20px;margin-top:6px;font:500 14px/20px var(--f-mono);color:var(--muted)}
+.gticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.gticks span:first-child{transform:none}
+.gticks span:last-child{transform:translateX(-100%)}
+.glab{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 16px;margin-top:6px}
+.glab span{display:inline-flex;align-items:center;gap:6px}
+.gsw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.gsw.z-ok{background:var(--gz-ok)}
+.gsw-floor{width:3px;height:14px;border-radius:2px;background:var(--gz-floor)}
+.gsw-up{width:22px;background:linear-gradient(90deg,var(--gz-1),var(--gz-2),var(--gz-3),var(--gz-4))}
+
 /* --- preview 3: steps on phones, gauge back --- */
 .v2-stepnav,.v2-stepcount{display:none}
 .v2-symq{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
@@ -1352,7 +1391,7 @@ function regimenFlags(x){
   F.noACEwhy=S.angio?'אנגיואדמה בעבר; ARB רק 6 שבועות אחרי':(S.cough?'שיעול מ-ACEi':'');   // v13
   F.noRASwhy=S.ras?'היצרות דו״צ או בכליה יחידה':(F.kHigh?'K מעל 5.0':'');
   F.naThz=F.naLow&&!F.loopInstead;   // the planned diuretic would be a thiazide
-  F.rasTxt=F.noACE?(F.breast?'ARB (בהנקה ההנחיה מפרטת כבטוחים רק את קפטופריל ואנלפריל)':'ARB'):(F.breast?'ACEi (אנלפריל או קפטופריל)':'ACEi או ARB');
+  F.rasTxt=F.noACE?(F.breast?'ARB (בהנקה ההנחיה מפרטת כבטוחים רק את קפטופריל ואנלפריל)':'ARB'):(F.breast?'ACEi (אנלפריל או קפטופריל)':'ACEi/ARB');   // v16
   F.rasList=F.noACE?'ARB':'ACEi, ARB';
   F.rasKeys=F.noACE?['arb']:['acei','arb'];
   F.diuKey=F.loopInstead?'loop':'thz';
@@ -1396,15 +1435,16 @@ function initialRegimen(x,act,elevRange,ph){
     const rr=S.ras?(why||P(65))+', 72; עלון Ramipril':'החלטה; '+P('65, 71');
     if(mono) it(O.plan,'מונותרפיה בלי ACEi/ARB ('+F.noRASwhy+'): CCB (DHP)'+((F.gout||F.naThz)?'':' או '+F.diuTxt)+'.',rr,'key');
     else if(F.naThz) it(O.plan,'בלי ACEi/ARB ('+F.noRASwhy+') ובלי תיאזיד (Na מתחת ל-130): CCB (DHP) לבד עד בירור, ואחר כך להחליט על תרופה שנייה לפי התוצאה. ההנחיה לא מפרטת מצב זה.','הערכה; '+P(65),'key');
-    else it(O.plan,'שילוב בלי ACEi/ARB ('+F.noRASwhy+'): CCB (DHP) + '+F.diuTxt+'. שילוב שלא מופיע ברשימת השילובים המועדפים בהנחיה.',rr,'key');
+    else it(O.plan,'שילוב בלי ACEi/ARB ('+F.noRASwhy+'): CCB + '+F.diuTxt+'. שילוב שלא מופיע ברשימת השילובים המועדפים בהנחיה.',rr,'key');
     if(F.gout) it(O.plan,'שגדון פעיל: להימנע מתיאזיד בלי טיפול מוריד אורט.',P('71, 73'));
     if(F.loopInstead) it(O.plan,'eGFR מתחת ל-30: משתן לולאה במקום תיאזיד.',P(84));
     bbIndications(x);
     O.drugs=['ccb'].concat(F.naThz?[]:(F.gout&&mono?[]:[F.diuKey]));
     return;
   }
-  const ras=F.noACE?'ARB (לא ACEi, '+F.noACEwhy+')':'ACEi או ARB';
-  const second=(F.gout||F.naThz)?'CCB (DHP)':(F.loopInstead?'CCB (DHP), או משתן לולאה ב-eGFR מתחת ל-30':'CCB (DHP) או thiazide-like');   // v7: Na below 130 drops the thiazide
+  // v16: one notation for combinations: '/' between alternatives, ' + ' between drugs, nothing in Hebrew or in brackets inside; the reason goes after the formula
+  const ras=F.noACE?'ARB':'ACEi/ARB', rasWhy=F.noACE?' (לא ACEi: '+F.noACEwhy+')':'';
+  const second=(F.gout||F.naThz)?'CCB':(F.loopInstead?'CCB/loop diuretic':'CCB/thiazide-like');   // v7: Na below 130 drops the thiazide
   if(S.hfref){
     const gb=bbGate(x);   // v8
     it(O.plan,'HFrEF: '+(gb==='no'?'':(gb==='caution'?'BB (בדופק 55-59 בזהירות, מינון נמוך), ':'BB, '))+(F.noACE?(S.angio?'ARB':'ARB/ARNI'):'ACEi/ARB/ARNI')+', MRA, SGLT2i ומשתנים לפי הנחיות אי-ספיקת לב.'+(gb==='no'?' BB לא בדופק מתחת ל-55.':''),P('70, 222')+(gb==='ok'?'':'; החלטה'),'key');
@@ -1420,7 +1460,7 @@ function initialRegimen(x,act,elevRange,ph){
     it(O.plan,'מונותרפיה. '+opts,why+(F.eld85?' · '+P(93):''),'key');
     if(old&&!frailish&&c.rank>=4) it(O.plan,'קשיש במצב טוב עם ל״ד גבוה: אפשר בכל זאת להתחיל בשילוב במינון נמוך.',P(92));
   } else {
-    it(O.plan,'שתי תרופות, עדיף בכדור אחד: '+ras+' + '+second+'.',why||P('64-66'),'key');
+    it(O.plan,'שתי תרופות, עדיף בכדור אחד: '+ras+' + '+second+rasWhy+'.',why||P('64-66'),'key');
     if(F.preferRASCCB&&!F.gout) it(O.plan,'סוכרת, מחלה כלילית, שבץ או PAD: השילוב המועדף הוא '+ras+' + CCB.',P('201-202, 222-223'));
   }
   if(F.albRAS) it(O.plan,'אלבומינוריה: '+(F.noACE?'ARB':'ACEi או ARB')+' במינון המרבי הנסבל. לא DHP בלי חוסם RAS.',P('70, 142'));
@@ -1654,7 +1694,7 @@ function escalate(x,status){
   }
   if(n===1){
     let add, drugs;
-    if(ras){ add=(F.gout||F.naThz)?'CCB (DHP)':'CCB (DHP) או '+F.diuTxt; drugs=['ccb'].concat((F.gout||F.naThz)?[]:[F.diuKey]).concat(['spc']); }
+    if(ras){ add=(F.gout||F.naThz)?'CCB':(F.loopInstead?'CCB/loop diuretic':'CCB/thiazide-like'); drugs=['ccb'].concat((F.gout||F.naThz)?[]:[F.diuKey]).concat(['spc']); }
     else if(F.noRAS){
       if(ccb&&F.naThz){ const t=thirdOptions(x,true); add=t.opt.length?t.opt.join(' או '):'תרופה מחוץ לקו הראשון, אחרי בירור'; drugs=t.cards; }
       else { add=ccb?F.diuTxt:'CCB (DHP)'; drugs=ccb?[F.diuKey]:['ccb']; }
@@ -1676,7 +1716,7 @@ function escalate(x,status){
     }
     if(ras&&ccb&&F.naThz){   // v7 (Nov 2026 decision): Na below 130, no thiazide as the third drug
       const {opt,cards,no}=thirdOptions(x,true);
-      it(O.plan,'RAS + CCB, ו-Na מתחת ל-130: לא להוסיף תיאזיד. לברר את ההיפונתרמיה. ההנחיה לא מפרטת תרופה שלישית במצב זה. '+(opt.length?'אפשרויות: '+opt.join(', ')+'.':'אין אפשרות מתאימה מהרשימה.'),'הערכה; '+P('71, 84'),'key');
+      it(O.plan,'ACEi/ARB + CCB, ו-Na מתחת ל-130: לא להוסיף תיאזיד. לברר את ההיפונתרמיה. ההנחיה לא מפרטת תרופה שלישית במצב זה. '+(opt.length?'אפשרויות: '+opt.join(', ')+'.':'אין אפשרות מתאימה מהרשימה.'),'הערכה; '+P('71, 84'),'key');
       if(no.length) it(O.plan,'לא מוצע כאן: '+no.join(', ')+'.','החלטה; '+P('63, 70, 74, 83'));
       O.drugs=cards; tail(); return;
     }
@@ -1685,7 +1725,7 @@ function escalate(x,status){
     else if(!ccb){ miss='CCB (DHP)'; drugs=['ccb']; }
     else { miss=F.loopInstead?'משתן לולאה':(F.gout?'thiazide-like (עדיף אינדפמיד), רק עם אלופורינול או פבוקסוסטט':'thiazide-like (עדיף אינדפמיד)'); drugs=[F.diuKey]; }
     const swapLoop=ras&&ccb&&loopOnly;   // v7
-    it(O.plan,(swapLoop?'להחליף את משתן הלולאה ל-':'להוסיף ')+miss+' לטיפול משולש: RAS + CCB + משתן, עדיף בכדור אחד. '+(swapLoop?'תוך חודש.':'להוסיף תוך חודש.'),P('66, 77'),'key');
+    it(O.plan,(swapLoop?'להחליף את משתן הלולאה ל-':'להוסיף ')+miss+' לטיפול משולש: ACEi/ARB + CCB + משתן, עדיף בכדור אחד. '+(swapLoop?'תוך חודש.':'להוסיף תוך חודש.'),P('66, 77'),'key');
     O.drugs=drugs; tail(); return;
   }
   if(ndhpSwap){
@@ -1705,7 +1745,7 @@ function escalate(x,status){
   const oobConfirmed=(x.relaxed||x.ckdLess)?(x.outAvail&&x.outHigh):((x.outTargetKnown&&!x.outAtTarget)||(x.outAvail&&x.outHigh));
   const enough=S.months!=null&&S.months>=3;
   if(enough&&oobConfirmed){
-    it(O.plan,'יל״ד עמיד: לא ביעד'+(x.relaxed?'':' 130/80')+' על RAS + CCB + משתן במינון מרבי, 3-6 חודשים, באישור מחוץ למרפאה.',P('8, 82'),'key');
+    it(O.plan,'יל״ד עמיד: לא ביעד'+(x.relaxed?'':' 130/80')+' על ACEi/ARB + CCB + משתן במינון מרבי, 3-6 חודשים, באישור מחוץ למרפאה.',P('8, 82'),'key');
     it(O.plan,'להפנות למומחה ליל״ד ולשקול בירור יל״ד שניוני.',P('66, 82'));
   } else {
     const miss=[]; if(!enough) miss.push('3-6 חודשים על המשלב במינון מרבי'); if(!oobConfirmed) miss.push('אישור ב-ABPM או HBPM');
@@ -1928,13 +1968,32 @@ function readingHTML(O,S){
   if(has(S.a24s,S.a24d)) extra.push(['24 שעות',S.a24s+'/'+S.a24d]);
   return '<div class="reading"><span class="bp">'+esc(O.bp)+'<small>mmHg</small></span>'+extra.map(e=>'<span class="bp2">'+esc(e[0])+' <bdi>'+esc(e[1])+'</bdi></span>').join('')+'</div>';
 }
+// v16: a scale with a low end and a high end (100-200) and tick numbers; zones worsen from the target upward, blue below the floor
+function gaugeZones(g,F){
+  const Z=[[100,F,'z-low']];
+  if(g.lo>F) Z.push([F,g.lo,'z-below']);
+  Z.push([g.lo,g.hi,'z-ok']);
+  let from=g.hi, first=true;
+  [[140,'z-2'],[160,'z-2'],[180,'z-3'],[200,'z-4']].forEach(b=>{
+    if(b[0]-from<5) return;   // too thin to see: the next zone starts at the target
+    Z.push([from,b[0],first&&b[0]<=160?'z-1':b[1]]); from=b[0]; first=false;
+  });
+  if(from<200) Z[Z.length-1][1]=200;
+  return Z;
+}
 function gaugeHTML(O,S){
   const g=O.gauge; if(!g) return '';
-  const lo=100,hi=200,pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
-  const mk=(v,cls,lab)=>'<span class="gm '+cls+'" style="left:'+pos(v)+'%"><b>'+lab+'</b></span>';
-  let h='<div class="gauge" role="img" aria-label="SBP '+S.sbp+' מול יעד '+g.lo+' עד '+g.hi+' ורצפה 120"><div class="gtrack"><span class="gband" style="left:'+pos(g.lo)+'%;width:'+(pos(g.hi)-pos(g.lo))+'%"></span><span class="gfloor" style="left:'+pos(120)+'%"></span>'+mk(S.sbp,'office',S.sbp);
-  if(has(S.hs,S.hd)&&Math.abs(S.hs-S.sbp)>=6) h+=mk(S.hs,'home','בית');
-  return h+'</div><div class="glab"><span>יעד SBP <bdi>'+g.lo+'-'+g.hi+'</bdi></span><span>רצפה <bdi>120</bdi></span></div></div>';
+  const lo=100,hi=200,F=120,pos=v=>Math.round(Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))*100)/100;
+  const home=has(S.hs,S.hd)&&Math.abs(S.hs-S.sbp)>=6;
+  // a value pill sits centred over its marker, or on the marker's outer side near an end or when the two markers are close
+  const side=(v,o)=>{const p=pos(v);if(p>=90)return 'l';if(p<=10)return 'r';if(o!=null&&Math.abs(v-o)<14)return v>o?'r':'l';return '';};
+  const mk=(v,cls,lab,o)=>{const sd=side(v,o);return '<span class="gm '+cls+'" style="left:'+pos(v)+'%"><b'+(sd?' class="'+sd+'"':'')+'>'+lab+'</b></span>';};
+  const zones=gaugeZones(g,F).map(z=>'<span class="gz '+z[2]+'" style="left:'+pos(z[0])+'%;width:'+Math.round((pos(z[1])-pos(z[0]))*100)/100+'%"></span>').join('');
+  const aria='SBP '+S.sbp+(home?', בבית '+S.hs:'')+'. יעד '+g.lo+'-'+g.hi+', רצפה '+F+'. סולם 100 עד 200: כחול מתחת לרצפה, ירוק ביעד, מצהוב לאדום מעל היעד';
+  let h='<div class="gauge" role="img" aria-label="'+esc(aria)+'"><div class="gtrack"><div class="gzones">'+zones+'</div><span class="gfloor" style="left:'+pos(F)+'%"></span>'+mk(S.sbp,'office',S.sbp,home?S.hs:null);
+  if(home) h+=mk(S.hs,'home','בית',S.sbp);
+  h+='</div><div class="gticks" aria-hidden="true">'+[100,120,140,160,180,200].map(t=>'<span style="left:'+pos(t)+'%">'+t+'</span>').join('')+'</div>';
+  return h+'<div class="glab" aria-hidden="true"><span><i class="gsw z-ok"></i>יעד SBP <bdi>'+g.lo+'-'+g.hi+'</bdi></span><span><i class="gsw gsw-floor"></i>רצפה <bdi>'+F+'</bdi></span><span><i class="gsw gsw-up"></i>מעל היעד</span></div></div>';
 }
 const ST_CHIPS=['מאוזן','uncontrolled WCH','masked uncontrolled','לא מאוזן','לא מאוזן (מרפאה בלבד)'];
 function chipsHTML(O,S){
@@ -1960,6 +2019,12 @@ function render(){ renderCore(); syncSegs(); condSync(); }   // v5: keep the seg
 /* ---------- preview 2: the result as an answer ---------- */
 const DL={acei:'ACEi',arb:'ARB',ccb:'CCB',thz:'thiazide-like',loop:'משתן לולאה',mra:'MRA',bb:'BB',ndhp:'NDHP',alpha:'חוסם אלפא',central:'מתילדופה',vaso:'מרחיב כלי דם'};
 const TXL=[['t_acei','ACEi'],['t_arb','ARB'],['t_ccb','CCB'],['t_thz','משתן תיאזידי'],['t_loop','משתן לולאה'],['t_mra','MRA'],['t_bb','BB'],['t_alpha','חוסם אלפא'],['t_ndhp','NDHP'],['t_other','תרופה אחרת']];
+// v16: a combination formula ("ACEi/ARB + CCB/thiazide-like"): one left-to-right unit, a pill per drug slot. Only when every slot is Latin.
+const COMBO_TOK='[A-Za-z][\\w-]*(?: [a-z][a-z-]*)?', COMBO_SLOT=COMBO_TOK+'(?:/'+COMBO_TOK+')*';
+const COMBO_SRC='(^|[^\\w/-])('+COMBO_SLOT+'(?: \\+ '+COMBO_SLOT+')+)(?![\\w/-])(?!\\s*\\+)';
+function hasCombo(t){return new RegExp(COMBO_SRC).test(String(t||''));}
+function comboHTML(h){return h.replace(new RegExp(COMBO_SRC,'g'),(m,pre,f)=>pre+'<bdi class="combo" dir="ltr">'+f.split(' + ').map(x=>'<span class="slot">'+x+'</span>').join(' <span class="plus">+</span> ')+'</bdi>');}
+function nobrHTML(h){return h.replace(/[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)+/g,'<span class="nw">$&</span>');}   // v16: never break "thiazide-like" at its hyphen
 const VERB=/^(להוסיף|להחליף|להתחיל|להעלות|להפסיק|להגביר|לעבור|לשקול|להמשיך|לאשר|להשאיר|לשנות|קודם|שתי תרופות|שלוש תרופות|מונותרפיה|ביעד|הפניה)/;
 const SECS=[['alerts','ל״ד חמור בלי תסמינים'],['plan','טיפול ותרופות'],['target','יעד ורצפה'],['follow','מעקב'],['workup','בירור'],['avoid','להימנע'],['decision','החלטה']];
 let V2=null;
@@ -1990,6 +2055,7 @@ function heroOf(O){
       extra=plan.slice(plan.indexOf(first)+1).filter(i=>i.l!=='crit'&&i.l!=='alert').slice(0,2);
       extra.forEach(i=>used.push(i));
     } else if(s0.length<=30&&VERB.test(s0)&&restS){ head=noDot(s0); sub=restS; }
+    else if(lead&&lead.length<=60&&VERB.test(lead)&&lead.indexOf('. ')<0&&hasCombo(rest)){ head=lead; sub=rest; }   // v16: a combination goes under the head
     else if(t.length<=48){ head=noDot(t); }
     else if(lead&&lead.length<=60&&VERB.test(lead)&&lead.indexOf('. ')<0){ head=lead; sub=rest; }
     else { head=act||noDot(s0); sub=t; }
@@ -2033,7 +2099,7 @@ function drugRow(S,O,H){
   if(S.mode!=='treated') return '';
   const cur=TXL.filter(x=>S[x[0]]).map(x=>'<span class="v2-drug">✓ '+esc(x[1])+'</span>');
   let add='';
-  if(/^להוסיף/.test(H.head)&&O.drugs&&O.drugs.length){const ls=[...new Set(O.drugs.map(k=>DL[k]).filter(Boolean))];if(ls.length)add='<span class="v2-drug add">+ '+esc(ls.join(' או '))+'</span>';}
+  if(/^להוסיף/.test(H.head)&&O.drugs&&O.drugs.length){const ls=[...new Set(O.drugs.map(k=>DL[k]).filter(Boolean))];if(ls.length)add='<span class="v2-drug add">+ '+esc(ls.join(ls.every(x=>/^[ -~]+$/.test(x))?'/':' או '))+'</span>';}   // v16: '/' between Latin alternatives
   return (cur.length||add)?'<div class="v2-drugs">'+cur.join('')+add+'</div>':'';
 }
 function moreRows(O,used){
@@ -2058,8 +2124,8 @@ function v2HTML(O,S){
   V2={O,S};
   h+='<div class="v2-status t-'+(main.c||'acc')+'"'+(stSrc?' data-src="'+stSrc+'"':'')+'><span class="v2-dot" aria-hidden="true"></span>'+esc(status)+'</div>'+gaugeHTML(O,S)+'</div>';
   if(B.warn.length) h+='<ul class="v2-warn">'+B.warn.map(i=>'<li class="l-'+i.l+'" data-src="'+srcKey(i)+'">'+txHTML(i.t,true)+'</li>').join('')+'</ul>';
-  h+='<section class="v2-hero"'+(H.src?' data-src="'+H.src+'"':'')+'><div class="v2-eyebrow">'+esc(H.eyebrow)+'</div><h2 class="v2-head">'+esc(H.head)+'</h2>'+
-    (H.sub?'<p class="v2-sub">'+esc(H.sub)+'</p>':'')+
+  h+='<section class="v2-hero"'+(H.src?' data-src="'+H.src+'"':'')+'><div class="v2-eyebrow">'+esc(H.eyebrow)+'</div><h2 class="v2-head">'+nobrHTML(esc(H.head))+'</h2>'+
+    (H.sub?'<p class="v2-sub">'+(hasCombo(H.sub)?comboHTML(esc(/^[^.]*\.$/.test(H.sub)?noDot(H.sub):H.sub)):nobrHTML(esc(H.sub)))+'</p>':'')+
     (H.extra.length?'<ul class="v2-extra">'+H.extra.map(i=>'<li data-src="'+srcKey(i)+'">'+txHTML(i.t,true)+'</li>').join('')+'</ul>':'')+
     drugRow(S,O,H)+'</section>';
   if(F.length) h+='<dl class="v2-facts">'+F.map(f=>'<div data-src="'+srcKey(f.item)+'"><dt>'+f.k+'</dt><dd><span class="v2-v">'+esc(f.v)+'</span>'+(f.sub?'<span class="v2-s">'+esc(f.sub)+'</span>':'')+'</dd></div>').join('')+'</dl>';
@@ -2197,7 +2263,7 @@ const RULES=[
  ['הערכת תפקוד','גיל 65-79: שאלה אם צריך הערכת ADL. מגיל 80: שדה תפקוד שקובע סף ויעד.',P('91, 93, 95-96')],
  ['מונו מול שילוב','מונותרפיה: SBP 140-150 עם סיכון נמוך, גיל 80 ומעלה, או שבריריות. אחרים: שתי תרופות, עדיף בכדור אחד.',P(65)],
  ['תרופה ראשונה מגיל 85 או בשבריריות','CCB או RAS, אחר כך משתן במינון נמוך. לא BB ולא אלפא כקו ראשון.','החלטה; '+P(93)+'; ESC 2024'],
- ['יל״ד עמיד','לא ביעד 130/80 על RAS + CCB + משתן במינון מרבי, 3-6 חודשים, באישור ABPM/HBPM. משתן לולאה נספר רק ב-eGFR מתחת ל-45; מעל זה להחליף ל-thiazide-like.',P('8, 82, 84')+'; החלטה'],
+ ['יל״ד עמיד','לא ביעד 130/80 על ACEi/ARB + CCB + משתן במינון מרבי, 3-6 חודשים, באישור ABPM/HBPM. משתן לולאה נספר רק ב-eGFR מתחת ל-45; מעל זה להחליף ל-thiazide-like.',P('8, 82, 84')+'; החלטה'],
  ['תרופה רביעית','K עד 4.5 ו-eGFR מעל 45: ספירונולקטון 12.5-25 עד 50 (ב-eGFR 30-45 בזהירות; מתחת ל-30 להימנע בשגרה). דופק מעל 80: BB. דופק מתחת ל-60 ו-K מעל 4.5: אלפא.','החלטה; ESC 2024; '+P('63, 73, 83-84')],
  ['הגנה כלייתית: קרנדיה ו-SGLT2i','ב-CKD עם אלבומינוריה או סוכרת (eGFR 20 ומעלה): לשקול SGLT2i. בסוכרת עם CKD ואלבומינוריה על RAS מרבי (eGFR 25 ומעלה ו-K עד 4.8, ללא MRA סטרואידלי): לשקול finerenone (קרנדיה).','ADA/KDIGO 2024; '+P(143)],
  ['BB באסתמה','להימנע. עם התוויה מחייבת: סלקטיבי ללב, עם אזהרה.','החלטה; '+P('70, 74')],
