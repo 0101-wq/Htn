@@ -2,8 +2,8 @@
   <!-- Rounded-square app icon ("any" purpose): manometer dial with a needle in the elevated zone. -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0F7A66"/>
-      <stop offset="1" stop-color="#095246"/>
+      <stop offset="0" stop-color="#3953D6"/>
+      <stop offset="1" stop-color="#2236A6"/>
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
@@ -12,6 +12,6 @@
     <path d="M402.7 268.8 A150 150 0 0 1 396.95 351.3" fill="none" stroke="#F2B84B" stroke-width="36" stroke-linecap="round"/>
     <line x1="256" y1="300" x2="326.7" y2="215.7" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
     <circle cx="256" cy="300" r="30" fill="#FFFFFF"/>
-    <circle cx="256" cy="300" r="11" fill="#0B6655"/>
+    <circle cx="256" cy="300" r="11" fill="#2B46C2"/>
   </g>
 </svg>

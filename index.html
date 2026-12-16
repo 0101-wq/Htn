@@ -4,522 +4,348 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מנווט יתר לחץ דם</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="גרסה 17 של כלי עזר להחלטה ביתר לחץ דם לרופאים, בעברית, לפי ההנחיות הישראליות 2026. ממלאים שדות עם שם (ל״ד במרפאה, ביקורים, גיל, מין, דופק) במקלדת ל״ד, ונתונים נוספים (רקע, מעבדה, ל״ד בבית, ABPM) מוצגים עם מה שחסר. ההמלצה מתעדכנת מיד באותו מסך: שלב הטיפול, יעד, מעקב, סיכום המקרה לרשומה, מפת ל״ד ומקורות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
 <style>
+/* Design B: one screen. The case reads like a case presentation, the answer like the A/P of a clinic note.
+   Palette: paper, sheet, navy ink, one "pen" blue for everything you can tap; zone colours only on the BP map. */
 :root{
   color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#F4F6F4; --surface:#FFFFFF; --sunk:#EBEFEC; --fg:#18211E; --muted:#56635D; --line:#D5DDD8;
-  --accent:#0B6655; --accent-soft:#DDEFE8; --on-accent:#FFFFFF;
-  --crit:#B3261E; --crit-soft:#FBE9E7; --warn:#8A5A00; --warn-soft:#FFF2D6; --ok:#1E6E3A; --ok-soft:#E3F2E7; --info:#3F4E8C; --info-soft:#E8EBF7;
-  --f-display:"IBM Plex Sans Hebrew","Arial Hebrew","Segoe UI",Arial,sans-serif;
-  --f-body:"IBM Plex Sans Hebrew","Arial Hebrew","Segoe UI",Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r:10px;
+  --paper:#F3F4F7; --sheet:#FFFFFF; --ink:#141B2D; --ink2:#566073; --rule:#D8DCE4; --rule2:#C3C9D4;
+  --pen:#2B46C2; --pen-wash:#E9EDFB; --on-pen:#FFFFFF;
+  --crit:#B3261E; --crit-wash:#FCE9E7; --warn:#7A5200; --warn-wash:#FFF3D4; --ok:#1E6E3A; --ok-wash:#E4F2E8;
+  --z-opt:#DCEFE1; --z-norm:#BFE3CB; --z-elev:#F8EDAA; --z-g1:#F9D09F; --z-g2:#F1A988; --z-g3:#DF8379;
+  --floor:#2F4A8C; --dot:#141B2D;
+  --f:"Assistant","Arial Hebrew","Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1412; --surface:#161D1A; --sunk:#1D2622; --fg:#E4EBE7; --muted:#9AA9A2; --line:#2B3632;
-  --accent:#4CC2A4; --accent-soft:#16332B; --on-accent:#08241D;
-  --crit:#FF8A80; --crit-soft:#3A1614; --warn:#F2B84B; --warn-soft:#33270E; --ok:#7BD495; --ok-soft:#142E1C; --info:#A9B5F2; --info-soft:#1E2340;
-  color-scheme:dark}}
+  color-scheme:dark;
+  --paper:#0D111B; --sheet:#161C2B; --ink:#E7EBF3; --ink2:#9CA6B8; --rule:#2A3245; --rule2:#3A445A;
+  --pen:#9FB1FF; --pen-wash:#1F2849; --on-pen:#0D111B;
+  --crit:#FF8A80; --crit-wash:#3A1715; --warn:#F2B84B; --warn-wash:#33270E; --ok:#7BD495; --ok-wash:#132C1C;
+  --z-opt:#17301F; --z-norm:#1E4329; --z-elev:#4A4416; --z-g1:#5B3B14; --z-g2:#622D1A; --z-g3:#5E1F1C;
+  --floor:#B8C4FF; --dot:#F3F5FA;
+}}
 :root[data-theme="dark"]{
-  --bg:#0F1412; --surface:#161D1A; --sunk:#1D2622; --fg:#E4EBE7; --muted:#9AA9A2; --line:#2B3632;
-  --accent:#4CC2A4; --accent-soft:#16332B; --on-accent:#08241D;
-  --crit:#FF8A80; --crit-soft:#3A1614; --warn:#F2B84B; --warn-soft:#33270E; --ok:#7BD495; --ok-soft:#142E1C; --info:#A9B5F2; --info-soft:#1E2340;
-  color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  color-scheme:dark;
+  --paper:#0D111B; --sheet:#161C2B; --ink:#E7EBF3; --ink2:#9CA6B8; --rule:#2A3245; --rule2:#3A445A;
+  --pen:#9FB1FF; --pen-wash:#1F2849; --on-pen:#0D111B;
+  --crit:#FF8A80; --crit-wash:#3A1715; --warn:#F2B84B; --warn-wash:#33270E; --ok:#7BD495; --ok-wash:#132C1C;
+  --z-opt:#17301F; --z-norm:#1E4329; --z-elev:#4A4416; --z-g1:#5B3B14; --z-g2:#622D1A; --z-g3:#5E1F1C;
+  --floor:#B8C4FF; --dot:#F3F5FA;
+}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
-[hidden]:not([hidden=until-found i]){display:none!important}
-img{max-width:100%}
-body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
-.app{max-width:1280px;margin:0 auto;padding-block:20px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
-h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0;text-wrap:balance}
-.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tools label{font-size:13px;color:var(--muted)}
-select,input[type=number]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
-input[type=number]{width:100%;font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
-select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
-@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
-form{display:flex;flex-direction:column;gap:14px;min-width:0}
-fieldset{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 16px 16px;margin:0;min-width:0}
-legend{font-family:var(--f-display);font-weight:700;font-size:18px;padding:0 6px}
-.hint{color:var(--muted);font-size:13px;margin:2px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px}
-.field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field>span{font-size:13px;color:var(--muted)}
-.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;direction:ltr}
-.pair i{font-style:normal;color:var(--muted);font-family:var(--f-mono)}
-.unit{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px}
-.checks label,.radio label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
-.checks input,.radio input{margin-top:4px;accent-color:var(--accent)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-wrap:wrap}
-.seg label{display:flex;align-items:center;gap:6px;padding:7px 12px;cursor:pointer;font-size:14px;border-inline-start:1px solid var(--line)}
-.seg label:first-child{border-inline-start:0}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:var(--accent);color:var(--on-accent)}
-.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
-.sublabel{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
-.oob{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit}
+a{color:var(--pen)}
+:focus-visible{outline:2.5px solid var(--pen);outline-offset:2px;border-radius:6px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-aside#results{position:sticky;top:max(12px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:12px;min-width:0;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-inline-end:2px}
-@media (max-width:980px){aside#results{position:static;max-height:none;overflow:visible}}
-.verdict{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.bp{font-family:var(--f-mono);font-size:34px;font-variant-numeric:tabular-nums;direction:ltr;line-height:1}
-.bp small{font-size:13px;color:var(--muted);margin-inline-start:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);white-space:nowrap}
-.chip.c-crit{background:var(--crit-soft);color:var(--crit);border-color:transparent}
-.chip.c-warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
-.chip.c-ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
-.chip.c-acc{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.card h2{font-family:var(--f-display);font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
-.card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
-.card.stop{border:2px solid var(--crit);background:var(--crit-soft)}
-.card.stop h2{color:var(--crit)}
-.card.stop h2 .dot{background:var(--crit)}
-ul.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-ul.items li{display:flex;gap:8px;align-items:flex-start;min-width:0}
-ul.items li .mk{flex:none;width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:9px}
-ul.items li.l-crit .mk{background:var(--crit)} ul.items li.l-warn .mk{background:var(--warn)} ul.items li.l-ok .mk{background:var(--ok)} ul.items li.l-key .mk{background:var(--accent)}
-ul.items li.l-key .tx{font-weight:600}
-ul.items li.l-crit .tx{color:var(--crit);font-weight:600}
-ul.items li.l-alert{background:var(--warn-soft);border-radius:6px;padding:6px 8px}
-ul.items li.l-alert .mk{background:var(--warn)}
-ul.items li.l-alert .tx{color:var(--warn);font-weight:600}
-.tx{min-width:0;flex:1}
-.ref{font-size:11.5px;color:var(--muted);background:var(--sunk);border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap;display:inline-block}
-.ref.ext{color:var(--info);background:var(--info-soft)}
-.drugs{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-details.dg{border:1px solid var(--line);border-radius:8px;background:var(--sunk)}
-details.dg summary{cursor:pointer;padding:8px 10px;font-weight:600;font-size:14px}
-.dnote{font-size:12.5px;color:var(--muted);padding:0 10px 10px}
-.lowend{color:var(--warn);font-weight:600}
-.empty{color:var(--muted)}
-.bp2{font-family:var(--f-mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.card.inval{border:2px solid var(--warn);background:var(--warn-soft)}
-.card.inval h2{color:var(--warn)}
-.card.inval h2 .dot{background:var(--warn)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-select:disabled{opacity:.6;cursor:not-allowed}
-section.rules{margin-top:28px}
-section.rules h2{font-family:var(--f-display);font-size:22px;margin:0 0 4px}
-.rulegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
-.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
-.rule b{display:block;font-size:14px;margin-bottom:4px}
-.rule p{margin:0;font-size:13.5px;color:var(--fg)}
-.rule .src{font-size:12px;color:var(--muted);margin-top:6px}
-footer.disc{margin-top:24px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-.mbar{display:none}
-@media (prefers-reduced-motion:no-preference){.card,.verdict{transition:border-color .2s}}
+.pv{margin:0;padding:8px 16px;background:var(--warn-wash);color:var(--warn);font-size:15px;font-weight:600;text-align:center}
+.pv a{color:inherit}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar h1{flex:1;min-width:0;margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn{padding:0 14px}
+.bar .sm{display:none}
+@media (max-width:379px){.bar .lg{display:none}.bar .sm{display:inline}}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--pen);background:var(--pen);color:var(--on-pen);font-weight:700;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pen)}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 
-/* --- interface v2: short form, bottom line first, folded detail --- */
-input[type=text].bpin{font:inherit;font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;min-width:0;direction:ltr;text-align:right}
-input.bpin.bad{border-color:var(--crit);background:var(--crit-soft)}
-.tabs{display:flex;gap:6px;margin:-6px 0 16px;flex-wrap:wrap}
-.tabs button{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:14px}
-.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.tabs .t-result,.tabs .m{display:none}
-.pane-rules{display:none}
-.app[data-view=rules] .layout{display:none}
-.app[data-view=rules] .pane-rules{display:block;margin-top:0}
-@media (min-width:981px){.app[data-view=result] .tabs .t-form{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}}
-@media (max-width:980px){
-  .tabs{position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0;margin:-8px 0 12px}
-  .tabs .t-result{display:inline-flex}.tabs .m{display:inline}.tabs .d{display:none}
-  .app[data-view=form] #results{display:none}
-  .app[data-view=result] #f{display:none}
-  .app[data-view=result] ~ .mbar,.app[data-view=rules] ~ .mbar{display:none}
-}
-.pills{display:flex;flex-wrap:wrap;gap:7px}
-.pills label{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s;gap:5px}
-.pills input{position:absolute;opacity:0;pointer-events:none}
-.pills label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.pills label:has(input:checked)::before{content:"✓";font-weight:700;font-size:12.5px;line-height:1}
-.pills label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-details.more{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
-details.more.flat{margin-top:0;border-top:0;padding-top:0}
-details.more>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);padding:4px 0}
-details.more[open]>summary{margin-bottom:8px}
-details.more .cnt{font-weight:500;font-size:12.5px;color:var(--muted);margin-inline-start:6px}
-fieldset.slim{padding:10px 16px}
-.vtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.reftog{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
-.reftog input{accent-color:var(--accent)}
-#results.norefs .ref{display:none}
-.card.bl{border:2px solid var(--accent)}
-.card.bl dl{margin:0;display:flex;flex-direction:column;gap:8px}
-.card.bl dl>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:baseline}
-.card.bl dt{font-size:12.5px;color:var(--muted);font-weight:600}
-.card.bl dd{margin:0;min-width:0}
-.card.bl dd p{margin:0 0 4px;font-weight:600}
-.card.bl dd p:last-child{margin-bottom:0}
-.card.bl .warns{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.foldhint{margin:4px 2px -4px;font-size:12.5px;color:var(--muted)}
-details.fold{padding:0}
-details.fold>summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;align-items:center}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary h2{margin:0;flex:1;font-size:16px}
-details.fold>summary::after{content:"";width:8px;height:8px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-inline-start:8px;flex:none}
-details.fold[open]>summary::after{transform:rotate(-135deg)}
-details.fold>ul.items,details.fold>.drugs{padding:0 16px 14px;margin-top:0}
-details.fold>.drugs{padding-top:2px}
-.card h2 .n{font-family:var(--f-body);font-size:12px;font-weight:500;color:var(--muted);background:var(--sunk);border-radius:999px;padding:1px 7px}
-.chgdot{width:8px;height:8px;border-radius:50%;background:var(--info);flex:none}
-ul.items li.chg,.card.bl dd p.chg{box-shadow:inset 3px 0 0 var(--info);padding-inline-start:8px}
-[dir=rtl] ul.items li.chg,[dir=rtl] .card.bl dd p.chg{box-shadow:inset -3px 0 0 var(--info)}
-.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-@media (max-width:980px){
-  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:0!important}
-  .mbar button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:0;background:transparent;text-align:start;
-    padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .mbar .mtxt{flex:1;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .mbar .go{color:var(--accent);font-weight:600;white-space:nowrap;font-size:13.5px}
-}
+/* the case (v17 trial): every field carries its name, as in the app; one quiet card and big values, as in design B.
+   Dashed blue = still needed. The case sentence is now written from the fields, in the summary at the end of the answer. */
+.case{margin:14px 0 0;padding:10px 10px 12px;background:var(--sheet);border-radius:18px}
+.mode{display:flex;padding:3px;border-radius:12px;background:var(--paper);margin-bottom:8px}
+.mode button{flex:1 1 0;min-height:38px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink2);font-weight:700;font-size:16px;cursor:pointer}
+.mode button.on{background:var(--sheet);color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.flds{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.fld{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:1px;min-width:0;min-height:58px;margin:0;padding:6px 10px 7px;border:1.5px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink);text-align:start;font:inherit}
+.fld.s3{grid-column:span 3;padding-inline:8px}.fld.s5{grid-column:span 5}.fld.s6{grid-column:span 6}.fld.s7{grid-column:span 7}.fld.s12{grid-column:1/-1}
+.fld.s3 .vl{font-size:22px}
+button.fld{cursor:pointer}
+button.fld:hover{border-color:var(--rule2)}
+.fld .lb{font-size:14px;font-weight:600;line-height:1.2;color:var(--ink2)}
+.fld .lb small{margin-inline-start:4px;font-size:14px;font-weight:600;opacity:.85}
+.fld .vl{font-size:23px;font-weight:800;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld .vl small{margin-inline-start:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.fld .vl.tx{font-size:17px;font-weight:700;line-height:1.3;white-space:normal}
+.fld .ph{color:var(--rule2)}
+.fld .sub{font-size:14px;line-height:1.3;color:var(--ink2)}
+.fld.need{border-style:dashed;border-color:var(--pen);background:var(--pen-wash)}
+.fld.need .vl{color:var(--pen)}
+.fld.nudge{border-color:var(--warn);background:var(--warn-wash)}
+.fld.nudge .vl{color:var(--warn)}
+.sg{display:flex;gap:2px;margin-top:2px;padding:2px;border-radius:10px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.sg button{flex:1 1 0;min-width:0;min-height:32px;padding:0 4px;border:0;border-radius:8px;background:none;color:var(--ink2);font:700 16px/1 var(--f);cursor:pointer}
+.sg button[aria-checked="true"]{background:var(--pen-wash);color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.more-h{margin:12px 2px 6px;font-size:14px;font-weight:700;color:var(--ink2)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mi{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;min-width:0;min-height:46px;margin:0;padding:5px 10px 6px;border:1px solid var(--rule2);border-radius:10px;background:none;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
+.mi:hover{border-color:var(--pen)}
+.mi .lb{font-size:15px;font-weight:700;line-height:1.3}
+.mi .st{max-width:100%;font-size:14px;line-height:1.3;color:var(--ink2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;unicode-bidi:plaintext;text-align:right}
+.mi.has{border-color:var(--pen);background:var(--pen-wash)}
+.mi.has .st{color:var(--pen);font-weight:700}
+.mi.nudge{border-color:var(--warn);background:var(--warn-wash)}
+.mi.nudge .st{color:var(--warn);font-weight:700}
+.mi.crit{border-color:var(--crit);background:var(--crit-wash)}
+.mi.crit .st{color:var(--crit);font-weight:700}
+.rec .case-line{margin:0 0 12px;font-size:19px;line-height:1.7}
+.rec .case-line b{font-weight:800}
+.go{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border:0;border-top:1px solid var(--rule);background:color-mix(in srgb,var(--sheet) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(8,12,24,.10);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.go-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.go-s{display:block;font-size:14px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go-s::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:6px;border-radius:50%;background:currentColor;vertical-align:1px}
+.go-h{font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go-cta{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--pen);color:var(--on-pen);font-size:16px;font-weight:800}
+.go-cta i{font-style:normal}
+@media (prefers-reduced-motion:no-preference){.go:not([hidden]){animation:go-in .16s ease-out}@keyframes go-in{from{transform:translateY(100%)}to{transform:none}}}
+#answer{scroll-margin-top:72px}
 
-/* --- v3 UI & Clinical UX Upgrades --- */
-.bg-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;margin-top:4px}
-.cat-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--fg);font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-align:right;transition:background .15s,border-color .15s,color .15s;user-select:none}
-.cat-btn:hover{border-color:var(--accent)}
-.cat-btn[aria-expanded="true"]{background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.cat-btn.has-active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
-.cat-btn.cat-direct{position:relative;justify-content:flex-start}
-.cat-btn.cat-direct input{position:absolute;opacity:0;pointer-events:none}
-.cat-btn.cat-direct:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
-.cat-btn.cat-direct:has(input:checked)::before{content:"✓";font-weight:700;font-size:13px}
-.cat-btn.cat-direct:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.cat-meta{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto}
-.cat-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;font-family:var(--f-mono)}
-.cat-arr{font-size:12px;color:var(--muted);transition:transform .15s}
-.cat-btn[aria-expanded="true"] .cat-arr{transform:rotate(180deg);color:var(--accent)}
-.cat-panels{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.cat-panel{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.cat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
-.cat-close{border:0;background:transparent;color:var(--muted);font-size:12px;padding:2px 6px;cursor:pointer}
-.cat-close:hover{color:var(--fg)}
-
-/* Enhanced Gauge */
-.gauge{margin-top:16px;direction:ltr}
-.gtrack{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,var(--crit-soft) 0%,var(--crit-soft) 20%,var(--sunk) 20%,var(--sunk) 60%,var(--warn-soft) 60%,var(--crit-soft) 100%);border:1px solid var(--line);margin-top:28px;overflow:visible}
-.gband{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.42;border-radius:999px}
-.gfloor{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--crit);z-index:2}
-.gm{position:absolute;top:-5px;width:4px;height:22px;background:var(--fg);transform:translateX(-50%);border-radius:3px;z-index:3}
-.gm.home{background:var(--muted)}
-.gm b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:12px;font-weight:600;white-space:nowrap;padding:1px 7px;border-radius:999px;background:var(--fg);color:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.gm.home b{font-family:var(--f-body);background:var(--sunk);color:var(--fg);border:1px solid var(--line);font-weight:500}
-.glab{display:flex;justify-content:space-between;direction:rtl;font-size:12px;color:var(--muted);margin-top:8px}
-
-/* Responsive Drug Cards */
-.dlist{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
-.ditem{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.dmain{min-width:160px;flex:1}
-.dname{font-weight:600;font-size:13.5px;color:var(--fg)}
-.dheb{font-size:12px;color:var(--muted);margin-inline-start:6px}
-.dbrand{font-size:12.5px;color:var(--muted);margin-top:2px}
-.dspecs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dtag{font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
-.dtag b{font-family:var(--f-mono);font-weight:600;direction:ltr;display:inline-block}
-.dtag.d-range.lowend{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
-
-/* Rich Empty State */
-.empty-state{text-align:center;padding:20px 12px 10px}
-.empty-ill{width:76px;height:76px;margin:0 auto 10px;color:var(--accent);opacity:.9}
-.empty-title{font-family:var(--f-display);font-weight:700;font-size:17px;margin:0 0 4px;color:var(--fg)}
-.empty-sub{font-size:13.5px;color:var(--muted);margin:0 auto 14px;max-width:360px}
-.empty-samples{border-top:1px dashed var(--line);padding-top:12px;margin-top:8px;text-align:right}
-.empty-samples-lbl{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:8px}
-.empty-samples .samples{margin-top:0;gap:6px}
-.empty-samples .samples button{font-size:13px;padding:5px 10px;background:var(--sunk)}
-.empty-samples .samples button:hover{border-color:var(--accent);color:var(--accent)}
-
-/* Noscript & Share Menu & Toast */
-.noscript-alert{background:#FBE9E7;color:#B3261E;border:2px solid #B3261E;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;line-height:1.5}
-.noscript-alert b{display:block;font-size:16px;margin-bottom:4px}
-.share-wrap{position:relative;display:inline-block}
-.share-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:50;min-width:260px;max-width:calc(100vw - 16px);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;display:flex;flex-direction:column;gap:4px}
-.share-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:right;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;transition:background .15s}
-.share-item:hover{background:var(--sunk)}
-.share-item b{font-size:13.5px;font-weight:600;color:var(--fg)}
-.share-item small{font-size:12px;color:var(--muted)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;background:var(--fg);color:var(--surface);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:opacity .2s}
-
-/* v4 (Nov 2026): field borders at 3:1 contrast, home label under the gauge, 44 px touch targets */
-:root{--field-line:#83938C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--field-line:#62716A}}
-:root[data-theme="dark"]{--field-line:#62716A}
-select,input[type=number],input[type=text].bpin{border-color:var(--field-line)}
-input.bpin.bad{border-color:var(--crit)}
-.gm.home b{bottom:auto;top:calc(100% + 4px)}
-.gtrack:has(.gm.home){margin-bottom:26px}
-@media (pointer:coarse){
-  .tools button,.tabs button,select,input[type=number],input[type=text].bpin,.seg label,.pills label,.cat-btn,.reftog{min-height:44px}
-  .cat-close{min-height:44px;min-width:44px}
-  details.more>summary{padding-block:11px}
-}
-/* v6: when the share button sits at the right edge (phones, narrow windows) the menu opens leftward */
-.share-menu.flip{inset-inline-end:auto;inset-inline-start:0}
-/* v5: segmented buttons for short choice lists */
-.segsel{display:flex;width:100%;border-color:var(--field-line)}
-.segsel label{flex:1;justify-content:center;text-align:center;padding-inline:6px;line-height:1.25}
-.segsel.auto label{flex:1 1 auto}
-.segsel.col{flex-direction:column}
-.segsel.col label{justify-content:flex-start;text-align:start;border-inline-start:0;border-top:1px solid var(--line)}
-.segsel.col label:first-child{border-top:0}
-.segsel.is-disabled{opacity:.6;pointer-events:none}
-.field.wide{grid-column:1/-1}
-
-/* --- v9: source marker (i) and source sheet --- */
-.srcbtn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin-block:-12px;margin-inline:-6px -12px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);vertical-align:middle;-webkit-tap-highlight-color:transparent}
-.srcbtn i{display:block;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;font:700 12px/17px var(--f-mono);font-style:normal;text-align:center}
-.srcbtn.ext{color:var(--info)}
-@media (hover:hover){.srcbtn:hover i{background:var(--sunk)}}
-.srcbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
-.card.bl dd p{display:flex;gap:8px;align-items:flex-start}
-.rule .src{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dnote .srcbtn{margin-inline:0 -12px}
-html:has(dialog.srcdlg[open]){overflow:hidden}
-dialog.srcdlg{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:min(86vh,760px);margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--surface);color:var(--fg);box-shadow:0 -8px 32px rgba(0,0,0,.28);overflow:auto;overscroll-behavior:contain}
-dialog.srcdlg::backdrop{background:rgba(10,15,13,.5)}
-@media (min-width:700px){dialog.srcdlg{margin:auto;border-radius:16px}}
-.sd-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
-[dir=rtl] .sd-head{padding:6px 16px 6px 8px}
-.sd-head h2{margin:0;font-family:var(--f-display);font-size:17px}
-.sd-x{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:18px;line-height:1}
-.sd-body{padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
-.sd-item{margin:0;font-weight:600}
-.sd-raw{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
-.sd-src{border:1px solid var(--line);border-radius:10px;padding:10px 12px 4px;background:var(--bg)}
-.sd-src.ext{background:var(--info-soft)}
-.sd-src h3{margin:0 0 6px;font-family:var(--f-display);font-size:14.5px}
-.sd-src.ext h3{color:var(--info)}
-.sd-pages{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
-.sd-pages li{display:flex;flex-wrap:wrap;gap:2px 8px}
-.sd-pages b{font-weight:600;white-space:nowrap}
-.sd-title{margin:0 0 2px;font-size:13.5px;font-weight:600;text-align:start}
-.sd-cite{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
-.sd-note{margin:0 0 6px;font-size:13.5px}
-.sd-links{margin:0;display:flex;flex-wrap:wrap;gap:0 16px}
-.sd-links a,.linkish{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-ul.biblio{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-ul.biblio li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 0;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
-ul.biblio li b{font-size:14px}
-ul.biblio li span{color:var(--muted)}
-ul.biblio li a{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
-
-/* --- design preview (Dec 2026): larger type, quieter chrome --- */
-.pv-banner{margin:0 0 8px;padding:5px 12px;border-radius:8px;background:var(--info-soft);color:var(--info);font-size:14px}
-body{font-size:16px;line-height:1.6}
-@media (max-width:980px){body{font-size:17px}}
-.sub{font-size:15px}
-.hint,.field>span,.sublabel,.unit,.foldhint,.reftog,.tools label{font-size:15px}
-.unit,.bp2{font-family:var(--f-body)}
-input.bpin::placeholder,input[type=number]::placeholder{font-family:var(--f-body)}
-.bp2{font-size:16px}
-.chip{font-size:14px;padding:4px 12px}
-.chipline{margin:8px 0 18px;font-size:15px;color:var(--muted)}
-.ref{font-size:14px}
-.card h2{font-size:18px}
-details.fold>summary h2{font-size:17px}
-.card h2 .n{font-size:14px}
-.checks label,.radio label,.seg label,.pills label,.cat-btn,details.more>summary{font-size:16px}
-legend{font-size:19px}
-.rule b{font-size:16px}
-.rule p{font-size:15px}
-.rule .src{font-size:14px}
-.dnote,.dbrand,.dheb{font-size:14px}
-.dname{font-size:15px}
-.dtag,.gm b,.glab,.cat-cnt,.cat-head,.cat-close,.share-item small,.empty-samples-lbl,.empty-sub,details.more .cnt{font-size:14px}
-.share-item b{font-size:15px}
-.sd-raw,.sd-cite{font-size:14px}
-.sd-pages,.sd-title,.sd-note{font-size:15px}
-.sd-src h3{font-size:16px}
-footer.disc{font-size:14px}
-.mbar .mtxt,.mbar .go{font-size:15px}
-ul.biblio li{font-size:15px}
-.card.bl dl{gap:14px}
-.card.bl dl>div{display:block}
-.card.bl dt{font-size:14px;margin-bottom:2px}
-.card.bl dd p{font-weight:400}
-ul.items li.l-key .tx,ul.items li.l-crit .tx,ul.items li.l-alert .tx{font-weight:400}
-.tx b.lead{font-weight:600}
-ul.items{gap:10px}
-details.fold[data-k=avoid] h2 .dot{background:var(--warn)}
-.srcbtn i{width:18px;height:18px;border-width:1px;font:600 11px/16px var(--f-mono);opacity:.7}
-#results ul.items li,#results .card.bl dd p{cursor:pointer}
-.more-btn{display:none}
-.more-items{display:contents}
-@media (max-width:980px){
-  header.top{flex-wrap:wrap;align-items:center;row-gap:4px;padding-bottom:10px;margin-bottom:10px}
-  header.top>div:first-child{display:contents}
-  header.top h1{order:1;flex:1;font-size:21px}
-  .tools{order:2;flex-wrap:nowrap}
-  #share-btn{white-space:nowrap}
-  header.top .sub{display:none;order:3;flex-basis:100%;margin:0;font-size:14px}
-  .app[data-view=form] header.top .sub{display:block}
-  .segsel label{font-size:15px;padding-inline:4px;white-space:nowrap}
-  .more-wrap{position:relative}
-  .more-btn{display:inline-grid;place-items:center;min-width:44px;min-height:44px;font-size:22px;line-height:1;padding:0}
-  .more-items{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;flex-direction:column;gap:4px}
-  .more-wrap.open .more-items{display:flex}
-  .more-items button{border:0;text-align:start;width:100%}
-  .app{padding-block:12px 96px}
-}
-
-/* --- preview 2: the result as an answer --- */
-#results .v2-top{padding:2px 2px 0}
-.v2-pat{font-size:15px;color:var(--muted)}
-.v2-bp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
-.v2-num{font:600 34px/1.15 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.5px;direction:ltr}
-.v2-unit{font:13px var(--f-mono);color:var(--muted)}
-.v2-home{font-size:16px;color:var(--muted);margin-inline-start:6px}
-.v2-status{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:16px;font-weight:600}
-.v2-dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
-.v2-status.t-ok{color:var(--ok)}.v2-status.t-warn{color:var(--warn)}.v2-status.t-crit{color:var(--crit)}.v2-status.t-acc{color:var(--accent)}
-.v2-warn{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.v2-warn li{padding:10px 12px;border-radius:12px;background:var(--warn-soft);font-size:16px;line-height:1.5;cursor:pointer}
-.v2-warn li.l-crit,.v2-warn li.l-alert{background:var(--crit-soft)}
-.v2-hero{margin-top:22px;cursor:pointer}
-.v2-eyebrow{font-size:14px;color:var(--muted)}
-.v2-head{font:600 24px/1.3 var(--f-display);margin:2px 0 0;color:var(--fg)}
-.v2-sub{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--muted)}
-.v2-extra{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
-.v2-drugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.v2-drug{font-size:15px;padding:5px 12px;border-radius:999px;background:var(--sunk);color:var(--fg)}
-.v2-drug.add{background:var(--accent-soft);color:var(--accent);border:1.5px dashed var(--accent);padding:3.5px 10.5px}
-.v2-facts{margin:22px 0 0;border-top:1px solid var(--line)}
-.v2-facts>div{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.v2-facts dt{flex:0 0 62px;font-size:15px;color:var(--muted);padding-top:2px}
-.v2-facts dd{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
-.v2-v{font-size:17px;line-height:1.45}
-.v2-s{font-size:15px;line-height:1.45;color:var(--muted)}
-.v2-moreh{margin:26px 2px 8px;font:600 15px var(--f-body);color:var(--muted)}
-.v2-more{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.v2-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;font:inherit;color:inherit;cursor:pointer;min-height:58px}
-.v2-row:last-child{border-bottom:0}
-.v2-rt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.v2-rt b{font-weight:600;font-size:17px}
-.v2-rt span{font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.v2-chev{font-size:24px;line-height:1;color:var(--muted)}
-.v2-stop{margin-top:16px;padding:14px;border-radius:14px;background:var(--crit-soft);border:1px solid var(--crit)}
-.v2-stop h2{margin:0 0 8px;color:var(--crit);font-size:19px}
-.v2-stop ul.items .srcbtn,.v2-stop .ref{display:none}
-.v2-stop ul.items li{cursor:pointer}
-.v2-stop ul.items li.chg{box-shadow:none;border-inline-start:0}
-dialog.secdlg ul.items .srcbtn,dialog.secdlg .ref{display:none}
-dialog.secdlg ul.items li{cursor:pointer}
-dialog.secdlg .hint{margin:0}
-.v2-search{margin:2px 0 12px}
-.v2-search input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);min-height:46px}
-.v2-res{display:flex;flex-direction:column;margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.v2-opt{display:block;width:100%;text-align:start;padding:11px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font:inherit;color:inherit;min-height:46px}
-.v2-opt:last-child{border-bottom:0}
-.v2-opt.on{color:var(--accent);font-weight:600}
-.v2-none{margin:0;padding:10px 12px;color:var(--muted);font-size:15px}
-.v2-sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.v2-sel:empty{display:none}
-.v2-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:15px;min-height:44px}
-.cat-arr{font-size:14px}
-.v2-nav{display:none}
-@media (max-width:980px){
-  .tabs{display:none}
-  .v2-nav{display:flex;position:fixed;inset:auto 0 0 0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-  .v2-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;background:none;border:0;border-radius:0;color:var(--muted);font:500 13px var(--f-body);min-height:56px}
-  .v2-nav button.on{color:var(--accent)}
-  .v2-nav svg{width:24px;height:24px}
-  .mbar{bottom:calc(57px + env(safe-area-inset-bottom,0px))!important;z-index:29}
-  .app[data-view=result] .mbar,.app[data-view=rules] .mbar{display:none!important}
-  .app{padding-bottom:150px}
-  form fieldset{border:0;background:none;padding:0;margin:0 0 28px;box-shadow:none}
-  form legend{font:600 19px var(--f-display);padding:0;margin:0 0 10px}
-}
-
-/* --- v16: the treatment recommendation is the highlight --- */
-.v2-hero{margin-top:20px;padding:14px 16px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent)}
-.v2-eyebrow{font-size:15px;font-weight:600;color:var(--accent)}
-.v2-head{font:700 28px/1.25 var(--f-display);margin:4px 0 0;text-wrap:balance}
-.v2-sub{margin:8px 0 0;font-size:19px;line-height:1.65;color:var(--fg)}
-.v2-extra{font-size:17px}
-.v2-drug{font-size:16px}
+/* the answer */
+.answer{margin-top:22px}
+.warns{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.warns li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--warn-wash);font-size:16px;line-height:1.5}
+.warns li.l-crit,.warns li.l-alert{background:var(--crit-wash)}
+.warns li .t{flex:1}
+.ask{margin:0 0 18px;padding:14px;border-radius:14px;background:var(--crit-wash)}
+.ask h2{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--crit)}
+.stop{padding:16px;border-radius:16px;background:var(--crit-wash);border:1.5px solid var(--crit)}
+.stop h2{margin:0 0 6px;font-size:24px;font-weight:800;color:var(--crit);line-height:1.25}
+.assess{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:700}
+.assess .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-crit{color:var(--crit)}.t-acc,.t-{color:var(--pen)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.tags li{padding:3px 10px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;background:var(--paper);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--rule2)}
+.tags .ch-crit{background:var(--crit-wash);color:var(--crit);box-shadow:inset 0 0 0 1px var(--crit)}
+.tags .ch-warn{background:var(--warn-wash);color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
+.tags .ch-acc{background:var(--pen-wash);color:var(--pen);box-shadow:none}
+.tags .ch-ok{background:var(--ok-wash);color:var(--ok);box-shadow:none}
+.order{position:relative;padding:4px 0 0}
+.act{margin:14px 0 0;font-size:18px;font-weight:700;color:var(--pen)}
+.head{margin:2px 0 0;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.4px;text-wrap:balance}
+.sub{margin:12px 0 0;font-size:20px;line-height:1.6}
 .combo{unicode-bidi:isolate;direction:ltr}
-.nw{white-space:nowrap}
-.combo .slot{display:inline-block;padding:1px 10px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
-.combo .plus{font-weight:700;color:var(--muted)}
+.combo .slot{display:inline-block;padding:2px 12px;border-radius:10px;background:var(--pen-wash);color:var(--pen);font-weight:700;white-space:nowrap}
+.combo .plus{font-weight:800;color:var(--ink2)}
+.xtra{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.why{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink2);font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.spc{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--sheet)}
+.spc summary{min-height:32px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:17px;font-weight:700;color:var(--pen)}
+.spc summary::-webkit-details-marker{display:none}
+.spc summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pen-wash);font-weight:800}
+.spc[open] summary::before{content:"−"}
+.spc ul{margin-top:8px}
+.spc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.spc li{font-size:16px;line-height:1.45}
+.spc .g{font-weight:700}
+.spc .b{color:var(--ink2)}
 
-/* --- v16: gauge with a low end and a high end; zones that worsen upward --- */
+.block{margin-top:30px}
+.block>h2{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink2)}
+.ladder{display:flex;gap:4px}
+.rung{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rung i{display:block;width:100%;height:10px;border-radius:4px;background:var(--rule)}
+.rung span{font-size:14px;color:var(--ink2);white-space:nowrap}
+.rung.done i{background:var(--rule2)}
+.rung.now i{background:var(--ink)}
+.rung.now span{color:var(--ink);font-weight:700}
+.rung.next i{background:var(--pen)}
+.rung.next span{color:var(--pen);font-weight:800}
+.ladder-cap{margin:10px 0 0;font-size:16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 26px 16px 0}
+.tl li::before{content:"";position:absolute;right:5px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--sheet);border:2.5px solid var(--pen)}
+.tl li::after{content:"";position:absolute;right:10px;top:24px;bottom:-2px;width:1.5px;background:var(--rule2)}
+.tl li:last-child::after{display:none}
+.tl b{display:block;font-size:15px;color:var(--ink2);font-weight:700}
+.tl .v{font-size:18px;line-height:1.45}
+.tl .s{display:block;font-size:15px;color:var(--ink2)}
+.target{margin:0 0 14px;font-size:18px}
+.target b{font-weight:800}
+
+.map{display:block;width:100%;height:auto;max-width:520px;direction:ltr}
+.map .z{stroke:var(--paper);stroke-width:1.5}
+.map .z-opt{fill:var(--z-opt)}.map .z-norm{fill:var(--z-norm)}.map .z-elev{fill:var(--z-elev)}.map .z-g1{fill:var(--z-g1)}.map .z-g2{fill:var(--z-g2)}.map .z-g3{fill:var(--z-g3)}
+.map .zl{font:600 14px var(--f);fill:var(--ink);opacity:.72}
+.map .ax{font:600 14px var(--f);fill:var(--ink2)}
+.map .tgt{stroke:var(--pen);stroke-width:2;stroke-dasharray:6 4}
+.map .halo{paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.map .tgl{font:700 14px var(--f);fill:var(--pen)}
+.map .floor{stroke:var(--floor);stroke-width:2}
+.map .fll{font:600 14px var(--f);fill:var(--floor)}
+.map .link{stroke:var(--dot);stroke-width:1.5;stroke-dasharray:3 3;opacity:.6}
+.map .dot-o{fill:var(--dot);stroke:var(--sheet);stroke-width:2.5}
+.map .dot-h{fill:var(--sheet);stroke:var(--dot);stroke-width:2.5}
+.map .dl{font:800 15px var(--f);fill:var(--ink)}
+.map .dl-h{font:600 14px var(--f);fill:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:14px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--dot)}
+.legend i.h{background:none;border:2.5px solid var(--dot)}
+.legend i.t{width:18px;height:0;border-radius:0;background:none;border-top:2.5px dashed var(--pen)}
+.legend i.f{width:16px;height:3px;border-radius:2px;background:var(--floor)}
+
+/* the BP gauge from the app (v16, colours checked there): 100-200, target in green, floor line, worse colours upward */
 :root{--gz-low:#93AEE3;--gz-below:#CFE2D6;--gz-ok:#3F9F62;--gz-1:#F0DB19;--gz-2:#F5993D;--gz-3:#DC5318;--gz-4:#9C201C;--gz-floor:#2F4A8C}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gz-low:#5570AE;--gz-below:#2D4537;--gz-ok:#3E9A61;--gz-1:#F0DB19;--gz-2:#E9980C;--gz-3:#CA4C16;--gz-4:#8B1C18;--gz-floor:#B8C4FF}}
 :root[data-theme="dark"]{--gz-low:#5570AE;--gz-below:#2D4537;--gz-ok:#3E9A61;--gz-1:#F0DB19;--gz-2:#E9980C;--gz-3:#CA4C16;--gz-4:#8B1C18;--gz-floor:#B8C4FF}
-.gtrack{height:14px;margin-top:30px;margin-bottom:0;background:none;border:0;border-radius:999px}
-.gtrack:has(.gm.home){margin-bottom:0}
+.gauge{margin:6px 0 2px;direction:ltr}
+.gtrack{position:relative;height:14px;margin-top:28px;border-radius:999px}
 .gzones{position:absolute;inset:0;border-radius:999px;overflow:hidden}
 .gz{position:absolute;top:0;bottom:0}
-.gz+.gz{border-left:2px solid var(--bg)}
+.gz+.gz{border-left:2px solid var(--paper)}
 .gz.z-low{background:var(--gz-low)}.gz.z-below{background:var(--gz-below)}.gz.z-ok{background:var(--gz-ok)}
 .gz.z-1{background:var(--gz-1)}.gz.z-2{background:var(--gz-2)}.gz.z-3{background:var(--gz-3)}.gz.z-4{background:var(--gz-4)}
-.gfloor{top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--gz-floor);border-radius:2px;z-index:2}
-.gm.home{background:var(--muted)}
-.gm.home b{top:auto;bottom:calc(100% + 4px)}
+.gfloor{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--gz-floor);border-radius:2px;z-index:2}
+.gm{position:absolute;top:-5px;width:4px;height:24px;background:var(--ink);transform:translateX(-50%);border-radius:3px;z-index:3;box-shadow:0 0 0 1.5px var(--paper)}
+.gm.home{background:var(--ink2)}
+.gm b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font:800 14px/1.35 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gm.home b{background:var(--sheet);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px var(--rule2)}
 .gm b.r{left:-2px;transform:none}
 .gm b.l{left:auto;right:-2px;transform:none}
-.gticks{position:relative;height:20px;margin-top:6px;font:500 14px/20px var(--f-mono);color:var(--muted)}
+.gticks{position:relative;height:20px;margin-top:5px;font:600 14px/20px var(--f);font-variant-numeric:tabular-nums;color:var(--ink2)}
 .gticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .gticks span:first-child{transform:none}
 .gticks span:last-child{transform:translateX(-100%)}
-.glab{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 16px;margin-top:6px}
+.glab{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px;direction:rtl;font-size:14px;color:var(--ink2)}
 .glab span{display:inline-flex;align-items:center;gap:6px}
-.gsw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.gsw{display:inline-block;flex:none;width:12px;height:12px;border-radius:3px}
 .gsw.z-ok{background:var(--gz-ok)}
 .gsw-floor{width:3px;height:14px;border-radius:2px;background:var(--gz-floor)}
 .gsw-up{width:22px;background:linear-gradient(90deg,var(--gz-1),var(--gz-2),var(--gz-3),var(--gz-4))}
+.abtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.abtab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 4px;border:1px solid var(--rule2);border-radius:12px;background:none;color:var(--ink2);font:inherit;cursor:pointer}
+.abtab span{font-size:14px;font-weight:600}
+.abtab b{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.abtab[aria-pressed="true"]{border-color:var(--pen);background:var(--pen-wash);color:var(--pen);box-shadow:inset 0 0 0 1px var(--pen)}
+.abtab[aria-pressed="true"] b{color:var(--pen)}
 
-/* --- preview 3: steps on phones, gauge back --- */
-.v2-stepnav,.v2-stepcount{display:none}
-.v2-symq{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
-.v2-symq input{width:22px;height:22px;accent-color:var(--accent)}
-#acute-list{margin-top:4px;padding:10px 12px;border-radius:12px;background:var(--warn-soft)}
-#acute-list .hint{margin:0 0 8px;color:var(--fg)}
-#go-rules{display:none}
-.v2-bg{margin-top:2px;font-size:15px;color:var(--muted)}
-.v2-link{background:none;border:0;padding:0 2px;margin:0;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0}
-#results .v2-top .gauge{margin-top:12px}
-.v2-unit{font-size:14px!important}
-@media (max-width:980px){
-  .app[data-view=form][data-step="1"] form [data-step="2"],
-  .app[data-view=form][data-step="2"] form [data-step="1"]{display:none!important}
-  .v2-stepcount{display:block;margin:0 0 4px;font-size:14px;color:var(--muted)}
-  .app[data-step="2"] header.top .sub{display:none!important}
-  .v2-stepnav{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
-  .v2-next{min-height:52px;border-radius:12px;background:var(--accent);color:var(--on-accent);border:0;font:600 17px var(--f-body);cursor:pointer}
-  .v2-skip{min-height:44px;background:none;border:0;color:var(--accent);font:500 16px var(--f-body);cursor:pointer}
-  .v2-nav button span{font-size:14px}
-  #go-rules{display:block}
-  .v2-link{display:inline-block;min-height:44px;line-height:44px;margin-block:-14px}
-}
-/* --- v15: the bottom bar is the step's main button --- */
-@media (max-width:980px){
-  .mbar button{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))!important}
-  .mbar .go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--on-accent)!important;font-weight:600}
-  .v2-stepnav{display:none!important}
-  body.kbd .mbar,body.kbd .v2-nav{display:none!important}
-}
+.all details{border-top:1px solid var(--rule)}
+.all details:last-child{border-bottom:1px solid var(--rule)}
+.all summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;font-size:18px;font-weight:700}
+.all summary::-webkit-details-marker{display:none}
+.all summary .n{min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--sheet);color:var(--ink2);font-size:14px;font-weight:700;display:inline-grid;place-items:center}
+.all summary::after{content:"";width:9px;height:9px;border-inline-start:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(-45deg);margin-inline-start:auto;transition:transform .15s}
+.all details[open] summary::after{transform:rotate(135deg)}
+.items{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.items li{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.55}
+.items li .t{flex:1}
+.items li.l-key .t{font-weight:600}
+.items li.l-crit .t,.items li.l-alert .t{color:var(--crit)}
+.items li.l-warn .t{color:var(--warn)}
+.srcb{flex:none;min-height:32px;max-width:40%;padding:2px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--sheet);color:var(--ink2);font-size:14px;line-height:1.3;cursor:pointer;text-align:start}
+.srcb::before,.why::before{content:"";display:inline-block;flex:none;width:15px;height:15px;margin-inline-end:5px;vertical-align:-3px;background:var(--pen);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='black' stroke-width='1.6'/%3E%3Crect x='7.15' y='6.9' width='1.7' height='5' rx='.85'/%3E%3Ccircle cx='8' cy='4.7' r='1.05'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='black' stroke-width='1.6'/%3E%3Crect x='7.15' y='6.9' width='1.7' height='5' rx='.85'/%3E%3Ccircle cx='8' cy='4.7' r='1.05'/%3E%3C/svg%3E") center/contain no-repeat}
+.dg{margin:4px 0 14px;padding:10px 12px;border-radius:12px;background:var(--sheet)}
+.dg h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.dg .row{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-top:1px solid var(--rule);font-size:15px}
+.dg .row:first-of-type{border-top:0}
+.dg .gn{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.dg .he{color:var(--ink2)}
+.dg .br{flex-basis:100%;color:var(--ink2)}
+.dg .mg{flex-basis:100%;font-size:15px}
+.dg .note{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+.dg .low{color:var(--warn);font-weight:700}
+
+.empty{padding:22px 4px}
+.empty p{margin:0 0 14px;font-size:20px}
+.samples{display:flex;flex-direction:column;gap:8px}
+.samples button{min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--rule2);background:var(--sheet);text-align:start;font-size:16px;cursor:pointer}
+.inval{padding:14px;border-radius:14px;background:var(--warn-wash)}
+.inval h2{margin:0 0 6px;font-size:19px}
+.disc{max-width:720px;margin:10px auto 0;padding:16px max(16px,env(safe-area-inset-right,0px)) 90px;font-size:14px;color:var(--ink2);border-top:1px solid var(--rule)}
+
+/* sheets */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:min(78vh,640px);padding:0;border:0;border-radius:22px 22px 0 0;background:var(--sheet);color:var(--ink);box-shadow:0 -10px 40px rgba(8,12,24,.22);overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+dialog.sheet::backdrop{background:rgba(8,12,24,.30)}
+@media (min-width:760px){dialog.sheet{inset:0;margin:auto;max-width:540px;max-height:80vh;border-radius:22px}}
+@media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+.sh-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;background:var(--sheet)}
+.sh-head h2{margin:0;font-size:20px;font-weight:800}
+.x{width:44px;height:44px;border:0;border-radius:12px;background:var(--paper);font-size:24px;line-height:1;cursor:pointer}
+.sh-body{padding:4px 16px 20px}
+.grp{margin:10px 0 4px;font-size:15px;font-weight:700;color:var(--ink2)}
+.csearch{width:100%;min-height:46px;margin:2px 0 8px;padding:0 14px;border:1.5px solid var(--rule2);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+.csearch:focus{outline:2px solid var(--pen);outline-offset:1px}
+.cres{margin:0 0 6px;padding:8px;border-radius:12px;background:var(--pen-wash)}
+.cres .none{margin:0;font-size:15px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.opt{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--rule2);background:var(--sheet);font-size:16px;font-weight:600;cursor:pointer;text-align:start}
+.chip[aria-pressed="true"],.opt[aria-pressed="true"]{border-color:var(--pen);background:var(--pen-wash);color:var(--pen)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nums label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600;color:var(--ink2)}
+.nums input{min-height:48px;padding:0 12px;border:1.5px solid var(--rule2);border-radius:12px;background:var(--paper);color:var(--ink);font:700 20px var(--f);direction:ltr;text-align:right}
+.hint{margin:8px 0 0;font-size:15px;color:var(--ink2)}
+.kp-disp{display:flex;align-items:baseline;justify-content:center;gap:2px;min-height:76px;margin:2px 0 10px;border-radius:16px;background:var(--paper);font-size:48px;font-weight:800;letter-spacing:.5px;direction:ltr}
+.kp-disp .ph{color:var(--rule2)}
+.kp-disp .car{width:3px;height:46px;align-self:center;background:var(--pen);border-radius:2px}
+@media (prefers-reduced-motion:no-preference){.kp-disp .car{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
+.kpk{min-height:60px;border:0;border-radius:14px;background:var(--paper);font-size:28px;font-weight:700;cursor:pointer}
+.kpk:active{background:var(--pen-wash)}
+.kp-foot{display:flex;gap:8px;margin-top:10px}
+.kp-foot .btn{flex:1}
+.src-body .sd-item{font-size:18px;font-weight:700;margin:0 0 8px}
+.src-body .sd-raw{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.src-body .sd-src{padding:10px 0;border-top:1px solid var(--rule)}
+.src-body h3{margin:0 0 6px;font-size:16px}
+.src-body .sd-pages{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:16px}
+.src-body .sd-pages b{margin-inline-end:8px}
+.src-body .sd-cite,.src-body .sd-note,.src-body .sd-title{font-size:15px;color:var(--ink2);margin:6px 0 0}
+.src-body .sd-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font-size:16px;font-weight:700}
+.src-body [data-goto-rules]{display:none}
+.src-body .sd-pages li{display:flex;flex-direction:column;gap:8px;padding:8px 0}
+.src-body .pl{display:flex;flex-wrap:wrap;gap:8px}
+.deep{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border-radius:12px;background:var(--pen-wash);color:var(--pen);font-size:16px;font-weight:700;text-decoration:none}
+.deep i{flex:none;width:22px;height:12px;border-radius:2px;background:#FFE14D;transform:skewX(-14deg);box-shadow:0 0 0 1px rgba(0,0,0,.10)}
+.deep small{font-size:14px;font-weight:600;color:var(--ink2)}
+.sd-note2{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 0;border-top:1px dashed var(--rule)}
+.src-body .sd-hint{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+/* menu: what the app keeps in its share and ⋯ menus */
+.iconbtn{flex:none;min-width:44px;min-height:44px;padding:0;border:1.5px solid var(--rule2);border-radius:12px;background:transparent;color:var(--ink);font-size:22px;font-weight:800;line-height:1;cursor:pointer}
+.iconbtn[aria-expanded="true"]{border-color:var(--pen);color:var(--pen);background:var(--pen-wash)}
+.menu{position:fixed;z-index:45;display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 12px 32px rgba(8,12,24,.22)}
+.menu[hidden]{display:none}
+.share-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:52px;padding:7px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
+.share-item:hover{background:var(--paper)}
+.share-item[hidden]{display:none}
+.share-item b{font-size:16px;font-weight:700}
+.share-item small{font-size:14px;color:var(--ink2)}
+.menu hr{width:100%;margin:4px 0;border:0;border-top:1px solid var(--rule)}
+/* the rules and sources screen */
+#rules{height:92vh;max-height:92vh}
+@media (min-width:760px){#rules{max-width:720px;height:86vh;max-height:86vh}}
+.rules-sub{margin:0 0 6px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.rules-h3{margin:18px 0 2px;font-size:17px;font-weight:800}
+.rule{padding:12px 0;border-top:1px solid var(--rule)}
+.rule b{display:block;font-size:16px;font-weight:800}
+.rule p{margin:4px 0 8px;font-size:16px;line-height:1.6}
+.rule .srcb{max-width:100%}
+.bib{list-style:none;margin:6px 0 0;padding:0}
+.bib li{display:flex;flex-direction:column;gap:2px;padding:10px 0 0;border-top:1px solid var(--rule)}
+.bib li b{font-size:16px}
+.bib li span{font-size:15px;line-height:1.5;color:var(--ink2)}
+.bib a{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--pen);font-weight:700}
+/* the installed-app layer uses the app's colour names: map them to this page's */
+:root{--accent:var(--pen);--accent-soft:var(--pen-wash);--fg:var(--ink);--muted:var(--ink2);--on-accent:var(--on-pen);--surface:var(--sheet);--warn-soft:var(--warn-wash)}
+.pwa-banner{margin:10px 16px 0!important}
+.pwa-banner-tx b{font-size:15px!important}
+.pwa-banner-tx small,.pwa-sheet .pwa-note{font-size:14px!important}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700}
 </style>
+<script id="htn-theme">try{var t=localStorage.getItem('htn-b-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 
 <!-- PWA: added by build_pwa.py -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F4F6F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D111B" media="(prefers-color-scheme: dark)">
 <meta name="application-name" content="מנווט יל״ד">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -559,301 +385,45 @@ dialog.secdlg .hint{margin:0}
 </style>
 </head>
 <body>
-<div class="app" data-step="1" dir="rtl" lang="he" data-view="form">
-  <noscript>
-    <div class="noscript-alert">
-      <b>הקובץ נפתח במציג מוגבל (למשל מתוך ווטסאפ) שחוסם את פעולת המחשבון</b>
-      כדי להפעיל את המחשבון: לחצו על תפריט <b>3 הנקודות (⋮)</b> בפינה העליונה (או כפתור השיתוף באייפון) ובחרו <b>"פתח באמצעות Chrome"</b> או <b>"פתח בדפדפן / Safari"</b>.
-    </div>
-  </noscript>
-  <header class="top">
-    <div>
-      <h1>מנווט יתר לחץ דם</h1>
-      <p class="sub">כלי עזר להחלטה למבוגרים, לפי הנחיות יל״ד בישראל, מהדורה שנייה, יוני 2026. בלי פרטים מזהים.</p>
-    </div>
-    <div class="tools">
-      <div class="share-wrap">
-        <button type="button" class="primary" id="share-btn" aria-expanded="false" aria-haspopup="true">שיתוף ▾</button>
-        <div class="share-menu" id="share-menu" hidden>
-          <button type="button" class="share-item" id="sh-case">
-            <b>שיתוף סיכום המקרה (טקסט)</b>
-            <small>העתקה או שליחה בווטסאפ של הנתונים וההמלצה</small>
-          </button>
-          <button type="button" class="share-item" id="sh-file">
-            <b>שליחת קובץ המחשבון (htn-2026.html)</b>
-            <small>שמירה במכשיר או שליחה לעמיתים (לפתוח ב-Chrome/Safari)</small>
-          </button>
-          <button type="button" class="share-item" id="sh-code">
-            <b>העתקת קוד המחשבון (ל-Claude Artifact)</b>
-            <small>העתקת קוד ה-HTML ליצירת קישור אינטרנטי בקלוד</small>
-          </button>
-          <button type="button" class="share-item" id="sh-link" hidden>
-            <b>קישור למקרה הנוכחי</b>
-            <small>קישור עם הנתונים המוזנים (זמין כשמתארח ברשת)</small>
-          </button>
-        </div>
-      </div>
-      <div class="more-wrap" id="more-wrap">
-        <button type="button" class="more-btn" id="more-btn" aria-label="עוד פעולות" aria-expanded="false" aria-haspopup="true">⋯</button>
-        <div class="more-items" id="more-items">
-          <button type="button" id="theme-toggle" aria-label="החלף מצב תצוגה">מצב כהה</button>
-          <button type="button" id="clear">ניקוי טופס</button>
-          <button type="button" id="go-rules">כללים ומקורות</button>
-        </div>
-      </div>
-    </div>
-  </header>
-  <nav class="tabs" role="tablist" aria-label="תצוגה">
-    <button type="button" role="tab" class="t-form" data-view="form"><span class="d">מחשבון</span><span class="m">נתונים</span></button>
-    <button type="button" role="tab" class="t-result" data-view="result">המלצה <span class="chip c-crit" id="twarn" hidden></span></button>
-    <button type="button" role="tab" class="t-rules" data-view="rules">כללים ומקורות</button>
-  </nav>
-
-  <div class="layout">
-    <form id="f" autocomplete="off" novalidate>
-      <p class="v2-stepcount" data-step="1">שלב 1 מתוך 3: מדידה</p>
-      <p class="v2-stepcount" data-step="2">שלב 2 מתוך 3: רקע רפואי</p>
-      <fieldset data-step="1">
-        <legend>מטופל ומדידה</legend>
-        <div class="seg segsel auto" role="radiogroup" aria-label="מצב המטופל">
-          <label><input type="radio" name="mode" id="mode-new" value="new" checked>אבחנה חדשה / לפני טיפול</label>
-          <label><input type="radio" name="mode" id="mode-tx" value="treated">מקבל טיפול / איזון</label>
-        </div>
-        <div class="grid" style="margin-top:12px">
-          <label class="field"><span>גיל</span><input type="number" id="age" min="18" max="110" inputmode="numeric"></label>
-          <div class="field"><span id="lbl-sex">מין</span><select id="sex" hidden><option value="m">זכר</option><option value="f">נקבה</option></select><div class="seg segsel" data-for="sex" role="radiogroup" aria-labelledby="lbl-sex"><label><input type="radio" name="seg-sex" value="m">זכר</label><label><input type="radio" name="seg-sex" value="f">נקבה</label></div></div>
-          <label class="field"><span>ל״ד במרפאה <span class="unit">mmHg</span></span><input type="text" class="bpin" id="bp_office" inputmode="numeric" placeholder="152/94" aria-label="לחץ דם במרפאה, סיסטולי ודיאסטולי"></label>
-          <div class="field" id="w-visits"><span id="lbl-visits">ביקורים עם ערכים אלה</span><select id="visits" hidden><option value="1">ביקור אחד</option><option value="2">2 ביקורים נפרדים ומעלה</option></select><div class="seg segsel" data-for="visits" role="radiogroup" aria-labelledby="lbl-visits"><label><input type="radio" name="seg-visits" value="1">ביקור אחד</label><label><input type="radio" name="seg-visits" value="2">2 ומעלה</label></div></div>
-          <div class="field wide" id="w-acute" hidden>
-            <label class="v2-symq" id="s-open-wrap"><input type="checkbox" id="s_open">יש תסמין חריף?</label>
-            <div id="acute-list" hidden>
-              <p class="hint" id="acute-hint">איזה תסמין?</p>
-              <div class="pills">
-                <label><input type="checkbox" id="s_chest">כאב בחזה</label>
-                <label><input type="checkbox" id="s_dysp">קוצר נשימה</label>
-                <label><input type="checkbox" id="s_head">כאב ראש פתאומי וחמור</label>
-                <label><input type="checkbox" id="s_neuro">חסר נוירולוגי חדש</label>
-                <label><input type="checkbox" id="s_conf">בלבול</label>
-                <label><input type="checkbox" id="s_vis">הפרעת ראייה</label>
-                <label><input type="checkbox" id="s_renal">רמז לפגיעה כלייתית חריפה</label>
-              </div>
-            </div>
-          </div>
-          <label class="field"><span>ל״ד בבית (HBPM) <span class="unit">ממוצע 4-7 ימים</span></span><input type="text" class="bpin" id="bp_home" inputmode="numeric" placeholder="אם יש" aria-label="לחץ דם ביתי, סיסטולי ודיאסטולי"></label>
-          <label class="field"><span>דופק במנוחה</span><input type="number" id="hr" placeholder="bpm" inputmode="numeric"></label>
-          <label class="field" id="w-preg"><span>מצב פוריות</span>
-            <select id="preg">
-              <option value="none">לא רלוונטי</option>
-              <option value="nocontra">גיל פוריות, פעילה מינית, בלי אמצעי מניעה</option>
-              <option value="pregnant">בהריון</option>
-              <option value="postpartum">אחרי לידה (עד 6 שבועות)</option>
-              <option value="breast">מניקה</option>
-            </select></label>
-          <div class="field wide" id="w-func"><span id="lbl-func80">תפקוד (גיל 80 ומעלה)</span><select id="func80" hidden>
-              <option value="indep">עצמאי (ADL מעל 5/6, הולך, בלי דמנציה)</option>
-              <option value="partial">אובדן ADL חלקי, נזקק לעזרה יומית</option>
-              <option value="severe">אובדן תפקודי משמעותי והפרעה קוגניטיבית</option>
-            </select><div class="seg segsel col" data-for="func80" role="radiogroup" aria-labelledby="lbl-func80"><label><input type="radio" name="seg-func80" value="indep">עצמאי (ADL מעל 5/6, הולך, בלי דמנציה)</label><label><input type="radio" name="seg-func80" value="partial">אובדן ADL חלקי, נזקק לעזרה יומית</label><label><input type="radio" name="seg-func80" value="severe">אובדן תפקודי משמעותי והפרעה קוגניטיבית</label></div></div>
-        </div>
-        <p class="hint" style="margin:8px 0 0">ל״ד מקלידים ברצף, למשל 15294, והקו נוסף לבד. מרפאה: 3 מדידות, ממוצע השנייה והשלישית (עמ׳ 10).</p>
-        <details class="more" data-count="הוזנו" id="d-abpm">
-          <summary>ABPM <span class="cnt"></span></summary>
-          <div class="grid">
-            <label class="field"><span>ממוצע 24 שעות</span><input type="text" class="bpin" id="bp_24" inputmode="numeric" placeholder="128/78" aria-label="ABPM 24 שעות"></label>
-            <label class="field"><span>יום</span><input type="text" class="bpin" id="bp_day" inputmode="numeric" placeholder="132/82" aria-label="ABPM יום"></label>
-            <label class="field"><span>לילה</span><input type="text" class="bpin" id="bp_night" inputmode="numeric" placeholder="116/68" aria-label="ABPM לילה"></label>
-          </div>
-        </details>
-      </fieldset>
-
-      <fieldset data-step="2">
-        <legend>רקע וסיכון</legend>
-        <div class="v2-search">
-          <input type="search" id="cond-q" placeholder="חיפוש מצב רפואי, למשל סוכרת" aria-label="חיפוש מצב רפואי" autocomplete="off" enterkeyhint="search">
-          <div id="cond-res" class="v2-res" hidden></div>
-          <div id="cond-sel" class="v2-sel" aria-label="מצבים שסומנו"></div>
-        </div>
-        <p class="hint">או בחר מערכת (CKD מסומן בלחיצה ישירה):</p>
-        <div class="bg-cats" role="group" aria-label="קבוצות רקע וסיכון">
-          <button type="button" class="cat-btn" data-cat="met" aria-expanded="false">
-            <span>סוכרת ומטבולי</span>
-            <span class="cat-meta"><span class="cat-cnt" hidden>0</span><span class="cat-arr" aria-hidden="true">▾</span></span>
-          </button>
-          <label class="cat-btn cat-direct">
-            <input type="checkbox" id="ckd">
-            <span>מחלת כליות (CKD)</span>
-          </label>
-          <button type="button" class="cat-btn" data-cat="cor" aria-expanded="false">
-            <span>לב כלילי</span>
-            <span class="cat-meta"><span class="cat-cnt" hidden>0</span><span class="cat-arr" aria-hidden="true">▾</span></span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="hf" aria-expanded="false">
-            <span>אי-ספיקת לב</span>
-            <span class="cat-meta"><span class="cat-cnt" hidden>0</span><span class="cat-arr" aria-hidden="true">▾</span></span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="vasc" aria-expanded="false">
-            <span>מוח וכלי דם</span>
-            <span class="cat-meta"><span class="cat-cnt" hidden>0</span><span class="cat-arr" aria-hidden="true">▾</span></span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="ger" aria-expanded="false">
-            <span>גריאטריה ושבריריות</span>
-            <span class="cat-meta"><span class="cat-cnt" hidden>0</span><span class="cat-arr" aria-hidden="true">▾</span></span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="flags" aria-expanded="false">
-            <span>רגישויות ודגלים</span>
-            <span class="cat-meta"><span class="cat-cnt" hidden>0</span><span class="cat-arr" aria-hidden="true">▾</span></span>
-          </button>
-        </div>
-        <div class="cat-panels" id="cat-panels">
-          <div class="cat-panel" data-panel="met" hidden>
-            <div class="cat-head"><span>סוכרת ומטבולי</span><button type="button" class="cat-close" data-close-cat="met">סגור ✕</button></div>
-            <div class="pills">
-              <label><input type="checkbox" id="dm">סוכרת</label>
-              <label><input type="checkbox" id="metsyn">תסמונת מטבולית</label>
-              <label><input type="checkbox" id="fh">היפרכולסטרולמיה משפחתית (FH)</label>
-            </div>
-          </div>
-          <div class="cat-panel" data-panel="cor" hidden>
-            <div class="cat-head"><span>לב כלילי</span><button type="button" class="cat-close" data-close-cat="cor">סגור ✕</button></div>
-            <div class="pills">
-              <label><input type="checkbox" id="cad">מחלה כלילית / תעוקה</label>
-              <label><input type="checkbox" id="mi">אוטם בעבר</label>
-              <label><input type="checkbox" id="lvh">LVH</label>
-            </div>
-          </div>
-          <div class="cat-panel" data-panel="hf" hidden>
-            <div class="cat-head"><span>אי-ספיקת לב</span><button type="button" class="cat-close" data-close-cat="hf">סגור ✕</button></div>
-            <div class="pills">
-              <label><input type="checkbox" id="hfref">HFrEF</label>
-              <label><input type="checkbox" id="hfpef">HFpEF</label>
-            </div>
-          </div>
-          <div class="cat-panel" data-panel="vasc" hidden>
-            <div class="cat-head"><span>מוח וכלי דם</span><button type="button" class="cat-close" data-close-cat="vasc">סגור ✕</button></div>
-            <div class="pills">
-              <label><input type="checkbox" id="stroke">אירוע מוחי / TIA</label>
-              <label><input type="checkbox" id="af">פרפור פרוזדורים</label>
-              <label><input type="checkbox" id="pad">מחלת כלי דם היקפית</label>
-              <label><input type="checkbox" id="aorta">הרחבת אאורטה</label>
-            </div>
-          </div>
-          <div class="cat-panel" data-panel="ger" hidden>
-            <div class="cat-head"><span>גריאטריה ושבריריות</span><button type="button" class="cat-close" data-close-cat="ger">סגור ✕</button></div>
-            <div class="pills">
-              <label><input type="checkbox" id="frail">שבריריות</label>
-              <label><input type="checkbox" id="dementia">דמנציה</label>
-              <label><input type="checkbox" id="oh">תת ל״ד תנוחתי תסמיני</label>
-            </div>
-          </div>
-          <div class="cat-panel" data-panel="flags" hidden>
-            <div class="cat-head"><span>רגישויות, מגבלות ודגלים</span><button type="button" class="cat-close" data-close-cat="flags">סגור ✕</button></div>
-            <div class="pills">
-              <label><input type="checkbox" id="asthma">אסתמה</label>
-              <label><input type="checkbox" id="gout">שגדון פעיל בלי טיפול</label>
-              <label><input type="checkbox" id="angio">אנגיואדמה בעבר מ-ACEi</label>
-              <label><input type="checkbox" id="cough">שיעול מ-ACEi</label>
-              <label><input type="checkbox" id="ras">היצרות דו״צ של עורקי הכליה או בכליה יחידה</label>
-              <label><input type="checkbox" id="retino">רטינופתיה היפרטנסיבית</label>
-              <label><input type="checkbox" id="sudden">הופעה פתאומית או החמרה של יל״ד מאוזן</label>
-            </div>
-            <p class="hint" id="ras-hint" style="margin:8px 0 0">היצרות חד-צדדית עם כליה שנייה: לא לסמן, ACEi/ARB מותרים. אזהרה: ההיצרות עלולה להתקדם לדו״צ (החלטה). קריאטינין ו-K שבוע עד שבועיים אחרי התחלה או העלאת מינון (עמ׳ 157). עליית קריאטינין מעל 30%: להפסיק ולשלול היצרות דו״צ (עמ׳ 71).</p>
-          </div>
-        </div>
-        <div class="grid" style="margin-top:12px">
-          <div class="field" id="w-risk"><span id="lbl-risk">סיכון CV (שיקול קליני)</span><select id="risk" hidden><option value="low">נמוך</option><option value="moderate">בינוני</option><option value="high">גבוה</option></select><div class="seg segsel" data-for="risk" role="radiogroup" aria-labelledby="lbl-risk"><label><input type="radio" name="seg-risk" value="low">נמוך</label><label><input type="radio" name="seg-risk" value="moderate">בינוני</label><label><input type="radio" name="seg-risk" value="high">גבוה</label></div></div>
-        </div>
-        <p class="hint" id="risk-auto" style="margin-top:8px" hidden></p>
-        <details class="more" data-count="הוזנו" id="d-lab">
-          <summary>מעבדה ו-SCORE2 <span class="cnt"></span></summary>
-          <div class="grid">
-            <label class="field"><span>eGFR <span class="unit">mL/min/1.73m²</span></span><input type="number" id="egfr" inputmode="numeric"></label>
-            <label class="field"><span>ACR <span class="unit">mg/g</span></span><input type="number" id="acr" inputmode="decimal"></label>
-            <label class="field"><span>K <span class="unit">mEq/L</span></span><input type="number" id="k" step="0.1" inputmode="decimal"></label>
-            <label class="field"><span>Na <span class="unit">mEq/L</span></span><input type="number" id="na" inputmode="numeric"></label>
-            <label class="field"><span>SCORE2 / SCORE2-OP <span class="unit">% ל-10 שנים</span></span><input type="number" id="score2" step="0.1" inputmode="decimal"></label>
-          </div>
-          <p class="hint" style="margin-top:8px">SCORE2 לגיל 40-69, SCORE2-OP מגיל 70. בחישוב: אזור סיכון נמוך (ישראל). ההנחיה הישראלית לא ממליצה על כלי מסוים (עמ׳ 17). ב-ESC 2024 סיכון של 10% ומעלה נחשב גבוה.</p>
-        </details>
-      </fieldset>
-
-      <fieldset id="fs-tx" data-step="1">
-        <legend>טיפול נוכחי</legend>
-        <div class="pills">
-          <label><input type="checkbox" id="t_acei">ACEi</label>
-          <label><input type="checkbox" id="t_arb">ARB</label>
-          <label><input type="checkbox" id="t_ccb">CCB (DHP)</label>
-          <label><input type="checkbox" id="t_thz">Thiazide / thiazide-like</label>
-          <label><input type="checkbox" id="t_loop">משתן לולאה</label>
-          <label><input type="checkbox" id="t_mra">MRA</label>
-          <label><input type="checkbox" id="t_bb">BB</label>
-          <label><input type="checkbox" id="t_alpha">חוסם אלפא</label>
-          <label><input type="checkbox" id="t_ndhp">NDHP (ורפמיל / דילטיאזם)</label>
-          <label><input type="checkbox" id="t_other">אחר (קלונידין, מרחיב כלי דם)</label>
-        </div>
-        <div class="grid" style="margin-top:12px">
-          <div class="field"><span id="lbl-maxdose">מינונים</span><select id="maxdose" hidden><option value="no">לא במינון מרבי נסבל</option><option value="yes">במינון מרבי נסבל</option></select><div class="seg segsel" data-for="maxdose" role="radiogroup" aria-labelledby="lbl-maxdose"><label><input type="radio" name="seg-maxdose" value="no">לא מרבי</label><label><input type="radio" name="seg-maxdose" value="yes">מרבי נסבל</label></div></div>
-          <label class="field"><span>חודשים על המשלב הנוכחי</span><input type="number" id="months" min="0" inputmode="numeric"></label>
-          <div class="field wide"><span id="lbl-adh">היענות</span><select id="adh" hidden><option value="unsure">לא נבדקה</option><option value="ok">נבדקה, טובה</option><option value="poor">חלקית / ירודה</option></select><div class="seg segsel" data-for="adh" role="radiogroup" aria-labelledby="lbl-adh"><label><input type="radio" name="seg-adh" value="unsure">לא נבדקה</label><label><input type="radio" name="seg-adh" value="ok">נבדקה, טובה</label><label><input type="radio" name="seg-adh" value="poor">חלקית / ירודה</label></div></div>
-        </div>
-      </fieldset>
-
-      <fieldset class="slim" data-step="2">
-        <details class="more flat" data-count id="d-raise">
-          <summary>תרופות וחומרים שמעלים ל״ד <span class="cnt"></span></summary>
-          <div class="pills">
-            <label><input type="checkbox" id="r_nsaid">NSAIDs</label>
-            <label><input type="checkbox" id="r_ocp">גלולות עם אסטרוגן</label>
-            <label><input type="checkbox" id="r_ster">סטרואידים</label>
-            <label><input type="checkbox" id="r_decong">נוגדי גודש / סימפתומימטים</label>
-            <label><input type="checkbox" id="r_adhd">תרופות ל-ADHD</label>
-            <label><input type="checkbox" id="r_snri">SNRI (ונלפקסין, דולוקסטין)</label>
-            <label><input type="checkbox" id="r_cni">ציקלוספורין / טקרולימוס</label>
-            <label><input type="checkbox" id="r_vegf">נוגדי VEGF / TKI</label>
-            <label><input type="checkbox" id="r_epo">אריתרופויאטין</label>
-            <label><input type="checkbox" id="r_lic">ליקוריץ׳</label>
-            <label><input type="checkbox" id="r_stim">קוקאין / אמפטמינים</label>
-            <label><input type="checkbox" id="r_alc">אלכוהול מוגבר</label>
-          </div>
-        </details>
-      </fieldset>
-      <div class="v2-stepnav" data-step="1"><button type="button" class="v2-next" data-goto-step="2">הבא: רקע רפואי ‹</button><button type="button" class="v2-skip" data-goto-view="result">דילוג להמלצה</button></div>
-      <div class="v2-stepnav" data-step="2"><button type="button" class="v2-next" data-goto-view="result">הצגת ההמלצה ‹</button><button type="button" class="v2-skip" data-goto-step="1">חזרה למדידה</button></div>
-    </form>
-
-    <aside id="results" aria-label="המלצה"></aside>
-    <div id="live" class="sr-only" aria-live="polite"></div>
-  </div>
-
-  <section class="rules pane-rules" aria-labelledby="rules-h">
-    <h2 id="rules-h">הכללים שהכלי מפעיל</h2>
-    <p class="sub">ההחלטות שאושרו בבניית הכלי. כשההנחיה סותרת את עצמה, כתוב מה נבחר ולמה.</p>
-    <div class="rulegrid" id="rulegrid"></div>
-    <h2 style="margin-top:24px">מקורות</h2>
-    <p class="sub">הקישורים נבדקו בנובמבר ובדצמבר 2026. מספרי העמודים בכלי מפנים לספר ההנחיות המודפס.</p>
-    <ul class="biblio" id="biblio"></ul>
-    <h2 style="margin-top:24px">דוגמאות לבדיקה</h2>
-    <p class="sub">טוענות נתוני דוגמה לטופס ומחליפות את מה שהוזן.</p>
-    <div class="samples">
-      <button type="button" data-sample="dm">אבחנה חדשה, סוכרת ואלבומינוריה</button>
-      <button type="button" data-sample="g1low">דרגה 1 קלה, סיכון נמוך</button>
-      <button type="button" data-sample="tri">מטופל על 3 תרופות, לא מאוזן</button>
-      <button type="button" data-sample="old">גיל 84, אובדן ADL חלקי</button>
-      <button type="button" data-sample="g3">ל״ד חמור בביקור ראשון</button>
-      <button type="button" data-sample="preg">הריון</button>
-    </div>
-  </section>
-
-  <footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל - אבחנה, טיפול ואיזון״, מהדורה שנייה (2026), ההסתדרות הרפואית בישראל. מספרי העמודים מפנים לספר ההנחיות. לחיצה על המלצה פותחת את המקור: פרק, עמוד וקישור. הכלי לא שומר נתונים.</footer>
+<header class="bar">
+  <h1>מנווט יל״ד</h1>
+  <button type="button" class="btn ghost" id="clear">ניקוי</button>
+  <button type="button" class="btn" id="copy" aria-label="העתקה לרשומה"><span class="lg">העתקה לרשומה</span><span class="sm" aria-hidden="true">העתקה</span></button>
+  <button type="button" class="iconbtn" id="share-btn" aria-label="עוד: שיתוף, מצב תצוגה, כללים ומקורות" aria-haspopup="true" aria-expanded="false">⋯</button>
+</header>
+<div class="menu" id="share-menu" hidden>
+  <button type="button" class="share-item" id="sh-case"><b>שיתוף סיכום המקרה</b><small>בווטסאפ או באפליקציה אחרת, או העתקה</small></button>
+  <button type="button" class="share-item" id="sh-link" hidden><b>קישור למקרה הנוכחי</b><small>הנתונים בתוך הקישור, בלי פרטים מזהים</small></button>
+  <button type="button" class="share-item" id="sh-file" hidden><b>שליחת קובץ המחשבון</b><small>קובץ אחד שנפתח בכל דפדפן</small></button>
+  <button type="button" class="share-item" id="sh-code"><b>העתקת קוד המחשבון</b><small>להדבקה ב-Claude ליצירת קישור</small></button>
+  <hr>
+  <button type="button" class="share-item" id="theme-toggle"><b>מצב כהה</b><small>במקום הגדרת הטלפון</small></button>
+  <button type="button" class="share-item" id="go-rules"><b>כללים ומקורות</b><small>כל הכללים שהכלי מפעיל, עם המקורות</small></button>
 </div>
-<nav class="v2-nav" aria-label="שלבים"><button type="button" data-view="form" data-step="1" class="on" aria-current="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg><span>1 · מדידה</span></button><button type="button" data-view="form" data-step="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg><span>2 · רקע</span></button><button type="button" data-view="result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>3 · המלצה</span></button></nav>
-<div class="mbar"><button type="button" id="mgo"><span class="mtxt" id="mtxt"></span><span class="chip c-crit" id="mwarn" hidden></span><span class="go" id="mgo-lab">להמלצה ‹</span></button></div>
-<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
-<dialog id="secdlg" class="srcdlg secdlg" aria-labelledby="secdlg-h"><div class="sd-head"><h2 id="secdlg-h"></h2><button type="button" class="sd-x" data-close-sec aria-label="סגירה">✕</button></div><div id="secdlg-body" class="sd-body"></div></dialog>
-<dialog id="srcdlg" class="srcdlg" aria-labelledby="srcdlg-h"><div class="sd-head"><h2 id="srcdlg-h">מקור</h2><button type="button" class="sd-x" data-close-src aria-label="סגירה">✕</button></div><div id="srcdlg-body" class="sd-body"></div></dialog>
-
+<main class="wrap">
+  <section class="case" aria-labelledby="case-h">
+    <h2 id="case-h" class="vh">המטופל</h2>
+    <div class="mode" role="radiogroup" aria-label="מצב המטופל">
+      <button type="button" role="radio" data-mode="new">אבחנה חדשה</button>
+      <button type="button" role="radio" data-mode="treated">מקבל טיפול</button>
+    </div>
+    <div id="flds" class="flds"></div>
+    <h3 class="more-h" id="more-h">נתונים נוספים</h3>
+    <div id="more" class="more" role="group" aria-labelledby="more-h"></div>
+  </section>
+  <section id="answer" class="answer" aria-label="ההמלצה"></section>
+</main>
+<button type="button" id="go" class="go" hidden><span class="go-t"><span class="go-s" id="go-s"></span><span class="go-h" id="go-h"></span></span><span class="go-cta" aria-hidden="true">להמלצה <i>↓</i></span></button>
+<footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל: אבחנה, טיפול ואיזון״, מהדורה שנייה (2026). מספרי העמודים לפי ספר ההנחיות. הנתונים נשמרים רק בדפדפן הזה. <a href="https://0101-wq.github.io/Htn/v16/" target="_blank" rel="noopener">הגרסה הקודמת (16.1)</a></footer>
+<dialog id="ed" class="sheet" aria-labelledby="ed-h"><div class="sh-head"><h2 id="ed-h"></h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="ed-body" class="sh-body"></div></dialog>
+<dialog id="src" class="sheet" aria-labelledby="src-h"><div class="sh-head"><h2 id="src-h">מקור</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="src-body" class="sh-body src-body"></div></dialog>
+<dialog id="rules" class="sheet" aria-labelledby="rules-h"><div class="sh-head"><h2 id="rules-h">כללים ומקורות</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="rules-body" class="sh-body"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="live" class="vh" aria-live="polite"></div>
 <script id="htn-app">
 (function(){
 'use strict';
+/* ===== engine and answer helpers: copied unchanged from the app's source at build time ===== */
 const $=id=>document.getElementById(id);
 const P=n=>'עמ׳ '+n;
 
@@ -1922,86 +1492,7 @@ function biblioHTML(){
   return rows.map(r=>'<li><b>'+esc(r[0])+'</b><span'+(/[א-ת]/.test(r[1])?'':' dir="ltr"')+'>'+esc(r[1])+'</span>'+lnk(r[2],r[3])+'</li>').join('');
 }
 
-/* ---------- render ---------- */
-let showRefs=false, settled=null, settleT=null;
-const openCards=new Set(['alerts']), openCats=new Set();
-function li(i){
-  const chg=settled&&!settled.has(i.t);
-  const cls=[i.l?'l-'+i.l:'',chg?'chg':''].filter(Boolean).join(' ');
-  return '<li'+(cls?' class="'+cls+'"':'')+'><span class="mk" aria-hidden="true"></span><span class="tx">'+txHTML(i.t,true)+(i.r?' <span class="ref'+(isExtRef(i.r,i.ext)?' ext':'')+'">'+esc(i.r)+'</span>':'')+'</span>'+srcBtn(i.t,i.r,i.ext)+'</li>';
-}
-function leadSplit(t){
-  const c=t.indexOf(':');
-  if(c>0&&c<=60) return [t.slice(0,c+1),t.slice(c+1)];
-  const m=/[.](?=\s)/.exec(t);
-  if(m&&m.index<=100) return [t.slice(0,m.index+1),t.slice(m.index+1)];
-  return [t,''];
-}
-function txHTML(t,lead){if(!lead) return esc(t);const p=leadSplit(t);return '<b class="lead">'+esc(p[0])+'</b>'+esc(p[1]);}
-function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
-function card(key,title,items,extra){
-  if(!items.length&&!extra) return '';
-  const chg=settled&&items.some(i=>!settled.has(i.t));
-  return '<details class="card fold" data-k="'+key+'"'+(openCards.has(key)?' open':'')+'><summary><h2><span class="dot" aria-hidden="true"></span>'+title+' <span class="n">'+items.length+'</span>'+(chg?'<span class="chgdot" title="השתנה"></span>':'')+'</h2></summary><ul class="items">'+items.map(li).join('')+'</ul>'+(extra||'')+'</details>';
-}
-function drugHTML(keys,lowEnd){
-  if(!keys||!keys.length) return '';
-  const seen=new Set(); let h='<div class="drugs">';
-  keys.forEach(k=>{
-    if(seen.has(k))return; seen.add(k);
-    if(k==='spc'){
-      h+='<details class="dg"><summary>תכשירים משולבים בכדור אחד (עמ׳ 76)</summary><div class="dlist">'+SPC.map(r=>'<div class="ditem"><div class="dmain"><span class="dname">'+esc(r[1])+'</span><span class="dheb">'+esc(r[0])+'</span><div class="dbrand">'+esc(r[2])+'</div></div><div class="dspecs"><span class="dtag">חוזק: <b>'+esc(r[3])+'</b></span></div></div>').join('')+'</div></details>';
-      return;
-    }
-    const D=DRUGS[k]; if(!D) return;
-    h+='<details class="dg"><summary>'+esc(D.label)+' <span class="ref">'+P(D.ref)+'</span></summary><div class="dlist">'+
-      D.items.map(r=>'<div class="ditem"><div class="dmain"><span class="dname">'+esc(r[0])+'</span><span class="dheb">'+esc(r[1])+'</span><div class="dbrand">'+esc(r[2])+'</div></div><div class="dspecs"><span class="dtag">טבליות: <b>'+esc(r[3])+'</b> מ״ג</span><span class="dtag d-range'+(lowEnd?' lowend':'')+'">טווח: <b>'+esc(r[4])+'</b> מ״ג/יום</span><span class="dtag"><b>'+esc(r[5])+'</b>/יום</span></div></div>').join('')+
-      '</div><div class="dnote">'+esc(D.note)+(lowEnd?' <b class="lowend">להתחיל בקצה התחתון של הטווח.</b>':'')+' '+srcBtn(D.label,P(D.ref),false,'d:'+k)+'</div></details>';
-  });
-  return h+'<p class="dnote" style="padding:0">† לא רשום במאגר התרופות, יבוא בתקנה 29ג. טווחים מטבלה 3; ההנחיה לא נותנת מינון התחלה.</p></div>';
-}
-let liveT=null;
-function announce(t){clearTimeout(liveT);liveT=setTimeout(()=>{$('live').textContent=t||'';},800);}
-function readingHTML(O,S){
-  const extra=[];
-  if(has(S.hs,S.hd)) extra.push(['בית',S.hs+'/'+S.hd]);
-  if(has(S.a24s,S.a24d)) extra.push(['24 שעות',S.a24s+'/'+S.a24d]);
-  return '<div class="reading"><span class="bp">'+esc(O.bp)+'<small>mmHg</small></span>'+extra.map(e=>'<span class="bp2">'+esc(e[0])+' <bdi>'+esc(e[1])+'</bdi></span>').join('')+'</div>';
-}
-// v16: a scale with a low end and a high end (100-200) and tick numbers; zones worsen from the target upward, blue below the floor
-function gaugeZones(g,F){
-  const Z=[[100,F,'z-low']];
-  if(g.lo>F) Z.push([F,g.lo,'z-below']);
-  Z.push([g.lo,g.hi,'z-ok']);
-  let from=g.hi, first=true;
-  [[140,'z-2'],[160,'z-2'],[180,'z-3'],[200,'z-4']].forEach(b=>{
-    if(b[0]-from<5) return;   // too thin to see: the next zone starts at the target
-    Z.push([from,b[0],first&&b[0]<=160?'z-1':b[1]]); from=b[0]; first=false;
-  });
-  if(from<200) Z[Z.length-1][1]=200;
-  return Z;
-}
-function gaugeHTML(O,S){
-  const g=O.gauge; if(!g) return '';
-  const lo=100,hi=200,F=120,pos=v=>Math.round(Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))*100)/100;
-  const home=has(S.hs,S.hd)&&Math.abs(S.hs-S.sbp)>=6;
-  // a value pill sits centred over its marker, or on the marker's outer side near an end or when the two markers are close
-  const side=(v,o)=>{const p=pos(v);if(p>=90)return 'l';if(p<=10)return 'r';if(o!=null&&Math.abs(v-o)<14)return v>o?'r':'l';return '';};
-  const mk=(v,cls,lab,o)=>{const sd=side(v,o);return '<span class="gm '+cls+'" style="left:'+pos(v)+'%"><b'+(sd?' class="'+sd+'"':'')+'>'+lab+'</b></span>';};
-  const zones=gaugeZones(g,F).map(z=>'<span class="gz '+z[2]+'" style="left:'+pos(z[0])+'%;width:'+Math.round((pos(z[1])-pos(z[0]))*100)/100+'%"></span>').join('');
-  const aria='SBP '+S.sbp+(home?', בבית '+S.hs:'')+'. יעד '+g.lo+'-'+g.hi+', רצפה '+F+'. סולם 100 עד 200: כחול מתחת לרצפה, ירוק ביעד, מצהוב לאדום מעל היעד';
-  let h='<div class="gauge" role="img" aria-label="'+esc(aria)+'"><div class="gtrack"><div class="gzones">'+zones+'</div><span class="gfloor" style="left:'+pos(F)+'%"></span>'+mk(S.sbp,'office',S.sbp,home?S.hs:null);
-  if(home) h+=mk(S.hs,'home','בית',S.sbp);
-  h+='</div><div class="gticks" aria-hidden="true">'+[100,120,140,160,180,200].map(t=>'<span style="left:'+pos(t)+'%">'+t+'</span>').join('')+'</div>';
-  return h+'<div class="glab" aria-hidden="true"><span><i class="gsw z-ok"></i>יעד SBP <bdi>'+g.lo+'-'+g.hi+'</bdi></span><span><i class="gsw gsw-floor"></i>רצפה <bdi>'+F+'</bdi></span><span><i class="gsw gsw-up"></i>מעל היעד</span></div></div>';
-}
-const ST_CHIPS=['מאוזן','uncontrolled WCH','masked uncontrolled','לא מאוזן','לא מאוזן (מרפאה בלבד)'];
-function chipsHTML(O,S){
-  const ch=O.chips||[]; if(!ch.length) return '';
-  const main=(S.mode==='treated'&&ch.find(c=>ST_CHIPS.includes(c.t)))||ch[0];
-  const pills=ch.filter(c=>c===main||c.c==='crit'), rest=ch.filter(c=>pills.indexOf(c)<0);
-  return '<div class="chips">'+pills.map(c=>'<span class="chip'+(c.c?' c-'+c.c:'')+'">'+esc(c.t)+'</span>').join('')+'</div>'+(rest.length?'<p class="chipline">'+rest.map(c=>esc(c.t)).join(' · ')+'</p>':'');
-}
+
 function bottomLine(O){
   const order={crit:0,alert:1,warn:2}, seen=new Set(), warn=[];
   ['alerts','decision','plan','avoid','target','workup','follow'].forEach(k=>O[k].forEach(i=>{
@@ -2013,8 +1504,6 @@ function bottomLine(O){
   const rows=[['מה עכשיו',keys(O.decision,2)],['טיפול',O.plan.filter(i=>i.l==='key').slice(0,2)],['יעד',keys(O.target,1)],['מעקב',keys(O.follow,1)]].filter(r=>r[1].length);
   return {warn,rows};
 }
-function plain(i){const chg=settled&&!settled.has(i.t);return '<p'+(chg?' class="chg"':'')+'><span class="tx">'+txHTML(i.t,true)+(i.r?' <span class="ref'+(isExtRef(i.r,i.ext)?' ext':'')+'">'+esc(i.r)+'</span>':'')+'</span>'+srcBtn(i.t,i.r,i.ext)+'</p>';}
-function render(){ renderCore(); syncSegs(); condSync(); }   // v5: keep the segmented buttons in step with the selects
 
 /* ---------- preview 2: the result as an answer ---------- */
 const DL={acei:'ACEi',arb:'ARB',ccb:'CCB',thz:'thiazide-like',loop:'משתן לולאה',mra:'MRA',bb:'BB',ndhp:'NDHP',alpha:'חוסם אלפא',central:'מתילדופה',vaso:'מרחיב כלי דם'};
@@ -2082,163 +1571,35 @@ function factsOf(O){
   }
   return F;
 }
-function patientLine(S,O){
-  const p=[];
-  if(S.age) p.push(S.age);
-  p.push(S.sex==='f'?'אישה':'גבר');
-  if(S.preg==='pregnant')p.push('הריון');else if(S.preg==='postpartum')p.push('אחרי לידה');else if(S.preg==='breast')p.push('הנקה');
-  return p.map(x=>esc(String(x))).join(' · ');
-}
-function bgLine(O){
-  const sel=condBoxes().filter(b=>b.checked).map(condLabel);
-  const extra=(O.auto||[]).filter(a=>!sel.some(l=>l.includes(a)));
-  const all=sel.concat(extra);
-  return '<div class="v2-bg">'+(all.length?'רקע: '+esc(all.join(', ')):'לא סומנו מחלות רקע')+' <button type="button" class="v2-link" data-goto-step="2">'+(all.length?'עריכה':'הוספה')+'</button></div>';
-}
-function drugRow(S,O,H){
-  if(S.mode!=='treated') return '';
-  const cur=TXL.filter(x=>S[x[0]]).map(x=>'<span class="v2-drug">✓ '+esc(x[1])+'</span>');
-  let add='';
-  if(/^להוסיף/.test(H.head)&&O.drugs&&O.drugs.length){const ls=[...new Set(O.drugs.map(k=>DL[k]).filter(Boolean))];if(ls.length)add='<span class="v2-drug add">+ '+esc(ls.join(ls.every(x=>/^[ -~]+$/.test(x))?'/':' או '))+'</span>';}   // v16: '/' between Latin alternatives
-  return (cur.length||add)?'<div class="v2-drugs">'+cur.join('')+add+'</div>':'';
-}
-function moreRows(O,used){
-  return SECS.map(x=>{
-    const k=x[0], items=(O[k]||[]).filter(i=>!used.has(i.t)), drugs=k==='plan'&&O.drugs&&O.drugs.length;
-    if(!items.length&&!drugs) return '';
-    const sum=items.slice(0,2).map(i=>shortOf(i.t)).join(' · ')||'תרופות, מינונים ותכשירים';
-    return '<button type="button" class="v2-row" data-sec="'+k+'"><span class="v2-rt"><b>'+x[1]+'</b><span>'+esc(sum)+'</span></span><span class="v2-chev" aria-hidden="true">‹</span></button>';
-  }).join('');
-}
-function v2HTML(O,S){
-  const ch=O.chips||[], main=(S.mode==='treated'&&ch.find(c=>ST_CHIPS.includes(c.t)))||ch[0]||{};
-  let h='<div class="v2-top"><div class="v2-pat">'+patientLine(S,O)+'</div>'+bgLine(O)+'<div class="v2-bp"><bdi class="v2-num">'+S.sbp+'/'+S.dbp+'</bdi><span class="v2-unit">mmHg</span>'+(has(S.hs,S.hd)?'<span class="v2-home">בבית <bdi>'+S.hs+'/'+S.hd+'</bdi></span>':'')+'</div>';
-  if(O.stop){V2=null;return {h:h+'</div><section class="v2-stop" role="alert"><h2>'+esc(O.stop.h)+'</h2><ul class="items">'+O.stop.items.map(li).join('')+'</ul></section>',nWarn:1};}
-  const B=bottomLine(O), used=new Set(B.warn.map(i=>i.t));
-  const H=heroOf(O); H.used.forEach(i=>used.add(i.t));
-  const kd=(O.decision||[]).find(i=>i.l==='key');
-  let status='', stSrc='';
-  if(kd&&!used.has(kd.t)&&kd.t.length<=40){status=noDot(kd.t);stSrc=srcKey(kd);used.add(kd.t);}
-  else{const risk=ch.find(c=>/^סיכון /.test(c.t));status=noDot(H.cat)+((S.mode==='treated'&&main.t&&main.t!==H.cat)?' · '+main.t:(risk?' · '+risk.t.replace(' (אוטומטי)',''):''));}
-  const F=factsOf(O); F.forEach(f=>used.add(f.item.t));
-  V2={O,S};
-  h+='<div class="v2-status t-'+(main.c||'acc')+'"'+(stSrc?' data-src="'+stSrc+'"':'')+'><span class="v2-dot" aria-hidden="true"></span>'+esc(status)+'</div>'+gaugeHTML(O,S)+'</div>';
-  if(B.warn.length) h+='<ul class="v2-warn">'+B.warn.map(i=>'<li class="l-'+i.l+'" data-src="'+srcKey(i)+'">'+txHTML(i.t,true)+'</li>').join('')+'</ul>';
-  h+='<section class="v2-hero"'+(H.src?' data-src="'+H.src+'"':'')+'><div class="v2-eyebrow">'+esc(H.eyebrow)+'</div><h2 class="v2-head">'+nobrHTML(esc(H.head))+'</h2>'+
-    (H.sub?'<p class="v2-sub">'+(hasCombo(H.sub)?comboHTML(esc(/^[^.]*\.$/.test(H.sub)?noDot(H.sub):H.sub)):nobrHTML(esc(H.sub)))+'</p>':'')+
-    (H.extra.length?'<ul class="v2-extra">'+H.extra.map(i=>'<li data-src="'+srcKey(i)+'">'+txHTML(i.t,true)+'</li>').join('')+'</ul>':'')+
-    drugRow(S,O,H)+'</section>';
-  if(F.length) h+='<dl class="v2-facts">'+F.map(f=>'<div data-src="'+srcKey(f.item)+'"><dt>'+f.k+'</dt><dd><span class="v2-v">'+esc(f.v)+'</span>'+(f.sub?'<span class="v2-s">'+esc(f.sub)+'</span>':'')+'</dd></div>').join('')+'</dl>';
-  const more=moreRows(O,used);
-  if(more) h+='<h3 class="v2-moreh">עוד</h3><div class="v2-more">'+more+'</div>';
-  return {h,nWarn:B.warn.length,used:Array.from(used)};
-}
-function openSec(k){
-  if(!V2) return;
-  const O=V2.O, S=V2.S, sec=SECS.find(x=>x[0]===k); if(!sec) return;
-  const all=O[k]||[];
-  const lowEnd=S.age>=80||S.frail||S.dementia||(S.egfr!=null&&S.egfr<60)||S.ckd||(O.plan.some(i=>/שתי תרופות/.test(i.t)));
-  $('secdlg-h').textContent=sec[1];
-  $('secdlg-body').innerHTML=(all.length?'<ul class="items">'+all.map(li).join('')+'</ul>':'')+(k==='plan'?drugHTML(O.drugs,lowEnd):'')+'<p class="hint">לחיצה על שורה פותחת את המקור.</p>';
-  const d=$('secdlg');
-  if(typeof d.showModal==='function'){if(!d.open)d.showModal();}else d.setAttribute('open','');
-  d.scrollTop=0;
-}
-function closeSec(){const d=$('secdlg');if(typeof d.close==='function')d.close();else d.removeAttribute('open');}
-/* condition search in the form */
-function condBoxes(){return Array.from(document.querySelectorAll('.cat-panel input[type=checkbox], .cat-direct input[type=checkbox]'));}
-function condLabel(b){return b.parentElement.textContent.replace(/\s+/g,' ').trim();}
-function condSync(){
-  const el=$('cond-sel'); if(!el) return;
-  el.innerHTML=condBoxes().filter(b=>b.checked).map(b=>'<button type="button" class="v2-chip" data-uncheck="'+b.id+'" aria-label="הסרה: '+esc(condLabel(b))+'">'+esc(condLabel(b))+' <span aria-hidden="true">×</span></button>').join('');
-}
-function condSearch(){
-  const q=$('cond-q').value.trim(), res=$('cond-res');
-  if(!q){res.hidden=true;res.innerHTML='';return;}
-  const m=condBoxes().filter(b=>condLabel(b).toLowerCase().includes(q.toLowerCase())).slice(0,8);
-  res.hidden=false;
-  res.innerHTML=m.length?m.map(b=>'<button type="button" class="v2-opt'+(b.checked?' on':'')+'" data-toggle="'+b.id+'">'+esc(condLabel(b))+(b.checked?' ✓':'')+'</button>').join(''):'<p class="v2-none">לא נמצא. אפשר לבחור מהקבוצות למטה.</p>';
-}
-function renderCore(){
-  SREG=[];   // v9
-  const S=readForm();
-  const [os,od]=[S.sbp,S.dbp];
-  const pregShown=S.sex==='f'&&!(S.age>55);
-  if(!pregShown) S.preg='none';
-  $('fs-tx').hidden=S.mode!=='treated';
-  $('w-preg').hidden=!pregShown;
-  $('w-func').hidden=!(S.age>=80);
-  $('w-visits').hidden=S.mode!=='new';
-  /* preview 3: a short question at any BP; the list opens by itself from 180/110, or from 140/90 in pregnancy or after birth */
-  if(['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'].some(k=>$(k).checked)) $('s_open').checked=true;   // v14
-  const pregNow=S.preg==='pregnant'||S.preg==='postpartum', sev=os>=180||od>=110;
-  const autoOpen=has(os,od)&&(sev||(pregNow&&(os>=140||od>=90)));
-  const symOpen=autoOpen||$('s_open').checked;
-  $('w-acute').hidden=!has(os,od);
-  $('s-open-wrap').hidden=autoOpen;
-  $('acute-list').hidden=!symOpen;
-  $('acute-hint').textContent=sev?'ל״ד 180/110 ומעלה: יש אחד מאלה? (עמ׳ 183-184)':(autoOpen?'הריון או אחרי לידה עם 140/90 ומעלה: יש אחד מאלה? (חשד לרעלת)':'איזה תסמין? תסמין חריף מחייב הערכה דחופה של התסמין עצמו.');
-  if(!symOpen) ['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'].forEach(k=>S[k]=false);
-  document.querySelectorAll('.bpin').forEach(el=>{const p=parseBP(el.value);el.classList.toggle('bad',el.value.trim()!==''&&p[0]==null&&document.activeElement!==el);});
-  document.querySelectorAll('details[data-count]').forEach(d=>{const n=filled(d);d.querySelector('.cnt').textContent=n?n+' '+(d.dataset.count||'מסומנים'):'';});
-  document.querySelectorAll('.cat-btn[data-cat]').forEach(btn=>{
-    const cat=btn.dataset.cat, panel=document.querySelector('.cat-panel[data-panel="'+cat+'"]');
-    if(!panel) return;
-    const n=filled(panel);
-    const cnt=btn.querySelector('.cat-cnt');
-    if(cnt){cnt.hidden=!n;cnt.textContent=n;}
-    btn.classList.toggle('has-active',n>0);
-    const isOpen=openCats.has(cat);
-    btn.setAttribute('aria-expanded',String(isOpen));
-    panel.hidden=!isOpen;
+
+// v16: a scale with a low end and a high end (100-200) and tick numbers; zones worsen from the target upward, blue below the floor
+function gaugeZones(g,F){
+  const Z=[[100,F,'z-low']];
+  if(g.lo>F) Z.push([F,g.lo,'z-below']);
+  Z.push([g.lo,g.hi,'z-ok']);
+  let from=g.hi, first=true;
+  [[140,'z-2'],[160,'z-2'],[180,'z-3'],[200,'z-4']].forEach(b=>{
+    if(b[0]-from<5) return;   // too thin to see: the next zone starts at the target
+    Z.push([from,b[0],first&&b[0]<=160?'z-1':b[1]]); from=b[0]; first=false;
   });
-  const O=evaluate(S);
-  const autoOn=!!(O.auto&&O.auto.length);
-  $('risk').disabled=autoOn;
-  $('risk-auto').hidden=!autoOn;
-  $('risk-auto').textContent=autoOn?'הסיכון נקבע אוטומטית כגבוה: '+O.auto.join(', ')+'. הבחירה הידנית לא בשימוש.':'';
-  const R=$('results');
-  R.classList.toggle('norefs',!showRefs);
-  V2=null;   // v14: set again by v2HTML
-  const setBar=(t,n)=>{$('mtxt').textContent=t||'';['mwarn','twarn'].forEach(id=>{$(id).hidden=!n;$(id).textContent=n||'';});};
-  if(O.empty){
-    R.innerHTML='<div class="verdict"><div class="empty-state">'+
-      '<svg class="empty-ill" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
-      '<circle cx="40" cy="36" r="24" stroke-opacity="0.25"/>'+
-      '<path d="M24 36a16 16 0 0 1 32 0"/>'+
-      '<line x1="40" y1="36" x2="49" y2="25"/>'+
-      '<circle cx="40" cy="36" r="3" fill="currentColor"/>'+
-      '<path d="M14 62h16l5-9 6 16 6-13 4 6h15"/>'+
-      '</svg>'+
-      '<p class="empty-title">מוכן לחישוב קליני</p>'+
-      '<p class="empty-sub">הזן לחץ דם במרפאה וגיל כדי לקבל סיווג, יעד טיפולי ומתווה תרופתי מותאם בזמן אמת.</p>'+
-      '<div class="empty-samples"><div class="empty-samples-lbl">או טען מקרה לדוגמה לבדיקה מהירה:</div>'+
-      '<div class="samples">'+
-      '<button type="button" data-sample="dm">סוכרת ואלבומינוריה</button>'+
-      '<button type="button" data-sample="g1low">דרגה 1, סיכון נמוך</button>'+
-      '<button type="button" data-sample="tri">3 תרופות, לא מאוזן</button>'+
-      '<button type="button" data-sample="old">גיל 84, אובדן ADL</button>'+
-      '<button type="button" data-sample="g3">ל״ד חמור 188/112</button>'+
-      '<button type="button" data-sample="preg">הריון</button>'+
-      '</div></div></div></div>';
-    STOPNOW=false;barSync();
-    setBar('הזן ל״ד במרפאה',0);announce('');settled=null;return;
-  }
-  if(O.invalid){
-    R.innerHTML='<div class="verdict">'+readingHTML(O,S)+'</div><section class="card inval"><h2><span class="dot" aria-hidden="true"></span>'+esc(O.invalid.h)+'</h2><ul class="items">'+O.invalid.items.map(li).join('')+'</ul></section>';
-    STOPNOW=false;barSync();
-    setBar(O.mbar,0); announce(O.mbar); return;
-  }
-  const V=v2HTML(O,S); const h=V.h, nWarn=V.nWarn;   // preview 2
-  R.innerHTML=h;
-  STOPNOW=!!O.stop;barSync();
-  setBar(O.mbar,nWarn);
-  announce(O.mbar);
-  const now=new Set(); ['alerts','decision','plan','avoid','target','workup','follow'].forEach(k=>O[k].forEach(i=>now.add(i.t)));
-  clearTimeout(settleT); settleT=setTimeout(()=>{settled=now;},1500);
+  if(from<200) Z[Z.length-1][1]=200;
+  return Z;
+}
+function gaugeHTML(O,S){
+  const g=O.gauge; if(!g) return '';
+  const lo=100,hi=200,F=120,pos=v=>Math.round(Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))*100)/100;
+  const home=has(S.hs,S.hd)&&Math.abs(S.hs-S.sbp)>=6;
+  // a value pill sits centred over its marker, or on the marker's outer side near an end or when the two markers are close
+  const side=(v,o)=>{const p=pos(v);if(p>=90)return 'l';if(p<=10)return 'r';if(o!=null&&Math.abs(v-o)<14)return v>o?'r':'l';return '';};
+  const mk=(v,cls,lab,o)=>{const sd=side(v,o);return '<span class="gm '+cls+'" style="left:'+pos(v)+'%"><b'+(sd?' class="'+sd+'"':'')+'>'+lab+'</b></span>';};
+  const zones=gaugeZones(g,F).map(z=>'<span class="gz '+z[2]+'" style="left:'+pos(z[0])+'%;width:'+Math.round((pos(z[1])-pos(z[0]))*100)/100+'%"></span>').join('');
+  const aria='SBP '+S.sbp+(home?', בבית '+S.hs:'')+'. יעד '+g.lo+'-'+g.hi+', רצפה '+F+'. סולם 100 עד 200: כחול מתחת לרצפה, ירוק ביעד, מצהוב לאדום מעל היעד';
+  let h='<div class="gauge" role="img" aria-label="'+esc(aria)+'"><div class="gtrack"><div class="gzones">'+zones+'</div><span class="gfloor" style="left:'+pos(F)+'%"></span>'+mk(S.sbp,'office',S.sbp,home?S.hs:null);
+  if(home) h+=mk(S.hs,'home','בית',S.sbp);
+  h+='</div><div class="gticks" aria-hidden="true">'+[100,120,140,160,180,200].map(t=>'<span style="left:'+pos(t)+'%">'+t+'</span>').join('')+'</div>';
+  return h+'<div class="glab" aria-hidden="true"><span><i class="gsw z-ok"></i>יעד SBP <bdi>'+g.lo+'-'+g.hi+'</bdi></span><span><i class="gsw gsw-floor"></i>רצפה <bdi>'+F+'</bdi></span><span><i class="gsw gsw-up"></i>מעל היעד</span></div></div>';
 }
 
-/* ---------- rules list ---------- */
 const RULES=[
  ['סיווג','מיטבי מתחת ל-120/80, תקין 120-129/80-84, מוגבר 130-139/85-89, דרגה 1 140-159/90-99, דרגה 2 160-179/100-109, דרגה 3 180/110 ומעלה.',P(5)],
  ['אישור אבחנה','מדידות ביתיות חוזרות (כולל ABPM) או שני ביקורים נפרדים.','החלטה; '+P('6, 8, 11, 50')],
@@ -2274,10 +1635,6 @@ const RULES=[
  ['מינונים','טווחים מטבלה 3. קצה תחתון מגיל 80, בשבריריות, ב-CKD ובשילוב ראשוני.','החלטה; '+P('72-76')],
  ['מחוץ להיקף','ילדים, דיאליזה והשתלה, טיפול באשפוז.','פרקים 12, 14, 19']
 ];
-$('rulegrid').innerHTML=RULES.map((r,n)=>'<div class="rule"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p><div class="src"><span>'+esc(r[2])+'</span>'+srcBtn(r[0],r[2],false,'r'+n)+'</div></div>').join('');
-$('biblio').innerHTML=biblioHTML();   // v9
-
-/* ---------- samples, tabs, events ---------- */
 const SAMPLES={
  dm:{mode:'new',age:58,sex:'m',sbp:152,dbp:94,visits:'2',hr:76,hs:146,hd:90,dm:true,egfr:78,acr:45,k:4.3,na:139},
  g1low:{mode:'new',age:44,sex:'f',preg:'none',sbp:144,dbp:91,visits:'2',hr:70,hs:139,hd:87,k:4.2,na:140,risk:'low'},
@@ -2286,222 +1643,436 @@ const SAMPLES={
  g3:{mode:'new',age:52,sex:'m',sbp:188,dbp:112,visits:'1',hr:82,k:3.9,na:140,risk:'moderate'},
  preg:{mode:'new',age:31,sex:'f',preg:'pregnant',sbp:148,dbp:96,visits:'2',hr:84}
 };
-const APP=document.querySelector('.app');
-function navSync(){const v=APP.dataset.view, st=APP.dataset.step||'1';document.querySelectorAll('.v2-nav button').forEach(b=>{const on=b.dataset.view===v&&(!b.dataset.step||b.dataset.step===st);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
-function setStep(n){APP.dataset.step=String(n);setView('form');}
-let STOPNOW=false;   // v15: the current result is a stop card
-function barSync(){   // v15: on step 1 the bar moves on to the background; on step 2, or with a stop, it opens the result
-  const next=APP.dataset.view==='form'&&(APP.dataset.step||'1')==='1'&&!STOPNOW;
-  $('mgo').dataset.act=next?'step2':'result';
-  $('mgo-lab').textContent=next?'הבא: רקע רפואי ‹':'להמלצה ‹';
-}
-function setView(v){
-  APP.dataset.view=v;
-  document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));
-  navSync();
-  barSync();
-  window.scrollTo(0,0);
-}
-function load(k){settled=null;writeForm(Object.assign({},SAMPLES[k]));render();}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)setView(b.dataset.view);});
-document.addEventListener('click',e=>{
-  if($('more-wrap').classList.contains('open')&&(!e.target.closest('#more-wrap')||e.target.closest('.more-items button'))){$('more-wrap').classList.remove('open');$('more-btn').setAttribute('aria-expanded','false');}
-  if(!e.target.closest('.share-wrap')&&!$('share-menu').hidden){
-    $('share-menu').hidden=true;
-    $('share-btn').setAttribute('aria-expanded','false');
-  }
-  const sb=e.target.closest('.srcbtn');   // v9: source sheet
-  if(sb){e.preventDefault();openSrc(sb.dataset.src);return;}
-  const gs=e.target.closest('[data-goto-step]'); if(gs){setStep(gs.dataset.gotoStep);return;}   // preview 3
-  const gv=e.target.closest('[data-goto-view]'); if(gv){setView(gv.dataset.gotoView);return;}
-  const secRow=e.target.closest('[data-sec]'); if(secRow){openSec(secRow.dataset.sec);return;}   // preview 2
-  if(e.target.closest('[data-close-sec]')||e.target===$('secdlg')){closeSec();return;}
-  const tg=e.target.closest('[data-toggle]'); if(tg){const cb=$(tg.dataset.toggle);cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));$('cond-q').value='';condSearch();$('cond-q').focus();return;}
-  const un=e.target.closest('[data-uncheck]'); if(un){const cb=$(un.dataset.uncheck);cb.checked=false;cb.dispatchEvent(new Event('change',{bubbles:true}));return;}
-  const ds=e.target.closest('#results [data-src], #secdlg [data-src]');
-  if(ds&&ds.dataset.src&&!e.target.closest('a,button,input,label,summary')){openSrc(ds.dataset.src);return;}
-  const host=e.target.closest('#results ul.items li, #secdlg ul.items li');
-  if(host&&!e.target.closest('a,button,input,label,summary')){const b=host.querySelector('.srcbtn');if(b){openSrc(b.dataset.src);return;}}
-  if(e.target.closest('[data-close-src]')){closeSrc();return;}
-  if(e.target.closest('[data-goto-rules]')){closeSrc();closeSec();setView('rules');return;}
-  const s=e.target.closest('[data-sample]');
-  if(s){load(s.dataset.sample);setView('form');return;}
-  const cb=e.target.closest('.cat-btn[data-cat]');
-  if(cb){
-    const cat=cb.dataset.cat;
-    if(openCats.has(cat)) openCats.delete(cat); else openCats.add(cat);
-    render();
-    return;
-  }
-  const cl=e.target.closest('[data-close-cat]');
-  if(cl){openCats.delete(cl.dataset.closeCat);render();return;}
-});
-['input','change'].forEach(ev=>$('s_open').addEventListener(ev,()=>{if(!$('s_open').checked)['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'].forEach(k=>{$(k).checked=false;});}));   // v14: runs before the form's render
-$('cond-q').addEventListener('input',e=>{e.stopPropagation();condSearch();});
-$('cond-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
-document.querySelector('.v2-nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;if(b.dataset.step)setStep(b.dataset.step);else setView(b.dataset.view);});
-$('go-rules').addEventListener('click',()=>setView('rules'));
-$('more-btn').addEventListener('click',e=>{e.stopPropagation();const w=$('more-wrap'),o=!w.classList.contains('open');w.classList.toggle('open',o);$('more-btn').setAttribute('aria-expanded',String(o));});
-$('theme-toggle').addEventListener('click',()=>{
-  const root=document.documentElement;
-  const isDark=root.dataset.theme==='dark'||(!root.dataset.theme&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-  root.dataset.theme=isDark?'light':'dark';
-  $('theme-toggle').textContent=isDark?'מצב כהה':'מצב בהיר';
-});
-$('clear').addEventListener('click',()=>{
-  settled=null;writeForm({mode:'new'});render();setView('form');
-  if(location.hash){   // v6: drop a case that came from a link, so a reload does not bring it back
-    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}
-  }
-});
-$('mgo').addEventListener('click',()=>{if($('mgo').dataset.act==='step2')setStep(2);else setView('result');});   // v15
-const KBD='input[type=text],input[type=number],input[type=tel],input[type=search],input:not([type]),textarea';   // v15
-// The bars step aside only while a text field is focused AND the keyboard really takes part of the screen.
-// Focus alone is not enough: on Android the back gesture closes the keyboard but leaves the field focused.
-let VH0=0;   // the tallest view seen: the screen without the keyboard
-function kbdSync(){
-  const a=document.activeElement, typing=!!(a&&a.matches&&a.matches(KBD));
-  const vv=window.visualViewport, h=vv?vv.height*(vv.scale||1):window.innerHeight;
-  VH0=Math.max(VH0,h,window.innerHeight);
-  document.body.classList.toggle('kbd',typing&&!!vv&&h<VH0-150);
-}
-document.addEventListener('focusin',kbdSync);
-document.addEventListener('focusout',()=>setTimeout(kbdSync,80));
-if(window.visualViewport) window.visualViewport.addEventListener('resize',kbdSync);
-window.addEventListener('orientationchange',()=>{VH0=0;setTimeout(kbdSync,400);});
-$('srcdlg').addEventListener('click',e=>{   // v9: a tap outside the sheet closes it
-  const d=e.currentTarget; if(e.target!==d) return;
-  const b=d.getBoundingClientRect();
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) closeSrc();
-});
-// v16.1: a whole BP (152/94, 180/110) closes the phone's keyboard, so the next fields and the bottom bar are in view.
-// ABPM goes on to its next empty field instead. Whole = systolic of 3 digits when it starts with 1 or 2 (else 2), diastolic of 3 when it starts with 1 (else 2).
-const BPNEXT={bp_24:'bp_day',bp_day:'bp_night'};
-function bpWhole(v){const m=/^(\d+)\/(\d+)$/.exec(v);return !!m&&m[1].length===(/^[12]/.test(m[1])?3:2)&&m[2].length===(/^1/.test(m[2])?3:2);}
-$('f').addEventListener('input',e=>{
-  const el=e.target, ins=!!(e.inputType&&e.inputType.indexOf('insert')===0), bp=!!(el.classList&&el.classList.contains('bpin'));
-  if(bp&&ins&&/^\d+$/.test(el.value)){
-    const v=el.value;
-    if((v.length===3&&/^[12]/.test(v))||(v.length===2&&/^[3-9]/.test(v))) el.value=v+'/';
-  }
-  render();
-  if(bp&&ins&&bpWhole(el.value)){const n=BPNEXT[el.id]&&$(BPNEXT[el.id]);if(n&&!n.value)n.focus();else el.blur();}
-});
-// v16.1: the keyboard's action key says "done" and closes it (the form is never sent anywhere)
-document.querySelectorAll('#f input[type=text],#f input[type=number]').forEach(i=>{if(!i.hasAttribute('enterkeyhint'))i.setAttribute('enterkeyhint','done');});
-$('f').addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.matches&&t.matches(KBD)&&t.id!=='cond-q'){e.preventDefault();t.blur();}});
-$('f').addEventListener('change',e=>{const t=e.target.type;if(t!=='text'&&t!=='number')render();});
-$('f').addEventListener('focusout',e=>{const el=e.target;if(el.classList&&el.classList.contains('bpin'))el.classList.toggle('bad',el.value.trim()!==''&&parseBP(el.value)[0]==null);});
-$('f').addEventListener('submit',e=>e.preventDefault());
-$('results').addEventListener('change',e=>{if(e.target.id==='showrefs'){showRefs=e.target.checked;$('results').classList.toggle('norefs',!showRefs);}});
-$('results').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k){if(d.open)openCards.add(d.dataset.k);else openCards.delete(d.dataset.k);}},true);
+const LBL={"s_open": "יש תסמין חריף?", "s_chest": "כאב בחזה", "s_dysp": "קוצר נשימה", "s_head": "כאב ראש פתאומי וחמור", "s_neuro": "חסר נוירולוגי חדש", "s_conf": "בלבול", "s_vis": "הפרעת ראייה", "s_renal": "רמז לפגיעה כלייתית חריפה", "ckd": "מחלת כליות (CKD)", "dm": "סוכרת", "metsyn": "תסמונת מטבולית", "fh": "היפרכולסטרולמיה משפחתית (FH)", "cad": "מחלה כלילית / תעוקה", "mi": "אוטם בעבר", "lvh": "LVH", "hfref": "HFrEF", "hfpef": "HFpEF", "stroke": "אירוע מוחי / TIA", "af": "פרפור פרוזדורים", "pad": "מחלת כלי דם היקפית", "aorta": "הרחבת אאורטה", "frail": "שבריריות", "dementia": "דמנציה", "oh": "תת ל״ד תנוחתי תסמיני", "asthma": "אסתמה", "gout": "שגדון פעיל בלי טיפול", "angio": "אנגיואדמה בעבר מ-ACEi", "cough": "שיעול מ-ACEi", "ras": "היצרות דו״צ של עורקי הכליה או בכליה יחידה", "retino": "רטינופתיה היפרטנסיבית", "sudden": "הופעה פתאומית או החמרה של יל״ד מאוזן", "t_acei": "ACEi", "t_arb": "ARB", "t_ccb": "CCB (DHP)", "t_thz": "Thiazide / thiazide-like", "t_loop": "משתן לולאה", "t_mra": "MRA", "t_bb": "BB", "t_alpha": "חוסם אלפא", "t_ndhp": "NDHP (ורפמיל / דילטיאזם)", "t_other": "אחר (קלונידין, מרחיב כלי דם)", "r_nsaid": "NSAIDs", "r_ocp": "גלולות עם אסטרוגן", "r_ster": "סטרואידים", "r_decong": "נוגדי גודש / סימפתומימטים", "r_adhd": "תרופות ל-ADHD", "r_snri": "SNRI (ונלפקסין, דולוקסטין)", "r_cni": "ציקלוספורין / טקרולימוס", "r_vegf": "נוגדי VEGF / TKI", "r_epo": "אריתרופויאטין", "r_lic": "ליקוריץ׳", "r_stim": "קוקאין / אמפטמינים", "r_alc": "אלכוהול מוגבר"}, OPT={"preg": [["none", "לא רלוונטי"], ["nocontra", "גיל פוריות, פעילה מינית, בלי אמצעי מניעה"], ["pregnant", "בהריון"], ["postpartum", "אחרי לידה (עד 6 שבועות)"], ["breast", "מניקה"]], "func80": [["indep", "עצמאי (ADL מעל 5/6, הולך, בלי דמנציה)"], ["partial", "אובדן ADL חלקי, נזקק לעזרה יומית"], ["severe", "אובדן תפקודי משמעותי והפרעה קוגניטיבית"]]}, SAMPLE_LBL={"dm": "סוכרת ואלבומינוריה", "g1low": "דרגה 1, סיכון נמוך", "tri": "3 תרופות, לא מאוזן", "old": "גיל 84, אובדן ADL", "g3": "ל״ד חמור 188/112", "preg": "הריון"};
+const ST_CHIPS=['מאוזן','uncontrolled WCH','masked uncontrolled','לא מאוזן','לא מאוזן (מרפאה בלבד)'];
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 
-/* ---------- sharing & URL state ---------- */
-// In the Claude viewer the page runs in a sandboxed frame: Web Share is refused, a link cannot carry the case
-// (only a plain #name reaches the page), and a file is saved only through the viewer's downloads capability.
-// Opened as a file or hosted elsewhere, the page keeps its earlier behavior.
-const IN_VIEWER=(()=>{try{if(window.self!==window.top)return true;}catch(e){return true;}return !!(window.claude&&typeof window.claude.use==='function');})();
-let DLS=null;   // the viewer's downloads namespace (DL is the drug-label table), once it answers
-let toastT=null;
-function showToast(msg){
-  const t=$('toast'); t.textContent=msg; t.hidden=false;
-  clearTimeout(toastT); toastT=setTimeout(()=>{t.hidden=true;},2800);
+/* ===== deep links into the sources =====
+   Guideline book: printed page n is file page n (the cover is page 1; checked through chapter 5, December 2026).
+   Web sources: a text-fragment link (#:~:text=) opens the page and the browser itself marks the sentence
+   (Chrome/Edge 89+, Safari 18.2+, Firefox 131+). The link carries only a few words to look for; no source text is shown in the tool.
+   Each phrase below was checked against the live page in December 2026. PDFs other than the book: page links only. */
+const PDF_PAGE=n=>GL.pdf+'#page='+n;
+const tfe=s=>encodeURIComponent(s).replace(/-/g,'%2D');
+const tf=(url,...dirs)=>url+'#:~:'+dirs.map(d=>'text='+(Array.isArray(d)?d.map(tfe).join(','):tfe(d))).join('&');
+const DURL={esc24:'https://academic.oup.com/eurheartj/article/45/38/3912/7741010',ada24:'https://diabetesjournals.org/care/article/47/Supplement_1/S219/153938/11-Chronic-Kidney-Disease-and-Risk-Management',kerendiaPI:'https://www.ema.europa.eu/en/documents/product-information/kerendia-epar-product-information_en.pdf'};
+// [source, how the note starts ('' = any note of the source), 'mark' or 'page', url, where in the source]
+const DEEP=[
+ ['esc24','Elevated BP עם סיכון','mark',tf(DURL.esc24,'pharmacological therapy is recommended for persons with confirmed BP of ≥130/80'),'סעיף 8.4'],
+ ['esc24','מונותרפיה התחלתית','mark',tf(DURL.esc24,'Initiation with monotherapy, slower up-titration, and lower dosing should be considered'),'סעיף 8.3.5'],
+ ['esc24','סעיף 9.13.3: ב-eGFR','mark',tf(DURL.esc24,'an adequately up-titrated loop diuretic is necessary to define resistant hypertension'),'סעיף 9.13.3'],
+ ['esc24','סעיף 9.13.3: ספירונולקטון','mark',tf(DURL.esc24,'should be restricted to patients with an eGFR of ≥30','should be considered in the treatment of resistant hypertension'),'סעיף 9.13.3'],
+ ['esc24','סיכון CV גבוה','mark',tf(DURL.esc24,'predicted 10-year CVD risk of ≥10%'),'סעיף 6.3.1'],
+ ['kdigo24','המלצות 3.7.1','page',XSRC.kdigo24.url+'#page=43','עמ׳ S159'],
+ ['kdigo24','המלצה 3.8.1','page',XSRC.kdigo24.url+'#page=43','עמ׳ S159'],
+ ['ada24','המלצה 11.5c','mark',tf(DURL.ada24,'For cardiovascular risk reduction in people with type 2 diabetes and CKD'),'המלצה 11.5c'],
+ ['afp23','','mark',tf(XSRC.afp23.url,'averaged over three or more separate visits'),'Screening and Diagnosis'],
+ ['lactmed','','mark',tf(XSRC.lactmed.url,['Hydrochlorothiazide doses of 50 mg daily or less','decrease breastmilk production']),'Summary of Use during Lactation'],
+ ['ramipril','','mark',tf(XSRC.ramipril.url,['Significant bilateral renal artery stenosis','single functioning kidney'],'unilateral renal artery stenosis with a second functional kidney'),'סעיפים 4.3 ו-4.4'],
+ ['kerendia','סעיפים 4.4-4.5','page',DURL.kerendiaPI+'#page=7','עמ׳ 7'],
+ ['kerendia','התחלה ב-K','page',DURL.kerendiaPI+'#page=3','עמ׳ 3']
+];
+const deepOf=(id,note)=>DEEP.find(d=>d[0]===id&&note.startsWith(d[1]));
+const deepA=(href,txt,kind,sub)=>'<a class="deep '+kind+'" href="'+esc(href)+'" target="_blank" rel="noopener">'+(kind==='mark'?'<i aria-hidden="true"></i>':'')+'<span>'+esc(txt)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</a>';
+function srcB(t,r){
+  const o=parseRef(r);
+  if((o.ext.includes('kdigo24')||o.ext.includes('ada24'))&&/finerenone/.test(t)&&(/eGFR|K /.test(t)||/MRA סטרואידלי/.test(t))) o.ext.push('kerendia');
+  let h='<p class="sd-item">'+esc(t)+'</p>', marks=0;
+  if(r) h+='<p class="sd-raw">ההפניה: '+esc(r)+'</p>';
+  const gs=chapterGroups(o);
+  if(gs.length){
+    h+='<section class="sd-src"><h3>ההנחיה הישראלית 2026</h3><ul class="sd-pages">'+gs.map(x=>'<li><span>פרק '+x.n+': '+esc(x.title)+'</span><span class="pl">'+
+      (x.pages.length?x.pages.map(p=>deepA(PDF_PAGE(parseInt(p,10)),'עמ׳ '+p,'page')).join(''):deepA(PDF_PAGE(CHAP[x.n-1][1]),'תחילת הפרק, עמ׳ '+CHAP[x.n-1][1],'page'))+'</span></li>').join('')+'</ul>'+
+      '<p class="sd-cite">'+esc(GL.name)+'. '+esc(GL.ed)+'</p><p class="sd-hint">בטלפון ה-PDF נפתח לפעמים בעמוד הראשון; אז לגלול לעמוד שעל הכפתור.</p></section>';
+  }
+  o.ext.forEach(id=>{
+    const X=XSRC[id]; if(!X) return;
+    const notes=XNOTE.filter(n=>n[0]===id&&n[1].test(t)).map(n=>n[2]);
+    h+='<section class="sd-src ext"><h3>'+esc(X.tag)+'</h3><p class="sd-title" dir="ltr">'+esc(X.title)+'</p><p class="sd-cite" dir="ltr">'+esc(X.cite)+'</p>';
+    let linked=false;
+    notes.forEach(n=>{const d=deepOf(id,n);h+='<div class="sd-note2"><p class="sd-note">'+esc(n)+'</p>'+(d?deepA(d[3],d[2]==='mark'?'פתיחה וסימון במקור':'פתיחת '+d[4]+' ב-PDF',d[2],d[2]==='mark'?d[4]:''):'')+'</div>';if(d){linked=true;if(d[2]==='mark')marks++;}});
+    if(!linked) h+='<p class="sd-links">'+lnk(X.url,'פתיחת המקור')+'</p>'+(id==='esh23'?'<p class="sd-hint">בלי סימון: האתר חוסם בדיקה של הטקסט.</p>':'');
+    h+='</section>';
+  });
+  o.labels.forEach(k=>{const L=XLBL.find(x=>x[0]===k);h+='<section class="sd-src lbl"><h3>'+esc(k)+'</h3><p class="sd-note">'+esc(L[1])+'</p></section>';});
+  if(marks) h+='<p class="sd-hint">הסימון מופיע בדפדפנים עדכניים: Chrome ו-Edge, ‏Safari 18.2 ומעלה, Firefox 131 ומעלה.</p>';
+  return h;
 }
-function encodeStateToHash(){
-  const S=readForm(), p=new URLSearchParams();
-  if(S.mode&&S.mode!=='new') p.set('mode',S.mode);
-  NUM.forEach(k=>{if(S[k]!=null) p.set(k,S[k]);});
-  Object.keys(PAIRS).forEach(id=>{const v=$(id).value.trim();if(v) p.set(id,v);});
-  BOOL.forEach(k=>{if(S[k]) p.set(k,'1');});
-  const defs={sex:'m',preg:'none',func80:'indep',visits:'1',risk:'low',maxdose:'no',adh:'unsure'};
-  if(!(S.sex==='f'&&!(S.age>55))) S.preg='none';   // v6: a hidden pregnancy field does not travel in the link
-  SEL.forEach(k=>{if(S[k]&&S[k]!==defs[k]) p.set(k,S[k]);});
-  return p.toString();
+
+/* ===== design B ===== */
+const STORE='htn-design-b';
+const SYM=['s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal'];
+const GROUPS=[['סוכרת, כליות ומטבולי',['dm','ckd','metsyn','fh']],['לב',['cad','mi','lvh','hfref','hfpef','af']],['מוח וכלי דם',['stroke','pad','aorta','retino']],['גיל ושבריריות',['frail','dementia','oh']],['רגישויות ודגלים',['asthma','gout','angio','cough','ras','sudden']]];
+const DRUGK=['t_acei','t_arb','t_ccb','t_thz','t_loop','t_mra','t_bb','t_alpha','t_ndhp','t_other'];
+const RAISE=['r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
+const SHORT={t_ccb:'CCB',t_thz:'thiazide',t_ndhp:'NDHP',t_other:'תרופה אחרת'};
+const PREG_TXT={none:'לא בהריון',nocontra:'גיל פוריות בלי מניעה',pregnant:'בהריון',postpartum:'אחרי לידה',breast:'מניקה'};
+const FUNC_TXT={indep:'עצמאי',partial:'אובדן ADL חלקי',severe:'אובדן תפקודי משמעותי'};
+const ADH_TXT={unsure:'לא נבדקה',ok:'טובה',poor:'חלקית'};
+const DEFS={mode:'new',sex:'m',preg:'none',func80:'indep',visits:'1',risk:'low',maxdose:'no',adh:'unsure'};
+const UIDEF={seen_bg:false,seen_raise:false,seen_sym:false,seen_preg:false,seen_func:false};   // its sheet was opened: the default now means a choice, not "not marked"
+function blank(){const S=Object.assign({},DEFS,UIDEF);NUM.forEach(k=>S[k]=null);Object.values(PAIRS).forEach(p=>{S[p[0]]=null;S[p[1]]=null;});BOOL.forEach(k=>S[k]=false);return S;}
+let ST=blank(), CUR=null;
+try{const j=JSON.parse(localStorage.getItem(STORE)||'null');if(j&&typeof j==='object')Object.keys(ST).forEach(k=>{if(k in j)ST[k]=j[k];});}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(ST));}catch(e){}}
+function engineS(){const S=Object.assign({},ST);if(!(S.sex==='f'&&!(S.age>55)))S.preg='none';return S;}
+const bdi=v=>'<bdi dir="ltr">'+v+'</bdi>';
+const ab3=[['24 שעות','a24s','a24d'],['יום','ads','add'],['לילה','ans','and']];
+const LABS=[['eGFR','egfr'],['ACR','acr'],['K','k'],['Na','na'],['SCORE2','score2']];
+const bgList=S=>GROUPS.flatMap(g=>g[1]).filter(k=>S[k]).map(k=>LBL[k]);
+const pregSet=S=>S.seen_preg||S.preg!=='none', funcSet=S=>S.seen_func||S.func80!=='indep';
+const pregTxt=S=>pregSet(S)?PREG_TXT[S.preg]||PREG_TXT.none:'לא סומן', funcTxt=S=>funcSet(S)?FUNC_TXT[S.func80]||FUNC_TXT.indep:'לא סומן';
+const RISK_TXT={moderate:'סיכון בינוני',high:'סיכון גבוה'};
+
+/* the case: fields with their names in view (as in the app), big values in one card (as in design B) */
+function fld(k,label,val,o){   // a field you tap: its keypad or sheet opens
+  o=o||{};
+  return '<button type="button" class="fld '+(o.span||'s4')+(o.need?' need':'')+(o.nudge?' nudge':'')+'" data-edit="'+k+'" aria-label="'+esc(label+': '+(o.say||'לא הוזן'))+'"><span class="lb">'+esc(label)+(o.unit?'<small>'+o.unit+'</small>':'')+'</span><span class="vl'+(o.tx?' tx':'')+'">'+val+'</span>'+(o.sub?'<span class="sub">'+o.sub+'</span>':'')+'</button>';
 }
-function loadStateFromHash(){
-  const h=location.hash.replace(/^#/,'');
-  if(!h) return false;
-  const p=new URLSearchParams(h);
-  if(![...p.keys()].length) return false;
-  const S={mode:p.get('mode')||'new'};
-  NUM.forEach(k=>{if(p.has(k)){const v=parseFloat(p.get(k));if(isFinite(v))S[k]=v;}});
-  Object.keys(PAIRS).forEach(id=>{if(p.has(id)){const pr=parseBP(p.get(id));S[PAIRS[id][0]]=pr[0];S[PAIRS[id][1]]=pr[1];}});
-  BOOL.forEach(k=>{if(p.get(k)==='1') S[k]=true;});
-  SEL.forEach(k=>{if(p.has(k)) S[k]=p.get(k);});
-  writeForm(S);
-  return true;
+function segFld(key,label,list,span){   // a field with both choices in view
+  const id='lb-'+key;
+  return '<div class="fld '+span+'" role="group" aria-labelledby="'+id+'"><span class="lb" id="'+id+'">'+esc(label)+'</span><span class="sg" role="radiogroup" aria-labelledby="'+id+'">'+list.map(o=>'<button type="button" role="radio" aria-checked="'+(ST[key]===o[0])+'" data-set="'+key+'" data-v="'+o[0]+'"'+(o[2]?' aria-label="'+esc(o[2])+'"':'')+'>'+o[1]+'</button>').join('')+'</span></div>';
 }
-function buildCaseSummary(){
-  const S=readForm(), O=evaluate(S);
-  if(O.empty) return 'מנווט יתר לחץ דם (הנחיות יל״ד בישראל 2026) – טרם הוזן לחץ דם במרפאה.';
-  const lines=['*סיכום מנווט יתר לחץ דם (הנחיות ישראל 2026)*'];
-  const demo=[];
-  if(S.age!=null) demo.push('גיל '+S.age);
-  demo.push(S.sex==='f'?'נקבה':'זכר');
-  demo.push(S.mode==='treated'?'מקבל טיפול':'אבחנה חדשה');
-  lines.push('מטופל: '+demo.join(', ')+' | ל״ד מרפאה: '+O.bp+' mmHg'+(has(S.hs,S.hd)?' | בית: '+S.hs+'/'+S.hd:''));
-  if(O.chips&&O.chips.length) lines.push('סיווג: '+O.chips.map(c=>c.t).join(' · '));
-  if(O.stop){
-    lines.push('⚠️ '+O.stop.h+':');
-    O.stop.items.forEach(i=>lines.push('- '+i.t));
-  } else if(O.invalid){
-    lines.push('⚠️ '+O.invalid.h);
-  } else {
-    const B=bottomLine(O);
-    if(B.warn.length){
-      lines.push('דגשים ואזהרות:');
-      B.warn.forEach(w=>lines.push('! '+w.t));
+function fieldsHTML(O){
+  const S=ST, f=S.sex==='f', tx=S.mode==='treated', hb=has(S.sbp,S.dbp), live=O&&!O.empty&&!O.invalid;
+  let h=fld('bp','ל״ד במרפאה',hb?bdi(S.sbp+'/'+S.dbp):bdi('—/—'),{span:'s7',unit:'mmHg',need:!hb,say:hb?S.sbp+'/'+S.dbp:'לא הוזן, הקשה להזנה'});
+  h+=tx?fld('months','חודשים במשלב',S.months!=null?esc(S.months):'—',{span:'s5',need:S.months==null,say:S.months!=null?S.months+' חודשים על המשלב הנוכחי':'לא הוזן'})
+      :segFld('visits','בכמה ביקורים',[['1','1','ביקור אחד'],['2',bdi('2+'),'שני ביקורים ומעלה']],'s5');
+  h+=fld('age','גיל',S.age!=null?esc(S.age):'—',{span:'s3',need:S.age==null,say:S.age!=null?String(S.age):'לא הוזן'});
+  h+=segFld('sex','מין',[['m','גבר'],['f','אישה']],'s6');
+  h+=fld('hr','דופק',S.hr!=null?esc(S.hr):'<span class="ph">—</span>',{span:'s3',say:S.hr!=null?S.hr+' לדקה':'לא הוזן, לא חובה'});
+  if(tx){
+    const ds=DRUGK.filter(k=>S[k]).map(k=>SHORT[k]||LBL[k]), dose=S.maxdose==='yes'?'במינון מרבי נסבל':'לא במינון מרבי', adh='היענות: '+(ADH_TXT[S.adh]||ADH_TXT.unsure);
+    h+=fld('tx','טיפול נוכחי',ds.length?esc(ds.join(', ')):'בחירת תרופות',{span:'s12',tx:true,need:!ds.length,sub:esc(dose+' · '+adh),say:(ds.length?ds.join(', '):'לא נבחרו')+'. '+dose+'. '+adh});
+  }
+  if(f&&!(S.age>55)){const v=pregTxt(S);h+=fld('preg','הריון ופוריות',esc(v),{span:'s12',tx:true,nudge:live&&!pregSet(S),say:v});}
+  if(S.age>=80){const v=funcTxt(S);h+=fld('func','תפקוד (גיל 80 ומעלה)',esc(v),{span:'s12',tx:true,nudge:live&&!funcSet(S),say:v});}
+  return h;
+}
+/* more data: all in view, each says what is in it or that nothing was entered */
+function moreHTML(O){
+  const S=ST, live=O&&!O.empty&&!O.invalid, it=[];
+  const cs=bgList(S), labs=LABS.filter(x=>S[x[1]]!=null), ab=ab3.filter(x=>has(S[x[1]],S[x[2]])), rs=RAISE.filter(k=>S[k]).map(k=>LBL[k]), sy=SYM.filter(k=>S[k]).map(k=>LBL[k]);
+  const rk=RISK_TXT[S.risk], bgs=cs.length?cs.join(', '):S.seen_bg||rk?'אין':'לא סומן';
+  it.push(['bg','רקע רפואי',bgs+(rk?', '+rk:''),cs.length||rk?'has':!S.seen_bg&&live?'nudge':'']);
+  it.push(['labs','מעבדה',labs.length?labs.map(x=>x[0]+' '+S[x[1]]).join(', '):'לא הוזן',labs.length?'has':'']);
+  it.push(['home','ל״ד בבית',has(S.hs,S.hd)?S.hs+'/'+S.hd:'לא הוזן',has(S.hs,S.hd)?'has':'']);
+  it.push(['abpm','ABPM',ab.length?ab.map(x=>x[0]+' '+S[x[1]]+'/'+S[x[2]]).join(', '):'לא הוזן',ab.length?'has':'']);
+  it.push(['raise','תרופות שמעלות ל״ד',rs.length?rs.join(', '):S.seen_raise?'אין':'לא סומן',rs.length?'has':'']);
+  it.push(['sym','תסמין חריף',sy.length?sy.join(', '):S.seen_sym?'אין':'לא סומן',sy.length?'crit':'']);
+  return it.map(x=>'<button type="button" class="mi'+(x[3]?' '+x[3]:'')+'" data-edit="'+x[0]+'" aria-label="'+esc(x[1]+': '+x[2])+'"><span class="lb">'+esc(x[1])+'</span><span class="st">'+esc(x[2])+'</span></button>').join('');
+}
+/* the case as one sentence, written from the fields: shown in the summary and first in the record note */
+function caseParts(){
+  const S=ST, f=S.sex==='f', out=[], b=v=>'<b>'+v+'</b>';
+  let a=(f?'אישה':'גבר')+(S.age!=null?' '+(f?'בת':'בן')+' '+b(esc(S.age)):'');
+  if(has(S.sbp,S.dbp)) a+=', ל״ד במרפאה '+b(bdi(S.sbp+'/'+S.dbp))+(S.mode==='new'?(S.visits==='2'?' בשני ביקורים ומעלה':' בביקור אחד'):'');
+  if(has(S.hs,S.hd)) a+=', בבית '+b(bdi(S.hs+'/'+S.hd));
+  const ab=ab3.filter(x=>has(S[x[1]],S[x[2]]));
+  if(ab.length) a+=', ABPM '+ab.map(x=>x[0]+' '+b(bdi(S[x[1]]+'/'+S[x[2]]))).join(', ');
+  if(S.hr!=null) a+=', דופק '+b(esc(S.hr));
+  out.push(a+'.');
+  if(S.mode==='treated'){
+    const ds=DRUGK.filter(k=>S[k]).map(k=>SHORT[k]||LBL[k]);
+    out.push((f?'מטופלת':'מטופל')+' בתרופות '+(ds.length?b(esc(ds.join(', '))):'שלא צוינו')+', '+(S.maxdose==='yes'?'במינון מרבי נסבל':'לא במינון מרבי')+(S.months!=null?', '+b(esc(S.months))+' חודשים על המשלב':'')+', היענות '+(ADH_TXT[S.adh]||ADH_TXT.unsure)+'.');
+  }
+  const cs=bgList(S);
+  out.push('רקע: '+(cs.length?esc(cs.join(', ')):S.seen_bg?'אין':'לא סומן')+'.');
+  if(f&&!(S.age>55)) out.push(pregSet(S)?esc(pregTxt(S))+'.':'הריון: לא סומן.');
+  if(S.age>=80) out.push('תפקוד: '+esc(funcTxt(S))+'.');
+  const labs=LABS.filter(x=>S[x[1]]!=null);
+  if(labs.length) out.push(labs.map(x=>esc(x[0])+' '+b(esc(S[x[1]]))).join(', ')+'.');
+  const rs=RAISE.filter(k=>S[k]).map(k=>LBL[k]);
+  if(rs.length) out.push('מעלה ל״ד: '+esc(rs.join(', '))+'.');
+  const sy=SYM.filter(k=>S[k]).map(k=>LBL[k]);
+  if(sy.length) out.push('תסמין חריף: '+esc(sy.join(', '))+'.');
+  return out;
+}
+const txtOf=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim();};
+const caseText=()=>txtOf(caseParts().join(' '));
+function recHTML(){
+  return '<section class="block rec"><h2>סיכום המקרה</h2><p class="case-line">'+caseParts().join(' ')+'</p><button type="button" class="btn ghost" data-copy>העתקה לרשומה</button><p class="hint">ההעתקה כוללת גם הערכה, תוכנית, יעד ומעקב.</p></section>';
+}
+
+/* the answer */
+function itemsHTML(items){
+  return '<ul class="items">'+items.map(i=>{
+    const k=i.r?srcKey(i):'', c=i.t.indexOf(':'), t=(c>0&&c<=60)?'<b>'+esc(i.t.slice(0,c+1))+'</b>'+esc(i.t.slice(c+1)):esc(i.t);
+    return '<li class="l-'+(i.l||'n')+'"><span class="t">'+t+'</span>'+(k?'<button type="button" class="srcb" data-src="'+k+'" aria-label="מקור: '+esc(i.r)+'">'+esc(i.r.length>26?i.r.slice(0,25)+'…':i.r)+'</button>':'')+'</li>';
+  }).join('')+'</ul>';
+}
+function statusOf(O,S,H,used){
+  const ch=O.chips||[], main=(S.mode==='treated'&&ch.find(c=>ST_CHIPS.includes(c.t)))||ch[0]||{};
+  const kd=(O.decision||[]).find(i=>i.l==='key');
+  if(kd&&!used.has(kd.t)&&kd.t.length<=40){used.add(kd.t);return {t:noDot(kd.t),c:main.c,item:kd};}
+  const risk=ch.find(c=>/^סיכון /.test(c.t));
+  return {t:noDot(H.cat)+((S.mode==='treated'&&main.t&&main.t!==H.cat)?', '+main.t:(risk?', '+risk.t:'')),c:main.c,item:null};
+}
+function spcHTML(O,H){
+  if(!(O.drugs||[]).includes('spc')) return '';
+  const m=new RegExp(COMBO_SRC).exec((H.sub||'')+' '+(H.head||'')); if(!m) return '';
+  const cls=x=>/^ACEi/.test(x)?'ACEi':/^ARB/.test(x)?'ARB':/^CCB/.test(x)?'CCB':/^thiazide/.test(x)?'thiazide':null;
+  const sl=m[2].split(' + ').map(s=>s.split('/').map(cls).filter(Boolean));
+  if(sl.length!==2) return '';
+  const want=[];sl[0].forEach(a=>sl[1].forEach(b=>want.push(a+' + '+b)));
+  const rows=SPC.filter(r=>want.includes(r[0])); if(!rows.length) return '';
+  const k=srcKey({t:'תכשירים משולבים בכדור אחד: '+rows.map(r=>r[1]).join(', '),r:P(76)});
+  return '<details class="spc"><summary>בכדור אחד: '+rows.length+' תכשירים בישראל</summary><ul>'+rows.map(r=>'<li><span class="g" dir="ltr">'+esc(r[1])+'</span> <span class="b">'+esc(r[2])+'</span></li>').join('')+'</ul><button type="button" class="why" data-src="'+k+'">מקור: עמ׳ 76</button></details>';
+}
+function ladderHTML(O,S){
+  const tx=S.mode==='treated';
+  const n=tx?[S.t_acei||S.t_arb,S.t_ccb||S.t_ndhp,S.t_thz||(S.t_loop&&S.egfr!=null&&S.egfr<45)].filter(Boolean).length:0;
+  const now=tx?(n===3&&S.t_mra?4:n):0;
+  const keys=(O.plan||[]).filter(i=>i.l==='key').map(i=>i.t).join(' | ');
+  let next=null;
+  if(/(^|\| )אם יוחל/.test(keys)) next=null;
+  else if(/שתי תרופות, עדיף בכדור אחד|מעבר מהיר לשתי תרופות/.test(keys)) next=2;
+  else if(/(^|\| )מונותרפיה/.test(keys)) next=1;
+  else if(/לטיפול משולש/.test(keys)) next=3;
+  else if(tx&&n===3&&/להוסיף ספירונולקטון/.test(keys)) next=4;
+  else if(tx&&n>0&&(/^(שלוש תרופות לא במינון מרבי|קודם להחליף|עדיין לא עונה)/.test(keys)||/^ביעד|מאוזן/.test(O.mbar||''))) next=now;
+  if(next==null) return '';
+  const R=['אורח חיים','תרופה אחת','שתיים','שלוש','רביעית'];
+  const cap=next===now?(tx?'להישאר במדרגה הנוכחית ('+R[now]+') ולמצות אותה.':''):('עכשיו: '+(tx?R[now]:'בלי תרופות')+'. הצעד: '+['אורח חיים','תרופה אחת','שתי תרופות','שלוש תרופות','תרופה רביעית'][next]+'.');
+  return '<section class="block"><h2>מדרגות הטיפול</h2><div class="ladder" role="img" aria-label="'+esc(cap)+'">'+R.map((r,i)=>'<div class="rung'+(i===next?' next':i===now?' now':i<now?' done':'')+'"><i></i><span>'+r+'</span></div>').join('')+'</div><p class="ladder-cap">'+esc(cap)+'</p></section>';
+}
+function mapHTML(O,S){
+  const W=340,Hh=246,L=42,R=332,T=28,B=208, d0=50,d1=120,s0=90,s1=200;
+  const X=d=>L+(Math.max(d0,Math.min(d1,d))-d0)/(d1-d0)*(R-L), Y=s=>B-(Math.max(s0,Math.min(s1,s))-s0)/(s1-s0)*(B-T);
+  const r1=v=>Math.round(v*10)/10;
+  let g='';
+  [['g3',d1,s1],['g2',110,180],['g1',100,160],['elev',90,140],['norm',85,130],['opt',80,120]].forEach(z=>{g+='<rect class="z z-'+z[0]+'" x="'+L+'" y="'+r1(Y(z[2]))+'" width="'+r1(X(z[1])-L)+'" height="'+r1(B-Y(z[2]))+'"/>';});
+  [['דרגה 3',180,200],['דרגה 2',160,180],['דרגה 1',140,160],['מוגבר',130,140],['תקין',120,130],['מיטבי',90,120]].forEach(b=>{g+='<text class="zl" x="'+(L+6)+'" y="'+r1((Y(b[1])+Y(b[2]))/2+5)+'">'+b[0]+'</text>';});
+  [100,120,140,160,180,200].forEach(s=>{g+='<text class="ax" x="'+(L-6)+'" y="'+r1(Y(s)+5)+'" text-anchor="end">'+s+'</text>';});
+  [60,70,80,90,100,110,120].forEach(d=>{g+='<text class="ax" x="'+r1(X(d))+'" y="'+(B+18)+'" text-anchor="'+(d===120?'end':'middle')+'">'+d+'</text>';});
+  g+='<text class="ax" x="'+(L-6)+'" y="14" text-anchor="end">SBP</text><text class="ax" x="'+R+'" y="'+(B+36)+'" text-anchor="end">DBP</text>';
+  const gg=O.gauge;
+  if(gg){[gg.hi,gg.lo].forEach(v=>{if(v!==120)g+='<line class="tgt" x1="'+L+'" x2="'+R+'" y1="'+r1(Y(v))+'" y2="'+r1(Y(v))+'"/>';});
+    g+='<line class="floor" x1="'+L+'" x2="'+R+'" y1="'+r1(Y(120))+'" y2="'+r1(Y(120))+'"/>';
+    g+='<text class="tgl halo" x="'+(R-6)+'" y="'+r1((Y(gg.hi)+Y(gg.lo))/2+5)+'" text-anchor="end">יעד '+gg.lo+'-'+gg.hi+'</text><text class="fll halo" x="'+(R-6)+'" y="'+r1(Y(120)+18)+'" text-anchor="end">רצפה 120</text>';}
+  const home=has(S.hs,S.hd);
+  const ox=X(S.dbp), oy=Y(S.sbp);
+  if(home) g+='<line class="link" x1="'+r1(X(S.hd))+'" y1="'+r1(Y(S.hs))+'" x2="'+r1(ox)+'" y2="'+r1(oy)+'"/><circle class="dot-h" cx="'+r1(X(S.hd))+'" cy="'+r1(Y(S.hs))+'" r="6.5"/>';
+  g+='<circle class="dot-o" cx="'+r1(ox)+'" cy="'+r1(oy)+'" r="8"/>';
+  const lx=ox>R-70?ox-12:ox+12, la=ox>R-70?'end':'start', ly=Math.max(T+14,oy-10);
+  g+='<text class="dl" x="'+r1(lx)+'" y="'+r1(ly)+'" text-anchor="'+la+'">'+S.sbp+'/'+S.dbp+'</text>';
+  if(home){const hx=X(S.hd),hy=Y(S.hs);g+='<text class="dl-h" x="'+r1(hx>R-60?hx-10:hx+10)+'" y="'+r1(Math.min(B-4,hy+20))+'" text-anchor="'+(hx>R-60?'end':'start')+'">בית</text>';}
+  const cat=category(S.sbp,S.dbp).l;
+  const aria='מפת ל״ד: '+S.sbp+'/'+S.dbp+' במרפאה, '+cat+(home?'. בבית '+S.hs+'/'+S.hd:'')+(gg?'. יעד סיסטולי '+gg.lo+'-'+gg.hi+', רצפה 120':'');
+  return '<svg class="map" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(aria)+'">'+g+'</svg>'+
+    '<div class="legend"><span><i></i>במרפאה</span>'+(home?'<span><i class="h"></i>בבית</span>':'')+(gg?'<span><i class="t"></i>יעד SBP <bdi>'+gg.lo+'-'+gg.hi+'</bdi></span><span><i class="f"></i>רצפה <bdi>120</bdi></span>':'')+'</div>';
+}
+function followHTML(O){
+  const F=factsOf(O); if(!F.length) return '';
+  const T=F.find(f=>f.k==='יעד'), rest=F.filter(f=>f.k!=='יעד');
+  let h='<section class="block"><h2>יעד ומעקב</h2>';
+  if(T) h+='<p class="target">יעד: <b>'+esc(T.v)+'</b>'+(T.sub?'. '+esc(T.sub):'')+' <button type="button" class="why" data-src="'+srcKey(T.item)+'">מקור</button></p>';
+  if(rest.length) h+='<ol class="tl">'+rest.map(f=>'<li><b>'+esc(f.k)+'</b><span class="v">'+esc(f.v)+'</span>'+(f.sub?'<span class="s">'+esc(f.sub)+'</span>':'')+'</li>').join('')+'</ol>';
+  return h+'</section>';
+}
+function drugsHTML(keys,lowEnd){
+  const seen=new Set(); let h='';
+  (keys||[]).forEach(k=>{
+    if(seen.has(k)||k==='spc')return; seen.add(k);
+    const D=DRUGS[k]; if(!D) return;
+    h+='<div class="dg"><h3>'+esc(D.label)+'</h3>'+D.items.map(r=>'<div class="row"><span class="gn">'+esc(r[0])+'</span><span class="he">'+esc(r[1])+'</span><span class="br">'+esc(r[2])+'</span><span class="mg">טבליות '+esc(r[3])+' מ״ג, טווח '+esc(r[4])+' מ״ג ליום, '+esc(r[5])+' פעמים ביום</span></div>').join('')+
+      '<p class="note">'+esc(D.note)+(lowEnd?' <span class="low">להתחיל בקצה התחתון של הטווח.</span>':'')+'</p><button type="button" class="why" data-src="'+srcKey({t:D.label+': '+D.note,r:P(D.ref)})+'">מקור: '+esc(P(D.ref))+'</button></div>';
+  });
+  return h?h+'<p class="hint">† לא רשום במאגר התרופות, יבוא בתקנה 29ג. טווחים מטבלה 3; ההנחיה לא נותנת מינון התחלה.</p>':'';
+}
+function symAskHTML(sev){
+  return '<section class="ask"><h2>'+(sev?'ל״ד 180/110 ומעלה: יש אחד מאלה?':'הריון או אחרי לידה עם 140/90 ומעלה: יש אחד מאלה?')+'</h2><div class="chips">'+SYM.map(k=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="false">'+esc(LBL[k])+'</button>').join('')+'</div><p class="hint">'+(sev?'עמ׳ 183-184':'חשד לרעלת היריון, עמ׳ 245-246')+'</p></section>';
+}
+function answerHTML(O,S){
+  if(O.empty) return '<div class="empty"><p>הקלידו את הל״ד במרפאה, וההמלצה תופיע כאן ותתעדכן עם כל שינוי.</p><div class="samples">'+Object.keys(SAMPLES).map(k=>'<button type="button" data-sample="'+k+'">'+esc(SAMPLE_LBL[k]||k)+'</button>').join('')+'</div></div>';
+  if(O.invalid) return '<section class="inval"><h2>'+esc(O.invalid.h)+'</h2>'+itemsHTML(O.invalid.items)+'</section>';
+  let h='';
+  const pregNow=S.preg==='pregnant'||S.preg==='postpartum', sev=S.sbp>=180||S.dbp>=110;
+  if((sev||(pregNow&&(S.sbp>=140||S.dbp>=90)))&&!SYM.some(k=>S[k])) h+=symAskHTML(sev);
+  if(O.stop) return h+'<section class="stop" role="alert"><h2>'+esc(O.stop.h)+'</h2>'+itemsHTML(O.stop.items)+'</section>'+recHTML()+detailsHTML(O,S);
+  const B=bottomLine(O), used=new Set(B.warn.map(i=>i.t));
+  if(B.warn.length) h+='<ul class="warns">'+B.warn.map(i=>{const k=srcKey(i);return '<li class="l-'+i.l+'"><span class="t">'+esc(i.t)+'</span>'+(k?'<button type="button" class="srcb" data-src="'+k+'">'+esc(i.r.length>18?i.r.slice(0,17)+'…':i.r)+'</button>':'')+'</li>';}).join('')+'</ul>';
+  const H=heroOf(O); H.used.forEach(i=>used.add(i.t));
+  const st=statusOf(O,S,H,used);
+  CUR.H=H; CUR.status=st.t; CUR.statusC=st.c||'acc';
+  const sq=st.t.replace(/\s+/g,' '), more=(O.chips||[]).filter(c=>c.t&&!sq.includes(c.t.replace(/\s+/g,' ')));
+  h+='<section class="order"><p class="assess t-'+(st.c||'acc')+'"><span class="dot" aria-hidden="true"></span>'+esc(st.t)+'</p>'
+    +(more.length?'<ul class="tags" aria-label="סיווג">'+more.map(c=>'<li class="ch-'+(c.c||'n')+'">'+esc(c.t)+'</li>').join('')+'</ul>':'')+gaugeHTML(O,S);
+  if(H.eyebrow&&H.eyebrow!==H.head) h+='<p class="act">'+esc(H.eyebrow)+'</p>';
+  h+='<h2 class="head">'+nobrHTML(esc(H.head))+'</h2>';
+  if(H.sub) h+='<p class="sub">'+(hasCombo(H.sub)?comboHTML(esc(/^[^.]*\.$/.test(H.sub)?noDot(H.sub):H.sub)):nobrHTML(esc(H.sub)))+'</p>';
+  if(H.extra.length) h+='<ul class="xtra">'+H.extra.map(i=>'<li>'+esc(i.t)+'</li>').join('')+'</ul>';
+  if(H.src) h+='<button type="button" class="why" data-src="'+H.src+'">למה? מקור</button>';
+  h+=spcHTML(O,H)+'</section>';
+  h+=ladderHTML(O,S)+followHTML(O)+recHTML()+'<section class="block"><h2>מפת לחץ הדם</h2>'+mapHTML(O,S)+'</section>'+detailsHTML(O,S);
+  return h;
+}
+function detailsHTML(O,S){
+  const lowEnd=S.age>=80||S.frail||S.dementia||(S.egfr!=null&&S.egfr<60)||S.ckd||(O.plan||[]).some(i=>/שתי תרופות/.test(i.t));
+  let h='<section class="block all"><h2>הכול, עם מקורות</h2>';
+  SECS.forEach(x=>{
+    const k=x[0], items=O[k]||[], dr=k==='plan'?drugsHTML(O.drugs,lowEnd):'';
+    if(!items.length&&!dr) return;
+    h+='<details><summary>'+esc(x[1])+' <span class="n">'+items.length+'</span></summary>'+(items.length?itemsHTML(items):'')+dr+'</details>';
+  });
+  return h+'</section>';
+}
+
+function render(){
+  SREG=[];
+  // the field in focus is drawn again: keep focus on its new copy
+  const fa=document.activeElement, fs=fa&&fa.closest&&fa.closest('.case')?(fa.dataset.set?'[data-set="'+fa.dataset.set+'"][data-v="'+fa.dataset.v+'"]':fa.dataset.edit?'[data-edit="'+fa.dataset.edit+'"]':null):null;
+  document.querySelectorAll('.mode [data-mode]').forEach(b=>{const on=b.dataset.mode===ST.mode;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on));});
+  const S=engineS(), O=evaluate(S);
+  CUR={S,O};
+  $('flds').innerHTML=fieldsHTML(O);
+  $('more').innerHTML=moreHTML(O);
+  $('answer').innerHTML=answerHTML(O,S);
+  if(fs){const n=document.querySelector('.case '+fs);if(n)n.focus({preventScroll:true});}
+  // the bottom bar: the answer so far, live, with a button that goes to it
+  const gh=O.stop?O.stop.h:(!O.empty&&!O.invalid&&CUR.H?CUR.H.head:''), gs=O.stop?'דחוף':(CUR.status||'');
+  GO.dataset.on=gh?'1':'';
+  $('go-s').textContent=gs; $('go-s').className='go-s t-'+(O.stop?'crit':CUR.statusC||'acc'); $('go-h').textContent=gh;
+  GO.setAttribute('aria-label','להמלצה: '+(gs?gs+'. ':'')+gh);
+  goSync();
+  if(ED.open&&EDK&&EDITORS[EDK].sync) EDITORS[EDK].sync();
+  save();
+  clearTimeout(liveT); liveT=setTimeout(()=>{$('live').textContent=O.mbar||'';},700);
+}
+let liveT=null;
+/* while the headline of the answer is not in full view below, the bar stays: one tap goes to the answer */
+const GO=$('go');
+function goSync(){
+  const t=GO.dataset.on&&$('answer').querySelector('.order .head,.stop h2');
+  GO.hidden=!t||t.getBoundingClientRect().bottom<=innerHeight-72;
+}
+let goQ=0;
+addEventListener('scroll',()=>{if(!goQ)goQ=requestAnimationFrame(()=>{goQ=0;goSync();});},{passive:true});
+addEventListener('resize',goSync);
+
+/* editors (bottom sheets) */
+const ED=$('ed'), EDB=$('ed-body');
+let EDK=null, KP=null;
+const pressed=()=>EDB.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(!!ST[b.dataset.k])));
+const pressedSet=()=>EDB.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(ST[b.dataset.set]===b.dataset.v)));
+const chips=ks=>'<div class="chips">'+ks.map(k=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="false">'+esc(LBL[k])+'</button>').join('')+'</div>';
+function condSearch(){   // as in the app: up to 8 matching conditions, each a chip that toggles
+  const q=$('cond-q').value.trim().toLowerCase(), res=$('cond-res'); if(!res) return;
+  if(!q){res.hidden=true;res.innerHTML='';return;}
+  const m=GROUPS.flatMap(g=>g[1]).filter(k=>(LBL[k]||'').toLowerCase().includes(q)).slice(0,8);
+  res.hidden=false;
+  res.innerHTML=m.length?m.map(k=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+!!ST[k]+'">'+esc(LBL[k])+'</button>').join(''):'<p class="none">לא נמצא. אפשר לבחור מהקבוצות למטה.</p>';
+}
+const opts=(key,list,cls)=>'<div class="'+(cls||'opts')+'">'+list.map(o=>'<button type="button" class="opt" data-set="'+key+'" data-v="'+o[0]+'" aria-pressed="false">'+esc(o[1])+'</button>').join('')+'</div>';
+const nums=list=>'<div class="nums">'+list.map(n=>'<label>'+esc(n[1])+'<input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-n="'+n[0]+'" value="'+(ST[n[0]]!=null?ST[n[0]]:'')+'"></label>').join('')+'</div>';
+function kpHTML(){return '<div class="kp-disp" id="kpd" aria-live="polite"></div><div class="kp">'+['1','2','3','4','5','6','7','8','9',KP.type==='bp'?'/':'','0','⌫'].map(d=>d?'<button type="button" class="kpk" data-kp="'+d+'"'+(d==='⌫'?' aria-label="מחיקה"':d==='/'?' aria-label="לוכסן"':'')+'>'+d+'</button>':'<span></span>').join('')+'</div><div class="kp-foot"><button type="button" class="btn ghost" data-kpclear>ניקוי</button><button type="button" class="btn" data-kpdone>סיום</button></div>';}
+function kpShow(){
+  const d=$('kpd'); if(!d) return;
+  const car='<span class="car" aria-hidden="true"></span>';
+  if(KP.type==='bp') d.innerHTML=KP.phase===0?KP.s+car+'<span class="ph">'+(KP.s?'/--':(KP.ph||'---/--'))+'</span>':KP.s+'/'+KP.d+car+(KP.d?'':'<span class="ph">--</span>');
+  else d.innerHTML=KP.s+car+(KP.s?'':'<span class="ph">'+(KP.ph||'--')+'</span>');
+}
+function kpOpen(type,keys,ph){KP={type,keys,s:'',d:'',phase:0,ph};}
+function kpKey(k){
+  if(KP.type==='bp'){
+    if(k==='/'){if(KP.phase===0&&KP.s.length>=2)KP.phase=1;}
+    else if(k==='⌫'){if(KP.phase===1&&!KP.d)KP.phase=0;else if(KP.phase===1)KP.d=KP.d.slice(0,-1);else KP.s=KP.s.slice(0,-1);}
+    else if(KP.phase===0){KP.s+=k;if(KP.s.length>=(/^[12]/.test(KP.s)?3:2))KP.phase=1;}
+    else if(KP.d.length<3){KP.d+=k;}
+    kpShow();
+    if(KP.phase===1&&KP.d.length>=(/^1/.test(KP.d)?3:2)){
+      ST[KP.keys[0]]=+KP.s;ST[KP.keys[1]]=+KP.d;render();
+      const nx=KP.seq?ABP.findIndex((x,i)=>i>KP.i&&!has(ST[x[1]],ST[x[2]])):-1;
+      if(nx>0){abTabsSync();setTimeout(()=>{if(KP&&KP.seq)abGo(nx);},180);} else setTimeout(closeEd,260);
     }
-    B.rows.forEach(r=>{
-      lines.push(r[0]+': '+r[1].map(x=>x.t).join(' | '));
-    });
-  }
-  return lines.join('\n');
-}
-async function copyOrShareText(text,title,copiedMsg){
-  // inside the viewer skip Web Share (refused there) and copy straight away, while the tap still counts
-  if(!IN_VIEWER && navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
-    try{ await navigator.share({title,text}); return; }catch(e){ if(e&&e.name==='AbortError') return; }
-  }
-  try{
-    await navigator.clipboard.writeText(text);
-    showToast(copiedMsg);
-  }catch(e){
-    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
-    let ok=false; try{ ok=document.execCommand('copy'); }catch(e2){}
-    document.body.removeChild(ta);
-    showToast(ok?copiedMsg:'ההעתקה לא הצליחה כאן');   // no "copied" message when nothing was copied
+  } else {
+    if(k==='⌫')KP.s=KP.s.slice(0,-1);else if(KP.s.length<3)KP.s+=k;
+    kpShow();
+    if(KP.auto&&KP.s.length===2&&!/^1/.test(KP.s)){kpCommit();setTimeout(closeEd,260);}
   }
 }
-$('share-btn').addEventListener('click',e=>{
-  e.stopPropagation();
-  const m=$('share-menu'), open=m.hidden;
-  m.hidden=!open;
-  if(open) fitShareMenu();
-  $('share-btn').setAttribute('aria-expanded',String(open));
-});
-function fitShareMenu(){   // v6: keep the whole menu on screen
-  const m=$('share-menu'); m.classList.remove('flip'); m.style.cssText='';
-  const vw=document.documentElement.clientWidth;
-  if(vw<=600){const q=$('share-btn').getBoundingClientRect();m.style.cssText='position:fixed;top:'+Math.round(q.bottom+6)+'px;left:8px;right:8px;min-width:0;max-width:none';return;}   // preview
-  const r=m.getBoundingClientRect();
-  if(r.right>vw-8||r.left<8) m.classList.add('flip');
+function kpCommit(){if(KP.type==='int'&&KP.s){ST[KP.keys[0]]=+KP.s;render();}}
+/* ABPM on the same keypad: 24 hours, day, night in turn; a tap on a period picks it */
+const ABP=[['24 שעות','a24s','a24d'],['יום','ads','add'],['לילה','ans','and']];
+function abTabs(){return '<div class="abtabs" id="abtabs" role="group" aria-label="תקופה">'+ABP.map((x,i)=>{const v=has(ST[x[1]],ST[x[2]])?ST[x[1]]+'/'+ST[x[2]]:'';return '<button type="button" class="abtab" data-abi="'+i+'" aria-pressed="'+(!!KP&&KP.i===i)+'" aria-label="'+esc(x[0]+': '+(v||'לא הוזן'))+'"><span>'+x[0]+'</span><b>'+(v?bdi(v):'—')+'</b></button>';}).join('')+'</div>';}
+function abTabsSync(){const t=$('abtabs');if(t)t.outerHTML=abTabs();}
+function abGo(i){const x=ABP[i];kpOpen('bp',[x[1],x[2]],has(ST[x[1]],ST[x[2]])?ST[x[1]]+'/'+ST[x[2]]:'');KP.seq=1;KP.i=i;abTabsSync();kpShow();}
+const EDITORS={
+  age:{t:'גיל',open(){kpOpen('int',['age'],ST.age!=null?String(ST.age):'גיל');KP.auto=true;return kpHTML();},after:kpShow},
+  hr:{t:'דופק במנוחה',open(){kpOpen('int',['hr'],ST.hr!=null?String(ST.hr):'--');KP.auto=true;return kpHTML()+'<p class="hint">פעימות לדקה. לא חובה.</p>';},after:kpShow},
+  months:{t:'חודשים על המשלב הנוכחי',open(){kpOpen('int',['months'],'0');return kpHTML();},after:kpShow},
+  bp:{t:'ל״ד במרפאה',open(){kpOpen('bp',['sbp','dbp'],has(ST.sbp,ST.dbp)?ST.sbp+'/'+ST.dbp:'');return kpHTML()+'<p class="hint">ממוצע המדידה השנייה והשלישית מתוך שלוש (עמ׳ 10). הלוכסן נוסף לבד.</p>';},after:kpShow},
+  home:{t:'ל״ד בבית (HBPM)',open(){kpOpen('bp',['hs','hd'],has(ST.hs,ST.hd)?ST.hs+'/'+ST.hd:'');return kpHTML()+'<p class="hint">ממוצע 4-7 ימים.</p>';},after:kpShow},
+  abpm:{t:'ABPM',open(){const i=Math.max(0,ABP.findIndex(x=>!has(ST[x[1]],ST[x[2]])));kpOpen('bp',[ABP[i][1],ABP[i][2]],has(ST[ABP[i][1]],ST[ABP[i][2]])?ST[ABP[i][1]]+'/'+ST[ABP[i][2]]:'');KP.seq=1;KP.i=i;return abTabs()+kpHTML()+'<p class="hint">מקלידים ברצף, הלוכסן נוסף לבד. אחרי כל ערך עוברים לתקופה הבאה.</p>';},after:kpShow},
+  tx:{t:'טיפול נוכחי',open(){return chips(DRUGK)+'<p class="grp">מינון</p>'+opts('maxdose',[['no','לא במינון מרבי נסבל'],['yes','במינון מרבי נסבל']],'seg')+'<p class="grp">היענות</p>'+opts('adh',[['unsure','לא נבדקה'],['ok','טובה'],['poor','חלקית או ירודה']],'seg');},sync(){pressed();pressedSet();}},
+  bg:{t:'מחלות רקע וסיכון',open(){return '<input type="search" class="csearch" id="cond-q" placeholder="חיפוש מצב רפואי, למשל סוכרת" aria-label="חיפוש מצב רפואי" autocomplete="off" enterkeyhint="search"><div id="cond-res" class="chips cres" hidden></div>'+GROUPS.map(g=>'<p class="grp">'+g[0]+'</p>'+chips(g[1])).join('')+'<p class="grp">סיכון קרדיווסקולרי (כשאין מצב שקובע סיכון גבוה)</p>'+opts('risk',[['low','נמוך'],['moderate','בינוני'],['high','גבוה']],'seg')+'<p class="hint" id="autorisk"></p>';},sync(){pressed();pressedSet();const a=CUR&&CUR.O.auto||[];const e=$('autorisk');if(e)e.textContent=a.length?'הסיכון נקבע כגבוה בגלל: '+a.join(', ')+'.':'';}},
+  labs:{t:'מעבדה',open(){return nums([['egfr','eGFR'],['acr','ACR (מ״ג/ג׳)'],['k','K'],['na','Na'],['score2','SCORE2 (%)']]);}},
+  raise:{t:'תרופות וחומרים שמעלים ל״ד',open(){return chips(RAISE);},sync:pressed},
+  sym:{t:'תסמין חריף',open(){return chips(SYM)+'<p class="hint">תסמין חריף נספר בכל ל״ד ומוביל להערכה דחופה (עמ׳ 183-184).</p>';},sync:pressed},
+  preg:{t:'הריון',open(){return opts('preg',OPT.preg);},sync:pressedSet},
+  func:{t:'תפקוד מגיל 80',open(){return opts('func80',OPT.func80);},sync:pressedSet}
+};
+let LASTK=null;
+function openEd(k){
+  const E=EDITORS[k]; if(!E) return;
+  EDK=k; LASTK=k; $('ed-h').textContent=E.t; EDB.innerHTML=E.open();
+  if(E.after) E.after(); if(E.sync) E.sync();
+  if(!ED.open){if(typeof ED.showModal==='function')ED.showModal();else ED.setAttribute('open','');}
+  ED.scrollTop=0;
+  const sk={bg:'seen_bg',raise:'seen_raise',sym:'seen_sym',preg:'seen_preg',func:'seen_func'}[k];
+  if(sk&&!ST[sk]){ST[sk]=true;render();}   // opened and looked: the default now counts as a choice
 }
-function getCleanHTML(){
-  const clone=document.documentElement.cloneNode(true);
-  const res=clone.querySelector('#results'); if(res) res.innerHTML='';
-  const rg=clone.querySelector('#rulegrid'); if(rg) rg.innerHTML='';
-  const sm=clone.querySelector('#share-menu'); if(sm) sm.setAttribute('hidden','');
-  const tst=clone.querySelector('#toast'); if(tst) tst.setAttribute('hidden','');
-  const dl=clone.querySelector('#srcdlg'); if(dl){dl.removeAttribute('open');const b=dl.querySelector('#srcdlg-body');if(b)b.innerHTML='';}   // v9
-  const bb=clone.querySelector('#biblio'); if(bb) bb.innerHTML='';
-  const sd=clone.querySelector('#secdlg'); if(sd){sd.removeAttribute('open');const b=sd.querySelector('#secdlg-body');if(b)b.innerHTML='';}   // v14
-  const mw=clone.querySelector('#more-wrap'); if(mw) mw.classList.remove('open');   // v14
-  clone.querySelectorAll('script:not(#htn-app):not(#pwa-script),meta[http-equiv]').forEach(n=>n.remove());   // the saved file keeps only the page's own script (and the app layer when hosted), not what the viewer adds
-  return '<!doctype html>\n'+clone.outerHTML;
+function closeEd(){if(KP&&KP.type==='int'&&KP.s)kpCommit();KP=null;EDK=null;if(ED.open){if(typeof ED.close==='function')ED.close();else ED.removeAttribute('open');}}
+ED.addEventListener('close',()=>{KP=null;EDK=null;const t=LASTK&&document.querySelector('.case [data-edit="'+LASTK+'"]');LASTK=null;if(t)t.focus({preventScroll:true});});
+[ED,$('src')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d){if(d===ED)closeEd();else d.close();}}));   // a tap outside the sheet closes it
+const SRC=$('src');
+function openSource(key){
+  const it=/^i\d+$/.test(key)?SREG[+key.slice(1)]:null; if(!it) return;
+  $('src-body').innerHTML=srcB(it.t,it.r);
+  if(!SRC.open){if(typeof SRC.showModal==='function')SRC.showModal();else SRC.setAttribute('open','');}
+  SRC.scrollTop=0;
 }
-$('sh-link').hidden=IN_VIEWER||!(location.protocol==='http:'||location.protocol==='https:');
-$('sh-file').hidden=IN_VIEWER;   // in the viewer it appears once the downloads capability answers
+
+/* ---------- what the app has in its share and ⋯ menus ---------- */
+const IN_VIEWER=(()=>{try{if(window.self!==window.top)return true;}catch(e){return true;}return !!(window.claude&&typeof window.claude.use==='function');})();
+const MENU=$('share-menu'), MBTN=$('share-btn');
+function menuFit(){
+  const bar=document.querySelector('.bar').getBoundingClientRect(), q=MBTN.getBoundingClientRect(), vw=document.documentElement.clientWidth;
+  MENU.style.top=Math.round(bar.bottom+6)+'px';
+  if(vw<=600){MENU.style.left='8px';MENU.style.right='8px';MENU.style.width='';}
+  else{MENU.style.left=Math.max(8,Math.round(q.left))+'px';MENU.style.right='auto';MENU.style.width='360px';}
+}
+function menuOpen(o){MENU.hidden=!o;MBTN.setAttribute('aria-expanded',String(o));if(o){menuFit();const f=MENU.querySelector('.share-item:not([hidden])');if(f)f.focus({preventScroll:true});}}
+document.addEventListener('click',e=>{if(!MENU.hidden&&!e.target.closest('#share-menu')&&!e.target.closest('#share-btn'))menuOpen(false);},true);
+addEventListener('resize',()=>{if(!MENU.hidden)menuFit();});
+function menuAct(id){
+  if(id==='theme-toggle'){themeFlip();menuOpen(false);return;}
+  menuOpen(false);
+  if(id==='sh-case') copyOrShare('*סיכום מנווט יתר לחץ דם (הנחיות ישראל 2026)*\n'+noteText(),'סיכום מנווט יתר לחץ דם','סיכום המקרה הועתק');
+  else if(id==='sh-link'){const q=hashOf(),base=location.href.split('#')[0];try{history.replaceState(null,'',q?'#'+q:location.pathname+location.search);}catch(e){}copyOrShare(q?base+'#'+q:base,'מנווט יתר לחץ דם','הקישור למקרה הועתק');}
+  else if(id==='sh-code') copyText(cleanHTML(),'קוד ה-HTML הועתק. אפשר להדביק אותו ב-Claude ליצירת קישור');
+  else if(id==='sh-file') shareFile();
+  else if(id==='go-rules') openRules();
+}
+async function copyOrShare(text,title,msg){   // in the Claude viewer Web Share is refused: copy at once, while the tap still counts
+  if(!IN_VIEWER&&navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
+    try{await navigator.share({title,text});return;}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  copyText(text,msg);
+}
+/* the page as one file, without this visit's case or open sheets */
+function cleanHTML(){
+  const c=document.documentElement.cloneNode(true);
+  ['#flds','#more','#answer','#ed-body','#src-body','#rules-body'].forEach(s=>{const n=c.querySelector(s);if(n)n.innerHTML='';});
+  c.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));
+  ['#share-menu','#go','#toast'].forEach(s=>{const n=c.querySelector(s);if(n)n.setAttribute('hidden','');});
+  c.removeAttribute('data-theme');
+  c.querySelectorAll('script:not(#htn-app):not(#pwa-script):not(#htn-theme),meta[http-equiv]').forEach(n=>n.remove());
+  return '<!doctype html>\n'+c.outerHTML;
+}
+let DLS=null;   // the viewer's downloads capability, once it answers
+$('sh-link').hidden=IN_VIEWER||!/^https?:$/.test(location.protocol);
+$('sh-file').hidden=IN_VIEWER;
 if(IN_VIEWER){
   const useDL=()=>{const c=window.claude;return (c&&typeof c.use==='function')?Promise.resolve().then(()=>c.use('downloads')).catch(()=>null):null;};
   const ready=d=>{if(d){DLS=d;$('sh-file').hidden=false;}};
@@ -2509,88 +2080,139 @@ if(IN_VIEWER){
   if(p) p.then(ready);
   else{let n=0;const t=setInterval(()=>{const q=useDL();if(q||++n>=20){clearInterval(t);if(q)q.then(ready);}},250);}
 }
-$('sh-case').addEventListener('click',async()=>{
-  $('share-menu').hidden=true; $('share-btn').setAttribute('aria-expanded','false');
-  const txt=buildCaseSummary();
-  await copyOrShareText(txt,'סיכום מנווט יתר לחץ דם','סיכום המקרה הועתק ללוח');
-});
-$('sh-link').addEventListener('click',async()=>{
-  $('share-menu').hidden=true; $('share-btn').setAttribute('aria-expanded','false');
-  const q=encodeStateToHash();
-  const base=location.href.split('#')[0];
-  const url=q?(base+'#'+q):base;
-  history.replaceState(null,'',q?('#'+q):location.pathname+location.search);
-  await copyOrShareText(url,'מנווט יתר לחץ דם','הקישור למקרה הועתק ללוח');
-});
-$('sh-code').addEventListener('click',async()=>{
-  $('share-menu').hidden=true; $('share-btn').setAttribute('aria-expanded','false');
-  const code=getCleanHTML();
-  try{
-    await navigator.clipboard.writeText(code);
-    showToast('קוד ה-HTML הועתק! הדבק אותו בקלוד ליצירת קישור Artifact');
-  }catch(e){
-    const ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    showToast('קוד ה-HTML הועתק! הדבק אותו בקלוד ליצירת קישור Artifact');
-  }
-});
-$('sh-file').addEventListener('click',async()=>{
-  $('share-menu').hidden=true; $('share-btn').setAttribute('aria-expanded','false');
-  const htmlContent=getCleanHTML();
-  if(IN_VIEWER){   // inside the viewer a file is saved only through its downloads capability
-    if(!DLS){$('sh-file').hidden=true;showToast('שמירת קובץ לא זמינה כאן');return;}
-    try{
-      await DLS.save({filename:'htn-2026.html',data:htmlContent});
-      showToast('הקובץ htn-2026.html נשמר');
-    }catch(e){
-      const c=(e&&e.code)||'unavailable';
-      if(c==='declined') return;
-      if(c==='rate_limited'){showToast('חלון שמירה אחר עדיין פתוח. לנסות שוב בעוד רגע');return;}
-      if(c==='bad_request'||c==='transform_error'||c==='too_large'){showToast('השמירה נכשלה');return;}
-      $('sh-file').hidden=true;
-      showToast(c==='host_unavailable'?'האפליקציה הזו לא שומרת קבצים. לפתוח את הקישור בדפדפן או במחשב':'שמירת קובץ HTML לא זמינה כאן');
-    }
+async function shareFile(){
+  const html=cleanHTML(), name='htn-2026.html';
+  if(IN_VIEWER){
+    if(!DLS){$('sh-file').hidden=true;toast('שמירת קובץ לא זמינה כאן');return;}
+    try{await DLS.save({filename:name,data:html});toast('הקובץ '+name+' נשמר');}
+    catch(e){const c=(e&&e.code)||'unavailable';if(c==='declined')return;
+      if(c==='rate_limited'){toast('חלון שמירה אחר עדיין פתוח. לנסות שוב בעוד רגע');return;}
+      if(c==='bad_request'||c==='transform_error'||c==='too_large'){toast('השמירה נכשלה');return;}
+      $('sh-file').hidden=true;toast(c==='host_unavailable'?'האפליקציה הזו לא שומרת קבצים. לפתוח את הקישור בדפדפן או במחשב':'שמירת קובץ HTML לא זמינה כאן');}
     return;
   }
-  const blob=new Blob([htmlContent],{type:'text/html'});
-  const file=new File([blob],'htn-2026.html',{type:'text/html'});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file]}); return; }
-    catch(e){ if(e&&e.name==='AbortError') return; }
-  }
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='htn-2026.html';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  showToast('הקובץ htn-2026.html ירד למכשיר');
-});
-
-/* ---------- v5: segmented buttons (each mirrors a hidden select, which the engine reads) ---------- */
-function syncSegs(){
-  document.querySelectorAll('.segsel[data-for]').forEach(g=>{
-    const sel=$(g.dataset.for); if(!sel) return;
-    g.querySelectorAll('input[type=radio]').forEach(r=>{r.checked=(r.value===sel.value); r.disabled=sel.disabled;});
-    g.classList.toggle('is-disabled',sel.disabled);
-  });
+  const blob=new Blob([html],{type:'text/html'}), file=new File([blob],name,{type:'text/html'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  toast('הקובץ '+name+' ירד למכשיר');
 }
-document.querySelectorAll('.segsel[data-for]').forEach(g=>{
-  // A radio fires 'input' and then 'change'. Both stop here, so the form re-renders once, from the select.
-  const pickSeg=e=>{
-    const r=e.target; if(!r||r.type!=='radio') return;
-    e.stopPropagation();
-    const sel=$(g.dataset.for); if(!sel||sel.disabled||!r.checked||sel.value===r.value) return;
-    sel.value=r.value;
-    sel.dispatchEvent(new Event('change',{bubbles:true}));
-  };
-  g.addEventListener('input',pickSeg);
-  g.addEventListener('change',pickSeg);
-});
+/* a case in the address, in the app's format (a link from the app opens here too) */
+function hashOf(){
+  const S=engineS(), p=new URLSearchParams();
+  if(S.mode!=='new') p.set('mode',S.mode);
+  NUM.forEach(k=>{if(S[k]!=null)p.set(k,S[k]);});
+  Object.keys(PAIRS).forEach(id=>{const q=PAIRS[id];if(has(S[q[0]],S[q[1]]))p.set(id,S[q[0]]+'/'+S[q[1]]);});
+  BOOL.forEach(k=>{if(S[k])p.set(k,'1');});
+  SEL.forEach(k=>{if(S[k]&&S[k]!==DEFS[k])p.set(k,S[k]);});
+  Object.keys(UIDEF).forEach(k=>{if(S[k])p.set(k,'1');});
+  return p.toString();
+}
+function loadHash(){
+  const h=location.hash.replace(/^#/,''); if(!h) return false;
+  const p=new URLSearchParams(h); if(![...p.keys()].length) return false;
+  const S=blank(); S.mode=p.get('mode')==='treated'?'treated':'new';
+  NUM.forEach(k=>{if(p.has(k)){const v=parseFloat(p.get(k));if(isFinite(v))S[k]=v;}});
+  Object.keys(PAIRS).forEach(id=>{if(p.has(id)){const pr=parseBP(p.get(id));S[PAIRS[id][0]]=pr[0];S[PAIRS[id][1]]=pr[1];}});
+  BOOL.forEach(k=>{if(p.get(k)==='1')S[k]=true;});
+  SEL.forEach(k=>{if(p.has(k))S[k]=p.get(k);});
+  Object.keys(UIDEF).forEach(k=>{if(p.get(k)==='1')S[k]=true;});
+  ST=S; return true;
+}
+addEventListener('hashchange',()=>{if(loadHash())render();});
+/* light or dark, chosen here instead of the phone's setting */
+const THEME_KEY='htn-b-theme';
+function themeIsDark(){const r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);}
+function themeLabel(){$('theme-toggle').querySelector('b').textContent=themeIsDark()?'מצב בהיר':'מצב כהה';}
+function themeFlip(){const t=themeIsDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem(THEME_KEY,t);}catch(e){}themeLabel();}
+themeLabel();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeLabel);}catch(e){}
+/* the rules and sources screen: the app's list of rules, each with its source */
+const RD=$('rules');
+function rulesHTML(){
+  const bib=[['ההנחיה הישראלית 2026',GL.name+'. '+GL.ed,GL.pdf,'ספר ההנחיות (PDF)']]
+    .concat(['esh23','esc24','kdigo24','ada24','afp23','lactmed','kerendia','ramipril'].map(id=>{const X=XSRC[id];return X?[X.tag,X.title+'. '+X.cite,X.url,'פתיחה']:null;}).filter(Boolean));
+  return '<p class="rules-sub">ההחלטות שאושרו בבניית הכלי. כשההנחיה סותרת את עצמה, כתוב מה נבחר ולמה.</p>'
+    +'<h3 class="rules-h3">הכללים שהכלי מפעיל</h3>'
+    +RULES.map((r,n)=>'<div class="rule"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p><button type="button" class="srcb" data-rsrc="'+n+'" aria-label="מקור: '+esc(r[2])+'">'+esc(r[2])+'</button></div>').join('')
+    +'<h3 class="rules-h3">מקורות</h3><p class="rules-sub">הקישורים נבדקו בנובמבר ובדצמבר 2026. מספרי העמודים בכלי מפנים לספר ההנחיות המודפס.</p>'
+    +'<ul class="bib">'+bib.map(r=>'<li><b>'+esc(r[0])+'</b><span'+(/[א-ת]/.test(r[1])?'':' dir="ltr"')+'>'+esc(r[1])+'</span><a href="'+esc(r[2])+'" target="_blank" rel="noopener">'+esc(r[3])+'</a></li>').join('')+'</ul>';
+}
+function openRules(){
+  $('rules-body').innerHTML=rulesHTML();
+  if(!RD.open){if(typeof RD.showModal==='function')RD.showModal();else RD.setAttribute('open','');}
+  RD.scrollTop=0;
+}
+function openRuleSource(n){
+  const r=RULES[n]; if(!r) return;
+  $('src-body').innerHTML=srcB(r[0]+': '+r[1],r[2]);
+  if(!SRC.open){if(typeof SRC.showModal==='function')SRC.showModal();else SRC.setAttribute('open','');}
+  SRC.scrollTop=0;
+}
+RD.addEventListener('click',e=>{if(e.target===RD)RD.close();});
+/* note for the medical record */
+function noteText(){
+  if(!CUR) return '';
+  const S=CUR.S, O=CUR.O, out=[];
+  out.push(caseText());
+  if(O.empty||O.invalid) return out.join('\n');
+  if(O.stop){out.push(O.stop.h);O.stop.items.forEach(i=>out.push('- '+i.t));}
+  else{
+    const H=CUR.H||heroOf(O);
+    out.push('הערכה: '+(CUR.status||'')+'.');
+    const lead=H.eyebrow&&H.eyebrow!=='הצעד הבא'&&H.eyebrow!==H.head?noDot(H.eyebrow)+'. ':'';
+    out.push('תוכנית: '+lead+(H.used.length?H.used.map(i=>noDot(i.t)).join('. '):[H.head,H.sub].filter(Boolean).map(noDot).join('. '))+'.');
+    factsOf(O).forEach(f=>out.push(f.k+': '+noDot(f.v)+(f.sub?'. '+noDot(f.sub):'')+'.'));
+    bottomLine(O).warn.forEach(i=>out.push('לתשומת לב: '+i.t));
+  }
+  out.push('לפי ההנחיות הישראליות ליל״ד, 2026.');
+  return out.join('\n');
+}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true;},Math.max(1800,t.length*70));}
+function copyText(t,msg){
+  const done=()=>toast(msg||'הועתק. אפשר להדביק ברשומה');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>fallback());else fallback();
+  function fallback(){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){toast('ההעתקה נחסמה בדפדפן הזה');}a.remove();}
+}
 
-window.__htn={v2HTML,evaluate,category,parseBP,parseRef,chapterGroups,srcHTML,isExtRef,srcItem:k=>/^i\d+$/.test(k||'')?SREG[+k.slice(1)]||null:null,cur:()=>V2};
-setView('form');
-if(!loadStateFromHash()) writeForm({mode:'new'});
+/* events */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.close!==undefined){const d=b.closest('dialog');if(d===ED)closeEd();else if(d&&d.open)d.close();return;}
+  if(b.dataset.mode){ST.mode=b.dataset.mode;render();return;}
+  if(b.dataset.sample){ST=Object.assign(blank(),SAMPLES[b.dataset.sample],{seen_bg:true,seen_raise:true,seen_sym:true,seen_preg:true,seen_func:true});render();window.scrollTo({top:0});return;}   // a sample is a whole case
+  if(b.dataset.src){openSource(b.dataset.src);return;}
+  if(b.dataset.abi!==undefined){abGo(+b.dataset.abi);return;}
+  if(b.dataset.kp){kpKey(b.dataset.kp);return;}
+  if(b.dataset.kpdone!==undefined){kpCommit();KP=null;closeEd();return;}
+  if(b.dataset.kpclear!==undefined){if(KP.type==='bp'){ST[KP.keys[0]]=null;ST[KP.keys[1]]=null;}else ST[KP.keys[0]]=null;KP.s='';KP.d='';KP.phase=0;kpShow();render();if(KP.seq)abTabsSync();return;}
+  if(b.dataset.k){ST[b.dataset.k]=!ST[b.dataset.k];render();if(b.closest('#answer'))return;pressed();return;}
+  if(b.dataset.set){ST[b.dataset.set]=b.dataset.v;render();pressedSet();return;}
+  const k=b.dataset.edit;
+  if(k) {openEd(k);return;}
+  if(b.id==='copy'||b.dataset.copy!==undefined){copyText(noteText());return;}
+  if(b.id==='go'){$('answer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return;}
+  if(b.id==='clear'){ST=blank();if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}render();window.scrollTo({top:0});toast('המקרה נוקה');return;}
+  if(b.id==='share-btn'){menuOpen(MENU.hidden);return;}
+  if(b.dataset.rsrc!==undefined){openRuleSource(+b.dataset.rsrc);return;}
+  if(b.closest('#share-menu')&&b.id) menuAct(b.id);
+});
+EDB.addEventListener('input',e=>{
+  const i=e.target;
+  if(i.dataset.n){const v=parseFloat(String(i.value).replace(',','.'));ST[i.dataset.n]=isFinite(v)?v:null;render();}
+  if(i.id==='cond-q') condSearch();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!MENU.hidden){menuOpen(false);MBTN.focus();return;}
+  if(!ED.open) return;
+  if(!KP){if(e.key==='Enter'&&e.target.matches&&e.target.matches('input')){e.preventDefault();e.target.blur();}return;}
+  if(/^[0-9]$/.test(e.key)){kpKey(e.key);e.preventDefault();}
+  else if(e.key==='Backspace'){kpKey('⌫');e.preventDefault();}
+  else if(e.key==='/'&&KP.type==='bp'){kpKey('/');e.preventDefault();}
+  else if(e.key==='Enter'){kpCommit();closeEd();e.preventDefault();}
+});
+loadHash();   // a case from a link wins over the one saved in this browser
 render();
-window.addEventListener('hashchange',()=>{if(loadStateFromHash())render();});
+window.__htnB={evaluate,render,state:()=>ST,note:noteText,caseText,src:srcB,deep:DEEP,xnote:XNOTE,pdfPage:PDF_PAGE};
 })();
 </script>
 
