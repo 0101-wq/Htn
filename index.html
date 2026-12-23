@@ -373,6 +373,10 @@ dialog.sheet::backdrop{background:rgba(8,12,24,.30)}
 .tcells div{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;background:var(--sheet)}
 .tcells span{font-size:14px;font-weight:600;color:var(--ink2)}
 .tcells b{font-size:17px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+bdi[dir=ltr]:not(.combo){white-space:nowrap}
+.tcells b bdi{white-space:normal}
+.tcells b .nw{font:inherit;color:inherit}
+@media(max-width:340px){.tcells div{padding:10px 8px}}
 .tcells small{font-size:14px;line-height:1.35;color:var(--ink2)}
 .tfloor{margin:8px 0 0;font-size:16px}
 .ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:17px}
@@ -492,7 +496,7 @@ dialog.sheet::backdrop{background:rgba(8,12,24,.30)}
   <section id="answer" class="answer" aria-label="ההמלצה"></section>
 </main>
 <div id="bar2" class="bar2" hidden><button type="button" id="go" class="go"><span class="go-t"><span class="go-s" id="go-s"></span><span class="go-h" id="go-h"></span></span><span class="go-cta" aria-hidden="true">להמלצה <i>↓</i></span></button><button type="button" id="copy" class="btn">העתקה לרשומה</button></div>
-<footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל: אבחנה, טיפול ואיזון״, מהדורה שנייה (2026). מספרי העמודים לפי ספר ההנחיות. המקרה נשמר רק בדפדפן הזה, ונמחק אחרי 20 דקות בלי שימוש. גרסה 17.2, דצמבר 2026. <a href="https://0101-wq.github.io/Htn/v16/" target="_blank" rel="noopener">הגרסה הקודמת (16.1)</a></footer>
+<footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל: אבחנה, טיפול ואיזון״, מהדורה שנייה (2026). מספרי העמודים לפי ספר ההנחיות. המקרה נשמר רק בדפדפן הזה, ונמחק אחרי 20 דקות בלי שימוש. גרסה 17.3, דצמבר 2026. <a href="https://0101-wq.github.io/Htn/v16/" target="_blank" rel="noopener">הגרסה הקודמת (16.1)</a></footer>
 <dialog id="ed" class="sheet" aria-labelledby="ed-h"><div class="sh-head"><h2 id="ed-h"></h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="ed-body" class="sh-body"></div></dialog>
 <dialog id="src" class="sheet" aria-labelledby="src-h"><div class="sh-head"><h2 id="src-h">מקור</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="src-body" class="sh-body src-body"></div></dialog>
 <dialog id="rules" class="sheet" aria-labelledby="rules-h"><div class="sh-head"><h2 id="rules-h">כללים ומקורות</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="rules-body" class="sh-body"></div></dialog>
@@ -524,7 +528,7 @@ const DRUGS={
   ['Levamlodipine','לבאמלודיפין','קונג׳ופרי','2.5, 5','1.25-5','1'],
   ['Nifedipine ER','ניפדיפין','ניפדילונג (שחרור ממושך)','30, 60','30-90','1'],
   ['Nifedipine MR','ניפדיפין','טנסיפין MR †','10, 20','20-80','2']],
-  note:'בצקות ברגליים תלויות מינון, שכיחות יותר בנשים. לבאמלודיפין ולרקנידיפין: פחות בצקת (עמ׳ 61, 71).'},
+  note:'בצקות ברגליים תלויות מינון, שכיחות יותר בנשים. לבאמלודיפין ולרקנידיפין: פחות בצקת (עמ׳ 61, 71). אמלודיפין: לא עם ונלפקסין (עמ׳ 178).'},
  thz:{label:'Thiazide / thiazide-like',ref:'73, 84',items:[
   ['Indapamide','אינדפמיד','פמיד','2.5','1.25-2.5','1'],
   ['Hydrochlorothiazide','הידרוכלורותיאזיד','דיזותיאזיד','25','12.5-50','1']],
@@ -573,7 +577,7 @@ const SPC=[
 /* ---------- read form ---------- */
 const NUM=['age','hr','egfr','acr','score2','k','na','months'];
 const PAIRS={bp_office:['sbp','dbp'],bp_home:['hs','hd'],bp_24:['a24s','a24d'],bp_day:['ads','add'],bp_night:['ans','and']};
-const BOOL=['frail','oh','dementia','sudden','s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal','s_epi','rep','dm','ckd','cad','mi','stroke','hfref','hfpef','af','pad','aorta','lvh','retino','fh','asthma','metsyn','gout','ras','angio','cough','t_acei','t_arb','t_ccb','t_thz','t_loop','t_mra','t_bb','t_alpha','t_ndhp','t_other','r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
+const BOOL=['frail','oh','dementia','sudden','s_chest','s_dysp','s_head','s_neuro','s_conf','s_vis','s_renal','s_epi','rep','dm','ckd','cad','mi','stroke','hfref','hfpef','af','pad','aorta','lvh','retino','fh','asthma','metsyn','gout','ras','angio','cough','t_acei','t_arb','t_ccb','t_thz','t_loop','t_mra','t_bb','t_alpha','t_ndhp','t_other','r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_venla','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
 const SEL=['sex','preg','gw','func80','visits','risk','maxdose','adh'];
 function parseBP(v){
   v=String(v||'').trim(); if(!v) return [null,null];
@@ -696,6 +700,9 @@ function evaluate(S0){
   const demT=!!S.dementia&&!old, relaxed=old||demT;
   const cvExtra=S.dm||cadAny||S.stroke||hf||S.pad||S.lvh||S.retino||S.fh||(S.score2!=null&&S.score2>=10);
   const ckdLess=ckd&&!old&&(frailish||S.oh||(S.egfr!=null&&S.egfr<30));
+  /* v17.3: dz: a disease that sets the threshold of 130 systolic or 80 diastolic by itself (CKD and stroke have their own rules) */
+  const dz=!!(S.dm||cadAny||hf||S.pad||S.lvh||S.retino||S.fh);
+  const cad60=cadAny&&S.dbp<60&&!severe&&!S.hfref&&!(Math.max(S.hd||0,S.add||0,S.a24d||0)>=80);   // v17.3: coronary disease and a DBP below 60 (p. 222: keep it above): a cardiology assessment before a drug. The assessment is this tool's own suggestion
   const hasHome=has(S.hs,S.hd),has24=has(S.a24s,S.a24d),hasDay=has(S.ads,S.add),hasNight=has(S.ans,S.and);
   const outAvail=hasHome||has24||hasDay||hasNight;
   const outHigh=(hasHome&&(S.hs>=135||S.hd>=85))||(has24&&(S.a24s>=130||S.a24d>=80))||(hasDay&&(S.ads>=135||S.add>=85))||(hasNight&&(S.ans>=120||S.and>=70));
@@ -703,7 +710,7 @@ function evaluate(S0){
   const outS=(hasHome&&S.hs>=130)||(hasDay&&S.ads>=130)||(hasNight&&S.ans>=120)||(has24&&S.a24s>=130);
   const outD=(hasHome&&S.hd>=80)||(hasDay&&S.add>=80)||(hasNight&&S.and>=70)||(has24&&S.a24d>=80);
   const outTargetKnown=outAvail, outAtTarget=outAvail&&!outS&&!outD;
-  const ctx={S,sbp,dbp,age,c,female,preg,severe,ckd,alb,hf,cadAny,hmod,risk,riskUnk,auto,old,func,frailish,demT,relaxed,cvExtra,ckdLess,outAvail,outHigh,outS,outD,outTargetKnown,outAtTarget,hasHome,hasDay,has24,hasNight,it,O};
+  const ctx={S,sbp,dbp,age,c,female,preg,severe,ckd,alb,hf,cadAny,hmod,risk,riskUnk,auto,old,func,frailish,demT,relaxed,cvExtra,ckdLess,dz,cad60,outAvail,outHigh,outS,outD,outTargetKnown,outAtTarget,hasHome,hasDay,has24,hasNight,it,O};
   O.auto=auto; O.riskUnk=riskUnk; O.also=[];
 
   O.chips.push({t:c.l,c:(c.hypo||c.rank>=5)?'crit':c.rank>=3?'warn':c.rank===2?'acc':'ok'});
@@ -712,8 +719,8 @@ function evaluate(S0){
   if(!S.age) O.chips.push({t:'גיל לא הוזן (מניח מתחת ל-80)',c:'warn'});
 
   O.askSym=(severe||(pregPP&&(sbp>=140||dbp>=90||(hasHome&&(S.hs>=135||S.hd>=85)))))&&!S.seen_sym;   // v17.2: the page asks about symptoms before it answers
-  if(preg==='pregnant'){pregnancyBranch(ctx);electrolyteAlerts(ctx);bpRaisers(ctx);sanitizeDrugs(ctx);return O;}
-  if(preg==='postpartum'){postpartumBranch(ctx);electrolyteAlerts(ctx);commonAvoid(ctx);bpRaisers(ctx);sanitizeDrugs(ctx);return O;}
+  if(preg==='pregnant'){pregnancyBranch(ctx);electrolyteAlerts(ctx);bpRaisers(ctx);sanitizeDrugs(ctx);venlaGuard(ctx);return O;}
+  if(preg==='postpartum'){postpartumBranch(ctx);electrolyteAlerts(ctx);commonAvoid(ctx);bpRaisers(ctx);sanitizeDrugs(ctx);venlaGuard(ctx);return O;}
   if(severe&&outAvail&&!outHigh){   // v17.2: high in the clinic, normal outside it
     it(O.alerts,'180/110 ומעלה במרפאה, בלי תסמינים, ותקין מחוץ למרפאה: לא מצב חירום, ולא מתחילים או מגבירים תרופה לפי המרפאה בלבד.','החלטה; '+P('9, 183'));
   } else if(severe){
@@ -726,7 +733,7 @@ function evaluate(S0){
   }
 
   O.gauge=old?(func==='severe'?null:{lo:(func==='partial'||S.frail||S.dementia)?140:130,hi:150}):demT?{lo:140,hi:150}:ckdLess?{lo:120,hi:139}:{lo:120,hi:130};
-  if(O.gauge) O.gauge.dmax=(relaxed||ckdLess)?89:80;   // the highest DBP at target, for the gauge note. From 80 and in dementia: below 90 (user decision, 23.12.2026)
+  if(O.gauge) O.gauge.dmax=S.dementia?null:(relaxed||ckdLess)?89:80;   // the highest DBP at target, for the gauge note. From 80: below 90; in dementia no fixed number (user decisions, 23.12.2026)
   if(S.mode==='new') newBranch(ctx); else treatedBranch(ctx);
   if(O.hero&&/לא מצב חירום/.test(O.hero.s)) O.alerts.forEach(i=>{if(/לא מצב חירום/.test(i.t))i.l='';});   // said once, in the headline
   electrolyteAlerts(ctx);
@@ -736,6 +743,7 @@ function evaluate(S0){
   else if(S.acr!=null&&S.acr>700) it(O.workup,'ACR '+S.acr+': הפניה לנפרולוג, אם עוד לא במעקב.','KDIGO 2024','warn',true);
   sanitizeDrugs(ctx);
   if(S.ras) O.pairs=[];   // no combination pill with a RAS blocker in bilateral stenosis, also when he already takes one
+  venlaGuard(ctx);
   return O;
 }
 
@@ -753,6 +761,21 @@ function sanitizeDrugs(x){
   if(F.noRAS) d=d.filter(k=>k!=='acei'&&k!=='arb');
   if(preg==='pregnant'||preg==='nocontra'||(S.k!=null&&S.k>5)) d=d.filter(k=>k!=='mra');
   O.drugs=[...new Set(d)];
+}
+
+/* v17.3 (user decision, 23.12.2026): never amlodipine with venlafaxine (p. 178). Levamlodipine is the active half of the same molecule, so it is treated the same (the tool's own addition).
+   Wherever a CCB is offered, the page says which one not; lists of drugs lose amlodipine; its card and its pills are not shown. */
+const ccbAlt=x=>x.S.hfref?'חלופה לוונלפקסין, או להוריד את ה-CCB, בהתייעצות עם קרדיולוג':x.preg!=='none'?'להחליף לניפדיפין ER':'להחליף ללרקנידיפין או לניפדיפין ER';   // in pregnancy, breastfeeding and childbearing age only what the guideline allows there
+function venlaGuard(x){
+  const {S,O}=x; if(!S.r_venla) return;
+  O.noAml=true;
+  const fix=t=>String(t||'').replace(/לאמלודיפין, ניפדיפין/g,'לניפדיפין').replace(/לאמלודיפין או ניפדיפין/g,'לניפדיפין').replace(/אמלודיפין, ניפדיפין/g,'ניפדיפין').replace(/אמלודיפין או ניפדיפין/g,'ניפדיפין').replace('לוסרטן או אמלודיפין, שהם אוריקוזוריים','לוסרטן, שהוא אוריקוזורי');
+  ['alerts','decision','plan','target','avoid','follow','workup'].forEach(k=>O[k].forEach(i=>{i.t=fix(i.t);}));
+  const H=O.hero; if(!H) return;
+  H.h=fix(H.h); H.s=fix(H.s); H.then=fix(H.then);
+  if(S.t_ccb){ O.plan.forEach(i=>{i.t=i.t.replace('ונלפקסין: אסור לשלב עם אמלודיפין. מעלה','ונלפקסין: מעלה');}); return; }   // he already takes one: the red line says the ban
+  const say='ה-CCB: לא אמלודיפין, בגלל ונלפקסין.', add=t=>(t?noEnd(t)+'. ':'')+say;
+  if(/CCB/.test(H.h+' '+H.s)) H.s=add(H.s); else if(/CCB/.test(H.then)) H.then=add(H.then);
 }
 
 function kFix(x){
@@ -785,6 +808,7 @@ function comboAlerts(x){
   if(S.t_acei&&S.t_arb&&!stopAll) it(O.plan,'ACEi ו-ARB יחד: שילוב אסור. להשאיר '+((S.angio||S.cough)?'ARB בלבד.':'אחד מהם.'),P(65),'crit');
   if(S.t_acei&&S.angio&&!stopAll) it(O.plan,'אנגיואדמה מ-ACEi בעבר ומקבל ACEi: להפסיק. ARB רק 6 שבועות אחרי.',P(71),'crit');
   else if(S.t_acei&&S.cough&&!stopAll) it(O.plan,'שיעול תחת ACEi: לשלול גורמים אחרים (למשל זיהום נשימתי, אסתמה, GERD, טפטוף אחורי, אי-ספיקת לב), ואז ניסיון מעבר ל-ARB, בלי המתנה.','החלטה; '+P(71),'warn');   // v13
+  if(S.r_venla&&S.t_ccb) it(O.plan,'ונלפקסין עם CCB: אסור לשלב עם אמלודיפין (וגם לא עם לבאמלודיפין). אם זה ה-CCB: '+ccbAlt(x)+'.','החלטה; '+P(178),'crit');   // v17.3
   if(S.hfref&&S.t_ndhp) it(O.plan,'HFrEF ומקבל NDHP (ורפמיל או דילטיאזם): להפסיק. התווית נגד בתפקוד סיסטולי ירוד.',P('70, 222'),'crit');   // v17.2
   if(S.r_nsaid&&(S.t_acei||S.t_arb)&&(S.t_thz||S.t_loop)) it(O.plan,'NSAIDs עם ACEi/ARB ועם משתן: סיכון ל-AKI. להפסיק את ה-NSAIDs.','BMJ 2013; '+P('175-176'),'alert',true);
   if(S.t_bb&&S.t_ndhp) it(O.plan,'BB עם NDHP: שילוב לא מומלץ (ברדיקרדיה).',P(65),'crit');
@@ -875,13 +899,16 @@ function phenotype(x){
 }
 
 function newBranch(x){
-  const {S,O,it,sbp,dbp,age,c,risk,ckd,cadAny,old,func,severe,outAvail}=x;
+  const {S,O,it,sbp,dbp,age,c,risk,riskUnk,ckd,cadAny,old,func,severe,outAvail}=x;
   const ph=phenotype(x);
   const isHTN=sbp>=140||dbp>=90;
-  const elevRange=!isHTN&&(sbp>=130||dbp>=85);   // v4: DBP 80-84 with SBP < 130 does not open this pathway (clinical decision, Nov 2026)
+  const elevRange=!isHTN&&(sbp>=130||dbp>=85);
+  /* v17.3 (user decision, 23.12.2026): at high risk, in diabetes and in coronary disease DBP 80-84 counts too ("130 and/or 80", pp. 50-52), and nothing is started that would push below 120/70.
+     In CKD alone no drug for 5 mmHg of DBP; ACEi/ARB there is for albuminuria, whatever the BP. */
+  const band80=!old&&!isHTN&&!elevRange&&dbp>=80&&!S.hfref, elev=elevRange||band80;   // HFrEF: its own drugs come first, whatever the BP
   const comorb80=ckd||cadAny||x.hf||S.af||S.stroke;
   const frail80=S.frail||S.dementia;
-  const lowEdgeOut=!old&&isHTN&&sbp<150&&dbp<95&&c.k==='g1'&&risk==='low'&&x.outHigh;   // v4
+  const lowEdgeOut=!old&&!x.demT&&isHTN&&sbp<150&&dbp<95&&c.k==='g1'&&risk==='low'&&x.outHigh;   // v4
   let act='none';
   if(c.hypo){   // v17.1: user decision, Dec 2026
     hero(O,'לא להתחיל טיפול','SBP מתחת ל-90. לחזור על המדידה, לשאול על תסמינים ולשלול סיבה חריפה.',{i:it(O.decision,'SBP מתחת ל-90: לא מתחילים טיפול להורדת ל״ד.','החלטה','key')});
@@ -896,17 +923,25 @@ function newBranch(x){
     else if(isHTN||(ph&&ph.k==='mh')) act=(comorb80&&!frail80)?'drug':'consider80';
     else act=elevRange?'below80':'none';
   }
+  else if(x.demT){   // v17.3 (user decision, 23.12.2026): dementia, case by case
+    if(sbp>=160||severe||(S.hfref&&(isHTN||elev||(ph&&ph.k==='mh')))) act='drug';
+    else if(isHTN||(ph&&ph.k==='mh')) act='considerDem';
+    else act=elev?'belowDem':'none';
+  }
   else if(ph&&ph.k==='mh'){act='drug';}
   else if(isHTN){
     const lowEdge=sbp<150&&dbp<95&&c.k==='g1'&&risk==='low';
     act=lowEdge&&!x.outHigh?'life3':'drug';   // v4: high out-of-office BP cancels the lifestyle-only exception
-  } else if(elevRange){
-    if(cadAny) act='drug';
-    else if(S.dm||ckd) act='drug';   // v10: drug now, with lifestyle (pp. 52, 139, 201). User decision, Dec 2026
-    else if(risk==='high'){
-      const onlyStroke=x.auto.length===1&&S.stroke;
-      act=onlyStroke?'life':'drug';
-    } else act='life';
+  } else if(elev){
+    const onlyStroke=S.stroke&&!x.dz&&!ckd;   // v17.3: SCORE2 is not meant for people after a stroke, so it does not count here
+    if(band80&&ckd&&!x.dz) act='ckd80';
+    else if(x.dz||ckd) act='drug';
+    else if(risk==='high') act=onlyStroke?(band80?'none':'life'):age>=65&&!S.aorta?'consider65':'drug';   // v17.3 (user decision): 65-79 at high risk by a calculation alone
+    else act=band80?'none':'life';
+    if((act==='drug'||act==='consider65')&&!S.hfref){
+      if(sbp<(x.frailish||S.oh?130:120)) act='low120';   // the floor: no drug for the DBP alone. In frailty or OH from 130, where the tool already says "consider reducing"
+      else if(act==='drug'&&dbp<70) act='considerLow';   // the floor of 70 is already passed
+    }
   }
   const abpmDone=has(S.a24s,S.a24d)||has(S.ads,S.add)||has(S.ans,S.and);
   // v5 (Nov 2026 decisions): high out-of-office BP where the office reading alone would not start a drug:
@@ -914,12 +949,15 @@ function newBranch(x){
   // No ABPM yet: home SBP up to 150, ABPM before deciding; above 150, consider monotherapy and/or ABPM.
   // ABPM entered: it decides. High, start; normal, follow-up. Treatment started on this basis is monotherapy.
   const abpmHigh=(has(S.a24s,S.a24d)&&(S.a24s>=130||S.a24d>=80))||(has(S.ads,S.add)&&(S.ads>=135||S.add>=85))||(has(S.ans,S.and)&&(S.ans>=120||S.and>=70));
-  x.homePath=!old&&!!x.outHigh&&((!!ph&&ph.k==='mh'&&risk!=='high')||lowEdgeOut);
+  x.homePath=!old&&!x.demT&&!!x.outHigh&&((!!ph&&ph.k==='mh'&&risk!=='high')||lowEdgeOut);
   if(x.homePath){
     if(!abpmDone) act=S.hs<=150?'homeAbpm':'homeConsider';
     else if(!abpmHigh) act='homeAbpmOk';
   }
-  const elevNor=!old&&elevRange&&ph&&ph.k==='nor'&&act==='drug';
+  if(act==='drug'&&x.cad60) act='considerLow';
+  const soft=act==='consider65'||act==='considerLow', act0=act;
+  if(soft&&ph&&ph.k==='nor') act='elevnor';   // only "consider", and normal outside the clinic: no drug
+  const elevNor=!old&&elev&&ph&&ph.k==='nor'&&act==='drug';
   if(elevNor&&abpmDone) act='elevnor';
   const abpmFirst=elevNor&&!abpmDone;
   x.abpmFirst=abpmFirst;
@@ -930,11 +968,11 @@ function newBranch(x){
   const again=one&&!S.rep&&(severe||hm160);   // user decision, 23.12.2026: high BP without symptoms needs repeat measurements or a Holter before treatment
   const g3first=one&&severe&&!!S.rep, hmodFirst=one&&hm160&&!!S.rep;
   const confirmed=outAvail||twoVisits||g3first||hmodFirst;
-  const needConfirm=!confirmed&&(isHTN||act==='drug');
+  const needConfirm=!confirmed&&(isHTN||act==='drug'||soft);
   if(outAvail) O.chips.push({t:'נמדד מחוץ למרפאה',c:'ok'});
   else if(g3first) O.chips.push({t:'דרגה 3 בביקור ראשון',c:'warn'});
   else if(hmodFirst) O.chips.push({t:'HMOD: אבחנה בביקור ראשון',c:'warn'});
-  else if(twoVisits&&(isHTN||elevRange)) O.chips.push({t:'2 ביקורים',c:'ok'});
+  else if(twoVisits&&(isHTN||elev)) O.chips.push({t:'2 ביקורים',c:'ok'});
   else if(needConfirm) O.chips.push({t:'טעון אישור',c:'warn'});
   if(ph) O.chips.push({t:ph.t,c:ph.k==='wch'||ph.k==='nor'?'':'warn'});
   if(g3first) it(O.decision,'180/110 ומעלה במדידות חוזרות באותו ביקור: אבחנת דרגה 3 כבר בביקור הראשון.','AFP 2023 · בהנחיה הישראלית רק בסוכרת עם רקע CV, '+P(197),'key',true);
@@ -944,7 +982,32 @@ function newBranch(x){
   else if(needConfirm) it(O.decision,'לפני החלטה על טיפול: לאשר במדידות ביתיות (4-7 ימים) או ב-ABPM, או בביקור נוסף.',P('6, 11, 50'),'key');
   if(abpmFirst) it(O.decision,'ל״ד 130-139/80-89 במרפאה ותקין מחוץ למרפאה: לבצע ABPM (הולטר ל״ד 24 שעות) לפני החלטה על טיפול.','החלטה; '+P(12),'key');
 
+  x.band80=band80&&!x.demT&&act!=='none'; O.band80=x.band80;
   switch(act){
+    case 'considerDem':
+      it(O.decision,pre+'דמנציה, SBP מתחת ל-160: כל מקרה לגופו, לפי תפקוד, OH, נפילות, תחלואה וריבוי תרופות. ההנחיה מכוונת לסביבות 140-150/70-80.','החלטה; '+P(94),'key');break;
+    case 'belowDem':
+      it(O.decision,'דמנציה ול״ד מתחת ל-140/90: בלי תרופה. ההנחיה מכוונת לסביבות 140-150/70-80.','החלטה; '+P(94),'key');break;
+    case 'consider65':
+      it(O.decision,pre+'גיל 65-79 בלי מחלת רקע, עם סיכון גבוה לפי חישוב בלבד ול״ד 130-139/80-89: לשקול טיפול. בפרק המבוגרים הסף הוא 140/90, ובפרק 6 טיפול מיד בסיכון גבוה.','החלטה; '+P('50-51, 92'),'key');break;
+    case 'considerLow':
+      if(x.cad60){ it(O.decision,pre+'SBP מעל הסף, אבל ה-DBP כבר '+dbp+': לשקול טיפול, רק אחרי הערכה קרדיולוגית.','הערכה; '+P('51, 222'),'key'); break; }
+      it(O.decision,pre+'SBP 130-139 בסיכון גבוה, אבל DBP '+dbp+': לשקול טיפול. ההנחיה ממליצה לטפל מ-130, וגם לא לרדת מתחת ל-70 דיאסטולי.','החלטה; '+P('50-52'),'key');break;
+    case 'low120':
+      x.lowTx=sbp<120?'SBP כבר מתחת ל-120':(S.oh&&!x.frailish?'OH':'שבריריות')+' ו-SBP כבר מתחת ל-130';
+      it(O.decision,x.lowTx+': לא מתחילים תרופה בגלל ה-DBP לבדו. לוודא גודל שרוולית, ולמדוד בבית.','החלטה; '+P(sbp<120?52:'52, 93-94'),'key');break;
+    case 'ckd80':{
+      const F=regimenFlags(x), noFert=x.preg==='nocontra', can=x.alb&&!F.noRAS&&!(F.breast&&F.noACE), nm=F.breast?'אנלפריל או קפטופריל':F.noACE?'ARB':'ACEi או ARB';
+      const d=it(O.decision,'CKD עם SBP מתחת ל-130 ו-DBP 80-84: לא מתחילים תרופה כדי להוריד 5 ממ״כ. בפרק 6 הסף ב-CKD הוא 130 ו/או 80, ובפרק הכליות 140/90 כהצעה.','החלטה; '+P('52, 139'),'key');
+      if(can){
+        const p=it(O.plan,'אלבומינוריה: '+nm+' להגנה על הכליה, בלי קשר לל״ד.'+(sbp<120?' במינון נמוך, עם מעקב ל״ד.':''),'האיגוד לנפרולוגיה 2024; KDIGO 2024; '+P(142),'key',true);
+        x.next={h:nm+' להגנה על הכליה',s:'בגלל האלבומינוריה (ACR '+S.acr+'), לא בגלל הל״ד. לא מוסיפים תרופה רק כדי להוריד 5 ממ״כ.',i:p,b:'',d};
+        O.drugs=F.breast?['acei']:F.rasKeys.slice();
+        it(O.follow,'אחרי התחלה של ACEi/ARB: קריאטינין ואלקטרוליטים אחרי 2-3 שבועות.',P(66),'key');
+      } else x.ckdWhy=x.alb?'יש אלבומינוריה, אבל ACEi/ARB לא אפשריים: '+(noFert?'גיל פוריות בלי אמצעי מניעה':F.noRASwhy||F.noACEwhy)+'.':S.acr==null?'לבדוק ACR: באלבומינוריה נותנים ACEi או ARB בלי קשר לל״ד.':'אין אלבומינוריה (ACR '+S.acr+'): ACEi או ARB רק בהתוויה אחרת, כמו יל״ד או HFrEF.';
+      if(!can&&!x.alb) it(O.plan,x.ckdWhy,S.acr==null?'KDIGO 2024; '+P(142):'KDIGO 2024','',true);
+      cardioRenalProtection(x);
+      break;}
     case 'indiv':
       it(O.decision,pre+'גיל 80 ומעלה עם אובדן תפקודי משמעותי והפרעה קוגניטיבית: החלטה פרטנית לפי תסמינים, תחלואה ופוליפרמסיה.',P(93),'key');break;
     case 'nodrug':
@@ -962,10 +1025,11 @@ function newBranch(x){
       it(O.decision,'גיל 80 ומעלה: הסף להתחלת טיפול 140-160, לפי שבריריות ותחלואה. מתחת ל-140: בלי תרופה.',P(96),'key');
       break;
     case 'elevnor':
-      it(O.decision,'ל״ד 130-139/80-89 במרפאה ו-ABPM תקין: בלי תרופה כרגע. אורח חיים ומעקב שנתי ב-HBPM או ABPM.','החלטה; '+P('9, 12'),'key');
+      if(soft) it(O.decision,(act0==='considerLow'?'SBP 130-139 במרפאה עם DBP '+dbp:'ל״ד 130-139/80-89 במרפאה, בגיל 65-79 עם סיכון לפי חישוב בלבד')+', ותקין מחוץ למרפאה: בלי תרופה כרגע. אורח חיים ומעקב שנתי ב-HBPM או ABPM.','החלטה; '+P('9, 50-52, 92'),'key');
+      else it(O.decision,'ל״ד 130-139/80-89 במרפאה ו-ABPM תקין: בלי תרופה כרגע. אורח חיים ומעקב שנתי ב-HBPM או ABPM.','החלטה; '+P('9, 12'),'key');
       break;
     case 'life3':
-      it(O.decision,pre+'140-149/90-94 עם סיכון נמוך: אפשר 3 חודשי אורח חיים. אם היעד לא הושג, תרופה מיד.',P(50),'key');break;
+      it(O.decision,pre+'טיפול תרופתי מיד, במקביל לאורח חיים. ב-140-149/90-94 עם סיכון נמוך אפשר לשקול קודם 3 חודשי אורח חיים, ואם היעד לא הושג תרופה.',P(50),'key');break;
     case 'life':
       if(elevRange&&x.risk==='high'&&S.stroke) it(O.decision,'אחרי אירוע מוחי או TIA: אין הוכחות לטיפול תרופתי ב-130-139/80-89. אורח חיים.',P(52),'key');
       else it(O.decision,'ל״ד 130-139/80-89 בלי סיכון גבוה: אורח חיים בלבד.',P(50),'key');
@@ -973,15 +1037,17 @@ function newBranch(x){
     case 'drug':{
       if(ph&&ph.k==='mh'&&!old){it(O.decision,'MH: הסיכון דומה ליל״ד מתמשך. להתחיל טיפול תרופתי'+(abpmDone?'.':', או לאשר ב-ABPM (הולטר ל״ד 24 שעות).'),abpmDone?P('9, 50'):'החלטה; '+P('9, 50'),'key');}
       else if(lowEdgeOut){it(O.decision,'140-149/90-94 עם סיכון נמוך, אבל ל״ד מחוץ למרפאה גבוה: החריג של 3 חודשי אורח חיים לא חל. להתחיל טיפול תרופתי.','החלטה; '+P('9, 50'),'key');}
+      else if(x.demT) it(O.decision,pre+'דמנציה עם '+(sbp>=160?'SBP 160 ומעלה':severe?'ל״ד חמור':'HFrEF')+': להתחיל טיפול בזהירות, במינון נמוך ועם מדידה בעמידה. כל מקרה לגופו.','החלטה; '+P('94, 96'),'key');   // v17.3
       else if(old&&func==='partial') it(O.decision,pre+'גיל 80 ומעלה עם אובדן ADL חלקי ו'+(sbp>160?'-SBP מעל 160':'ל״ד חמור')+': להתחיל טיפול, מונותרפיה, "start low and go slow".',sbp>160?P(93):'החלטה; '+P('93, 183'),'key');
       else if(old&&sbp>=160) it(O.decision,pre+'גיל 80 ומעלה, SBP 160 ומעלה: להתחיל טיפול תרופתי.',P('51, 92, 96'),'key');
       else if(old&&severe) it(O.decision,pre+'גיל 80 ומעלה עם ל״ד חמור: להתחיל טיפול תרופתי.',P('96, 183'),'key');
       else if(old) it(O.decision,pre+'גיל 80 ומעלה עם מחלת כליה, מחלת לב או שבץ קודם: הסף נמוך מ-160. להתחיל טיפול.',P('92-93, 96'),'key');
-      else if(elevRange&&cadAny) it(O.decision,pre+'מחלה כלילית: טיפול תרופתי מ-130/80.',P(51),'key');
-      else if(elevRange&&(S.dm||ckd)) it(O.decision,pre+'סוכרת או CKD עם 130-139/80-89: טיפול תרופתי מיד, במקביל לאורח חיים.',P('52, 139, 201'),'key');   // v10
-      else if(elevRange) it(O.decision,pre+'ל״ד 130-139/80-89 עם סיכון גבוה: טיפול תרופתי מיד, במקביל לאורח חיים.',P(50),'key');
+      else if(elev&&cadAny) it(O.decision,pre+'מחלה כלילית: טיפול תרופתי מ-130 סיסטולי או מ-80 דיאסטולי.',P(51),'key');   // v17.3: "130 and/or 80"
+      else if(elev&&S.dm) it(O.decision,pre+'סוכרת: טיפול תרופתי מיד מ-130 סיסטולי או מ-80 דיאסטולי, במקביל לאורח חיים.',P('52, 201'),'key');
+      else if(elev&&ckd&&!x.dz) it(O.decision,pre+'CKD עם 130-139/80-89: טיפול תרופתי מיד, במקביל לאורח חיים, לפי פרק 6. פרק הכליות מציע סף של 140/90, כהצעה ולא כהמלצה.','החלטה; '+P('52, 139'),'key');
+      else if(elev) it(O.decision,pre+'סיכון גבוה: טיפול תרופתי מיד מ-130 סיסטולי או מ-80 דיאסטולי, במקביל לאורח חיים.',P(50),'key');
       else it(O.decision,pre+'טיפול תרופתי מיד, במקביל לאורח חיים, בלי קשר לרמת הסיכון.',P(50),'key');
-      if(elevRange&&!cadAny&&!(ph&&ph.k==='mh')) it(O.decision,'ב-ESC 2024: באותו מצב קודם 3 חודשי אורח חיים.','ESC 2024','',true);
+      if(elev&&!cadAny&&!x.demT&&!(ph&&ph.k==='mh')) it(O.decision,'ב-ESC 2024: באותו מצב קודם 3 חודשי אורח חיים.','ESC 2024','',true);
       break;}
     case 'homeAbpm':
       it(O.decision,(ph&&ph.k==='mh'?'MH':'140-149/90-94 עם סיכון נמוך')+', ול״ד בבית גבוה עם סיסטולי עד 150: לבצע ABPM (הולטר ל״ד 24 שעות) לפני החלטה על טיפול. בינתיים אורח חיים ומעקב.','החלטה; '+P('9, 12'),'key');
@@ -1001,29 +1067,32 @@ function newBranch(x){
   if(sbp<140&&dbp>=90&&age&&age<50) it(O.decision,'IDH בצעיר: הערכת סיכון מקיפה לפני טיפול.',P(7));
 
   targets(x);
-  const willTreat=act==='drug'||act==='life3'||act==='consider80'||act==='homeAbpm'||act==='homeConsider'||wchHigh;
-  if(willTreat) initialRegimen(x,act,elevRange,ph);
-  if((isHTN||act==='drug'||(ph&&ph.k==='mh'))&&!abpmFirst) workupNew(x);
+  const willTreat=act==='drug'||act==='life3'||act==='consider80'||act==='considerDem'||act==='consider65'||act==='considerLow'||act==='homeAbpm'||act==='homeConsider'||wchHigh;
+  if(willTreat) initialRegimen(x,act,elev,ph);
+  if(willTreat) lowDbp(x,act==='considerLow'?'':'warn',act==='drug'?'':'אם מטפלים, ');   // v17.3
+  if((isHTN||act==='drug'||act==='consider65'||act==='considerLow'||(ph&&ph.k==='mh'))&&!abpmFirst) workupNew(x);
+  if(!willTreat&&act!=='ckd80'&&act!=='indiv'){ x.noDrug=true; cardioRenalProtection(x); if(x.rasKid) it(O.follow,'אחרי התחלה של ACEi/ARB: קריאטינין ואלקטרוליטים אחרי 2-3 שבועות.',P(66),'key'); }   // v17.3
   followNew(x,act,willTreat);
-  O.mbar=c.l+' · '+({drug:'להתחיל טיפול',life3:'אפשר 3 חודשי אורח חיים',life:'אורח חיים',wch:wchHigh?(abpmDone?'WCH: לשקול מונותרפיה':'WCH: ABPM, ואז לשקול מונותרפיה'):'WCH: מעקב',nodrug:'בלי תרופה כרגע',indiv:'החלטה פרטנית',consider80:'גיל 80+: לשקול טיפול',below80:'גיל 80+: בלי תרופה',elevnor:'ABPM תקין: מעקב',homeAbpm:'מעקב, ABPM לפני החלטה',homeConsider:'לשקול מונותרפיה ו/או ABPM',homeAbpmOk:'ABPM תקין: מעקב'}[act]||'מעקב')+(needConfirm?' (טעון אישור)':'');
-  if(abpmFirst) O.mbar=c.l+' · ABPM לפני החלטה';
+  const cl=x.band80?'DBP 80-84':c.l;
+  O.mbar=cl+' · '+({considerDem:'דמנציה: לשקול טיפול',belowDem:'בלי תרופה',consider65:'לשקול טיפול',considerLow:'לשקול טיפול',low120:'בלי תרופה',ckd80:'בלי תרופה להורדת ל״ד',drug:'להתחיל טיפול',life3:riskUnk?'להעריך סיכון':'תרופה אחת, או קודם אורח חיים',life:'אורח חיים',wch:wchHigh?(abpmDone?'WCH: לשקול מונותרפיה':'WCH: ABPM, ואז לשקול מונותרפיה'):'WCH: מעקב',nodrug:'בלי תרופה כרגע',indiv:'החלטה פרטנית',consider80:'גיל 80+: לשקול טיפול',below80:'גיל 80+: בלי תרופה',elevnor:soft?'תקין מחוץ למרפאה: מעקב':'ABPM תקין: מעקב',homeAbpm:'מעקב, ABPM לפני החלטה',homeConsider:'לשקול מונותרפיה ו/או ABPM',homeAbpmOk:'ABPM תקין: מעקב'}[act]||'מעקב')+(needConfirm?' (טעון אישור)':'');
+  if(abpmFirst) O.mbar=cl+' · ABPM לפני החלטה';
   if(act==='drug'&&!abpmDone&&ph&&ph.k==='mh'&&!old) O.mbar=c.l+' · להתחיל טיפול או לאשר ב-ABPM';   // v4
   if(!isHTN&&!willTreat) O.tgt=null;   // v17.2: no target when nothing is treated
-  newHero(x,act,{ph,needConfirm,abpmDone,wchHigh,again});
+  newHero(x,act,{ph,needConfirm,abpmDone,wchHigh,again,soft});
 }
 function newHero(x,act,f){   // v17.2: the headline for a patient without treatment, one per decision
-  const {S,O,severe,riskUnk}=x, {ph,needConfirm,abpmDone,wchHigh,again}=f;
+  const {S,O,severe,riskUnk}=x, {ph,needConfirm,abpmDone,wchHigh,again,soft}=f;
   const kd=O.decision.find(i=>i.l==='key')||null, nx=x.next, stops=stopFirst(S);
   const nl=nx?noEnd(nextLine(nx)):'טיפול תרופתי', item=nl.replace(/^להתחיל /,'');
   const o={i:kd,used:O.decision.filter(i=>i===kd).concat(O.plan.filter(i=>i.l==='key'))};
   let h='', s='';
   const riskTxt='בסיכון נמוך אפשר 3 חודשי אורח חיים לפני תרופה. אחרת: תרופה מיד.';
   if(needConfirm){
-    h=again?'מדידות חוזרות, או הולטר':'לאשר את האבחנה';
+    h=again?'מדידות חוזרות, או הולטר':S.sbp>=140||S.dbp>=90?'לאשר את האבחנה':'לאשר במדידות נוספות';
     s=again?(severe?'לא מצב חירום: אין תסמינים. למדוד שוב אחרי מנוחה, ולחפש סיבה הפיכה: '+stops.concat(['כאב','חרדה','תרופות שהופסקו']).join(', ')+'.':'ל״ד 160/100 ומעלה עם נזק לאיבר מטרה (HMOD). למדוד שוב אחרי מנוחה.')
       :'מדידות בית 4-7 ימים, הולטר ל״ד, או ביקור נוסף.'+(stops.length?' רצוי אחרי הפסקת '+andList(stops)+'.':'');
     if(again) O.askRep=severe?'180/110':'160/100';
-    const after={drug:nl,consider80:'לשקול '+item,nodrug:'בלי תרופה כרגע (SBP לא מעל 160)',indiv:'החלטה פרטנית',life3:riskUnk?'לפי הסיכון. '+riskTxt:'3 חודשי אורח חיים, ואם היעד לא הושג תרופה'}[act];
+    const after={drug:nl,consider80:'לשקול '+item,considerDem:'לשקול '+item,consider65:'לשקול '+item,considerLow:'לשקול '+item,nodrug:'בלי תרופה כרגע (SBP לא מעל 160)',indiv:'החלטה פרטנית',life3:riskUnk?'לפי הסיכון. '+riskTxt:'להתחיל תרופה אחת, או קודם 3 חודשי אורח חיים'}[act];
     if(after) o.then=(again?'אם נשאר גבוה: ':'אם יאושר: ')+noEnd(after)+'.';
     if(act==='life3'&&riskUnk) O.askRisk=true;
   } else if(x.abpmFirst){ h='הולטר לפני החלטה'; s='130-139/80-89 במרפאה ותקין מחוץ לה.'; o.then='אם ההולטר מעל הסף: '+item+'.'; }
@@ -1036,69 +1105,81 @@ function newHero(x,act,f){   // v17.2: the headline for a patient without treatm
       else if(wchHigh){ h='לשקול תרופה אחת'; s='WCH מאושר בהולטר, עם סיכון גבוה או HMOD.'; o.then=noEnd(nx&&nx.s?'אפשרויות: '+nx.s:'')+(nx&&nx.s?'.':''); }
       else { h='בלי תרופה'; s='WCH: גבוה במרפאה ותקין מחוץ לה. אורח חיים, ומעקב שנתי במדידות בית או בהולטר.'; }
       break;
-    case 'consider80': h='לשקול טיפול'; s='מגיל 80 עם SBP מתחת ל-160: לפי שבריריות ותחלואה.'; o.then='אם מטפלים: '+item+'.'; break;
+    case 'consider80': h='לשקול טיפול'; s='מגיל 80 עם SBP מתחת ל-160: לפי שבריריות ותחלואה.'+(S.dementia?' בדמנציה כל מקרה לגופו.':''); o.then='אם מטפלים: '+item+'.'; break;
+    case 'considerDem': h='לשקול טיפול'; s='דמנציה: כל מקרה לגופו, לפי תפקוד, OH, נפילות, תחלואה וריבוי תרופות.'; o.then='אם מטפלים: '+item+'.'; break;
+    case 'belowDem': h='בלי תרופה'; s='דמנציה, ול״ד מתחת ל-140/90. ההנחיה מכוונת לסביבות 140-150/70-80.'; break;
+    case 'consider65': h='לשקול תרופה אחת'; s='גיל 65-79 עם סיכון גבוה לפי חישוב בלבד, בלי מחלת רקע. בפרק המבוגרים הסף הוא 140/90.'; o.then=nx&&nx.s?'אם מטפלים: '+noEnd(nx.s)+'.':''; break;
+    case 'considerLow': h='לשקול תרופה אחת'; s=x.cad60?'מחלה כלילית, וה-DBP כבר '+S.dbp+': רק אחרי הערכה קרדיולוגית. ההנחיה מבקשת לשמור מעל 60.':'SBP 130-139 בסיכון גבוה, אבל ה-DBP כבר '+S.dbp+', ולא יורדים מתחת ל-70.'; if(x.lowI) o.used.push(x.lowI); o.then=nx&&nx.s?'אם מטפלים: '+noEnd(nx.s)+', במינון נמוך.':''; break;
+    case 'low120': h='בלי תרופה'; s=x.lowTx+': לא מתחילים תרופה בגלל ה-DBP לבדו. לוודא גודל שרוולית, ולמדוד בבית.'; break;
+    case 'ckd80':
+      if(nx){ h=nx.h; s=nx.s; o.i=nx.i; o.used=[nx.i,nx.d]; }
+      else { h='בלי תרופה להורדת ל״ד'; s='CKD עם SBP מתחת ל-130 ו-DBP 80-84: לא מתחילים תרופה כדי להוריד 5 ממ״כ. אורח חיים ומעקב.'; o.then=x.ckdWhy||''; }
+      break;
     case 'below80': h='בלי תרופה'; s='מגיל 80 הסף להתחלת טיפול הוא 140-160.'; break;
-    case 'elevnor': h='בלי תרופה כרגע'; s='130-139/80-89 במרפאה והולטר תקין. אורח חיים ומעקב שנתי.'; break;
+    case 'elevnor': h='בלי תרופה כרגע'; s='130-139/80-89 במרפאה '+(soft&&!abpmDone?'ותקין בבית':'והולטר תקין')+'. אורח חיים ומעקב שנתי.'; break;
     case 'homeAbpmOk': h='בלי תרופה כרגע'; s='גבוה בבית אבל ההולטר תקין. אורח חיים ומעקב שנתי.'; break;
     case 'homeAbpm': h='הולטר לפני החלטה'; s='ל״ד בבית גבוה, עם סיסטולי עד 150. בינתיים אורח חיים.'; o.then='אם ההולטר גבוה: '+item+'.'; break;
     case 'homeConsider': h='לשקול תרופה אחת או הולטר'; s='ל״ד בבית עם סיסטולי מעל 150.'; o.then=nx&&nx.s?'אם מטפלים: '+noEnd(nx.s)+'.':''; break;
     case 'life3':
       if(riskUnk){ h='להעריך סיכון CV'; s='ל״ד 140-149/90-94: '+riskTxt; O.askRisk=true; }
-      else { h='3 חודשי אורח חיים'; s='140-149/90-94 עם סיכון נמוך. אם היעד לא הושג: תרופה.'; }
-      o.then='אם מטפלים: '+item+'.'; break;
+      else { h='להתחיל תרופה אחת, או קודם 3 חודשי אורח חיים'; s='ההנחיה ממליצה להתחיל מיד. ב-140-149/90-94 עם סיכון נמוך אפשר לשקול קודם אורח חיים.'; }
+      o.then=!riskUnk&&nx&&nx.s?'התרופה: '+noEnd(nx.s)+'.':'אם מטפלים: '+item+'.'; break;
     case 'life':
       if(S.stroke&&x.risk==='high'){ h='אורח חיים, בלי תרופה'; s='אחרי אירוע מוחי או TIA אין הוכחות לטיפול תרופתי ב-130-139/80-89.'; }
-      else if(riskUnk){ h='להעריך סיכון CV'; s='ל״ד 130-139/80-89: בסיכון גבוה תרופה מיד, אחרת אורח חיים בלבד.'; O.askRisk=true; }
+      else if(riskUnk){ h='להעריך סיכון CV'; s='ל״ד 130-139/80-89: בסיכון גבוה '+(x.age>=65?'לשקול תרופה':'תרופה מיד')+', אחרת אורח חיים בלבד.'; O.askRisk=true; }
       else { h='אורח חיים, בלי תרופה'; s='130-139/80-89 בלי סיכון גבוה.'; }
       break;
     case 'drug': h=nx?nx.h:'להתחיל טיפול'; s=nx?nx.s:''; if(nx&&nx.i) o.i=nx.i; O.ladder=true;
       if(ph&&ph.k==='mh'&&!x.old&&!abpmDone) o.then='תקין במרפאה וגבוה מחוץ לה (MH): אפשר גם לאשר קודם בהולטר.';
       else if(stops.length) o.then='במקביל להפסיק: '+andList(stops)+'.';
+      else if(x.band80&&!S.hfref) o.then='הסף ב'+(S.dm?'סוכרת':x.cadAny?'מחלה כלילית':'סיכון גבוה')+' הוא 130 סיסטולי או 80 דיאסטולי. לא לרדת מתחת ל-120/70.';   // v17.3
       break;
     default: h=S.hfref?'בלי תרופה נוספת ליל״ד':'בלי תרופה'; s='מתחת לסף הטיפול. אורח חיים ומדידה שנתית.';
+      if(riskUnk&&!x.old&&!x.demT&&!S.hfref&&S.sbp>=120&&S.dbp>=80) o.then='בסוכרת, במחלה כלילית או בסיכון גבוה הסף הוא 80 דיאסטולי.';   // v17.3
   }
   if(S.hfref&&!nx) x.it(O.plan,'HFrEF: תרופות אי-ספיקת הלב ניתנות בלי קשר לל״ד: ACEi/ARB/ARNI, BB, MRA ו-SGLT2i, כל אחת לפי ההתוויות שלה.',P('70, 222')+'; החלטה','warn');
+  if(h==='בלי תרופה'&&x.rasKid) h='בלי תרופה להורדת ל״ד';   // v17.3: ACEi/ARB for the kidney is listed beside it
   hero(O,h,s,o);
 }
 
 function targets(x){
   const {S,O,it,age,old,func,ckd,cadAny,frailish,cvExtra,ckdLess,demT}=x;
   if(old){
-    if(func==='partial'||S.frail){it(O.target,'מגיל 80, שברירי או עם אובדן ADL חלקי: SBP 140-150.',P(93),'key');}
+    const dem=S.dementia&&func!=='severe';   // v17.3 (user decision, 23.12.2026): dementia, case by case, with the guideline's range as a guide
+    if(dem) it(O.target,'דמנציה: כל מקרה לגופו. ההנחיה מכוונת לסביבות 140-150/70-80, עם מדידה בעמידה.','החלטה; '+P(94),'key');
+    if(func==='partial'||S.frail){it(O.target,'מגיל 80, שברירי או עם אובדן ADL חלקי: SBP 140-150.',P(93),dem?'':'key');}
     else if(func==='severe'){it(O.target,'אובדן תפקודי משמעותי: יעד פרטני.',P(93),'key');}
-    else{
+    else if(!dem){
       it(O.target,'מגיל 80: בשלב ראשון SBP 140-150. אם נסבל, 130-139, בתנאי ש-DBP לא יורד מתחת ל-70. DBP מתחת ל-90.','החלטה; '+P(52),'key');
       if(age>=85) it(O.target,'מגיל 85 ההנחיה ממליצה על יעד שמרני יותר (בלי מספר).',P(13));
     }
-    if(S.dementia) it(O.target,'דמנציה: סביב 140-150/70-80, עם מדידה בעמידה.',P(94));
     it(O.target,'רצפה מגיל 80: מתחת ל-120/70 לשקול הפחתת טיפול. DBP 60-69 מתקבל בזהירות רק כש-SBP עדיין מעל היעד, אחרי שלילת איסכמיה כלילית.',P('93, 96'));
     if(S.dm||ckd) it(O.target,'סוכרת או CKD מגיל 80: היעד לפי הגיל והתפקוד, לא 130/80.','החלטה; '+P('52, 93, 140'));
-    if(cadAny) it(O.target,'מחלה כלילית: DBP מעל 60, והורדה איטית של ל״ד גבוה.',P(222));
+    if(cadAny) it(O.target,'מחלה כלילית: לא מתחת ל-120/70, והורדה איטית של ל״ד גבוה. DBP מתחת ל-60: לשקול הפחתת טיפול.',P(222));
   } else {
-    if(demT) it(O.target,'דמנציה: כמו בשבריריות, יעד סביב 140-150/70-80, עם מדידה בעמידה. גובר על יעדי מחלות הרקע.','החלטה; '+P(94),'key');
+    if(demT) it(O.target,'דמנציה: כל מקרה לגופו. ההנחיה מכוונת לסביבות 140-150/70-80, כמו בשבריריות, עם מדידה בעמידה. גובר על יעדי מחלות הרקע.','החלטה; '+P(94),'key');
     it(O.target,(demT?'כללי (לא חל כאן): ':'')+'במרפאה 130/80. בבית ובניטור יום מתחת ל-130/80. בניטור לילה מתחת ל-120/70. אין יעד ל-24 שעות.',P(13),(ckdLess||demT)?'':'key');
-    if(age>=65&&!frailish) it(O.target,'רצפה בגיל 65-79: לא להוריד מתחת ל-120/60, לפי פרק המבוגרים (בעמ׳ 52 ו-96 כתוב 120/70). בכל ערך: להפחית אם יש תת ל״ד תנוחתי, סינקופה או סימני היפופרפוזיה.','החלטה; '+P('52, 92, 96, 222'));   // v12
-    else if(age>=65) it(O.target,'רצפה: לא להוריד מתחת ל-120/70. בשבריריות או בדמנציה גם בגיל 65-79, כמו מגיל 80. בכל ערך: להפחית אם יש תת ל״ד תנוחתי, סינקופה או סימני היפופרפוזיה.','החלטה; '+P('52, 93, 222'));   // v12
+    if(age>=65) it(O.target,'רצפה: לא להוריד מתחת ל-120/70, גם בגיל 65-79 (בפרק המבוגרים כתוב שם 120/60). בכל ערך: להפחית אם יש תת ל״ד תנוחתי, סינקופה או סימני היפופרפוזיה.','החלטה; '+P('52, 92, 222'));   // v17.3
     else it(O.target,'רצפה: לא להוריד מתחת ל-120/70. בכל ערך: להפחית אם יש תת ל״ד תנוחתי, סינקופה או סימני היפופרפוזיה.',P('52, 222'));
     if(S.frail) it(O.target,'שבריריות: יעד שמרני יותר. ההנחיה לא נותנת מספר, למעט ב-CKD.',P('13, 93'));
     if(!demT){
       if(ckdLess) it(O.target,'CKD עם שבריריות, OH או eGFR מתחת ל-30: לשקול יעד פחות אינטנסיבי, מתחת ל-140/90.',P(140),'key');
       else if((S.dm||ckd)&&!frailish&&!S.oh) it(O.target,'סוכרת או CKD: מתחת ל-130/80.',P('52, 140, 198'));
-      if(ckd&&!ckdLess&&cvExtra) it(O.target,'CKD עם סיכון CV נוסף: לשקול מתחת ל-120/80, בניטור תפקוד כליות ותסמינים. זה חריג לרצפה הכללית של 120/70 (עמ׳ 52). היעד מבוסס על SPRINT, שבו המדידה הייתה סטנדרטית ולרוב בלי נוכחות הבודק, ולכן נמוכה ממדידה רגילה.',P('140-141'));
+      if(ckd&&!ckdLess&&cvExtra) it(O.target,'CKD עם סיכון CV נוסף: לשקול מתחת ל-120/80, בניטור תפקוד כליות ותסמינים. זה חריג לרצפה הסיסטולית של 120 (עמ׳ 52); גם כאן לא יורדים מתחת ל-70 דיאסטולי. היעד מבוסס על SPRINT, שבו המדידה הייתה סטנדרטית ולרוב בלי נוכחות הבודק, ולכן נמוכה ממדידה רגילה.',P('140-141'));
       if(S.stroke) it(O.target,'אחרי אירוע מוחי או TIA: 120-129/70-79 אם נסבל.',P(52));
     }
-    if(cadAny) it(O.target,demT?'מחלה כלילית: DBP מעל 60, והורדה איטית של ל״ד גבוה.':'מחלה כלילית: 120-129/70-79. DBP מעל 60, והורדה איטית של ל״ד גבוה, כי הזילוח הכלילי דיאסטולי.',P('52, 222'));
+    if(cadAny) it(O.target,demT?'מחלה כלילית: לא מתחת ל-120/70, והורדה איטית של ל״ד גבוה.':'מחלה כלילית: 120-129/70-79, ולא מתחת ל-120/70 בכל גיל. הורדה איטית של ל״ד גבוה, כי הזילוח הכלילי דיאסטולי. DBP מתחת ל-60: לשקול הפחתת טיפול.',P('52, 222'));
   }
   if(frailish) it(O.target,(S.dementia&&!S.frail&&!(old&&func!=='indep')?'דמנציה':'שבריריות')+': לשקול הפחתה הדרגתית כש-SBP מתחת ל-130 או יש OH.',P('93-94'));
   if(S.oh) it(O.target,'OH תסמיני: יעד שמרני יותר וטיטרציה הדרגתית עם מדידה בעמידה.',P('10, 13'));
   // v17.2: the same target as cells for the page and the record
-  if(old) O.tgt=func==='severe'?{t:'אובדן תפקודי משמעותי: יעד פרטני, לפי תסמינים ותחלואה.'}:{c:'SBP 140-150',c2:'DBP מתחת ל-90'+(frailish?'':'. אם נסבל: SBP 130-139'),h:'מתחת ל-145/85',f:'120/70'};
-  else if(demT) O.tgt={c:'SBP 140-150',c2:'DBP מתחת ל-90',h:'מתחת ל-145/85',f:'120/70',note:'מדידה גם בעמידה.'};
-  else if(ckdLess) O.tgt={c:'מתחת ל-140/90',h:'מתחת ל-135/85',f:'120/'+(age>=65&&!frailish?60:70)};
+  if(S.dementia&&func!=='severe') O.tgt={c:'SBP סביב 140-150',c2:'DBP סביב 70-80, כל מקרה לגופו',h:'מתחת ל-145/85',f:'120/70',note:'מדידה גם בעמידה.'};   // v17.3
+  else if(old) O.tgt=func==='severe'?{t:'אובדן תפקודי משמעותי: יעד פרטני, לפי תסמינים ותחלואה.'}:{c:'SBP 140-150',c2:'DBP מתחת ל-90'+(frailish?'':'. אם נסבל: SBP 130-139'),h:'מתחת ל-145/85',f:'120/70'};
+  else if(ckdLess) O.tgt={c:'מתחת ל-140/90',h:'מתחת ל-135/85',f:'120/70'};
   else {
     const tight=S.stroke||cadAny, exc=ckd&&cvExtra;
-    O.tgt={c:tight?'120-129/70-79':(S.dm||ckd)?'מתחת ל-130/80':'עד 130/80',h:'מתחת ל-130/80',n:'מתחת ל-120/70',f:exc?'':'120/'+(age>=65&&!frailish?60:70),
-      note:[exc&&'CKD עם סיכון CV נוסף: לשקול מתחת ל-120/80.',cadAny&&'במחלה כלילית DBP מעל 60.'].filter(Boolean).join(' ')};
+    O.tgt={c:tight?'120-129/70-79':(S.dm||ckd)?'מתחת ל-130/80':'עד 130/80',h:'מתחת ל-130/80',n:'מתחת ל-120/70',f:exc?'':'120/70',
+      note:exc?'CKD עם סיכון CV נוסף: לשקול מתחת ל-120/80. לא לרדת מתחת ל-70 דיאסטולי.':''};
   }
 }
 
@@ -1130,6 +1211,13 @@ function regimenFlags(x){
 }
 
 /* v17.2: every branch states its headline (h), what stands under it (s) and what comes after (then); the page and the record use the same words */
+function lowDbp(x,l,pre){   // v17.3 (user decision, 23.12.2026): DBP is not lowered below 70. SBP above target with a DBP already there: slowly, and with a warning
+  const {S,O,it,dbp}=x; if(dbp>=70) return;
+  if(x.cadAny&&dbp<60&&S.hfref) x.lowI=it(O.decision,'מחלה כלילית ו-DBP '+dbp+': ההנחיה מבקשת לשמור מעל 60. להתקדם ב-GDMT לאט, עם קרדיולוג.','הערכה; '+P(222),'warn');
+  else if(S.hfref) return;   // the heart failure drugs are given whatever the BP
+  else if(x.cad60) x.lowI=it(O.decision,'מחלה כלילית ו-DBP '+dbp+': ההנחיה מבקשת לשמור מעל 60. '+(S.mode==='new'?'לא להתחיל':'לא להוסיף')+' תרופה לפני הערכה קרדיולוגית.','הערכה; '+P(222),'alert');
+  else x.lowI=it(O.decision,'DBP '+dbp+(dbp<60?', מתחת ל-60':', כבר מתחת ל-70')+': '+(pre||'')+'להוריד את ה-SBP לאט ובמינון נמוך, לשלול איסכמיה כלילית'+(x.cadAny&&dbp<60?' יחד עם קרדיולוג':'')+', ולעצור אם ה-DBP ממשיך לרדת.','החלטה; '+P('52, 92-93, 96'),l);
+}
 function hero(O,h,s,o){O.hero=Object.assign({h,s:s||'',then:'',i:null,used:[]},o||{});}
 const nextLine=n=>n?(n.b||n.h+(n.s?': '+n.s:'')):'';   // b: the short form, for "if ..." lines
 const noEnd=t=>String(t||'').trim().replace(/[.:]+$/,'');
@@ -1168,15 +1256,16 @@ function initialRegimen(x,act,elevRange,ph){
   if(old||frailish){mono=true;why=P(x.demT&&!S.frail?'65, 94':'65, 96');}
   else if(ph&&ph.k==='wch'){mono=true;why='החלטה; '+P(9);}
   else if(ph&&ph.k==='mh'){mono=risk==='low';why='הערכה: ההנחיה לא מפרטת ב-MH';}
+  else if(x.cad60){mono=true;why='הערכה; '+P(222);}   // v17.3
   else if(elevRange){mono=true;why='ההנחיה לא מפרטת; ESC 2024: מונותרפיה';}
   else if(sbp<=150&&c.rank<=3&&risk==='low'){mono=true;why=P(65);}
-  const dmDual=S.dm&&(sbp>=140||S.dbp>=90)&&!old&&!frailish&&!(ph&&ph.k==='wch');
+  const dmDual=S.dm&&(sbp>=140||S.dbp>=90)&&!old&&!frailish&&!x.cad60&&!(ph&&ph.k==='wch');
   if(dmDual){mono=false;why=P(201);}
   if(x.homePath){mono=true;why='החלטה; '+P(65);}   // v5: monotherapy when treatment starts on the strength of home BP
   O.drugs=[]; O.pairs=[];
   const nxt=(h,s,i,b)=>{x.next={h,s:s||'',i,b:b||''};};
-  if(act==='life3') it(O.plan,'אם יוחל טיפול תרופתי אחרי תקופת אורח החיים:',P(50),'key');
-  else if(act==='consider80'||act==='wch'||x.abpmFirst||act==='homeAbpm'||act==='homeConsider') it(O.plan,'אם יוחל טיפול תרופתי:',act==='wch'?P(9):((x.abpmFirst||act==='homeAbpm'||act==='homeConsider')?'החלטה; '+P(12):P('51, 96')),'key');
+  if(act==='life3') it(O.plan,'אם יוחל טיפול תרופתי, מיד או אחרי אורח חיים:',P(50),'key');
+  else if(act==='consider80'||act==='considerDem'||act==='consider65'||act==='considerLow'||act==='wch'||x.abpmFirst||act==='homeAbpm'||act==='homeConsider') it(O.plan,'אם יוחל טיפול תרופתי:',act==='wch'?P(9):act==='considerDem'?'החלטה; '+P(94):act==='consider65'||act==='considerLow'?'החלטה; '+P('50-52, 92'):((x.abpmFirst||act==='homeAbpm'||act==='homeConsider')?'החלטה; '+P(12):P('51, 96')),'key');
   if(x.preg==='nocontra'){
     nxt('להתחיל תרופה שמותרת בהריון','לבטלול, מתילדופה או ניפדיפין ארוך טווח. לא ACEi, ARB או MRA.',
       it(O.plan,'גיל פוריות בלי אמצעי מניעה: לבטלול, מתילדופה או ניפדיפין ארוך טווח, במקום ACEi, ARB ו-MRA.',P(203),'key'));
@@ -1221,13 +1310,15 @@ function initialRegimen(x,act,elevRange,ph){
   let monoKeys=F.rasKeys.concat(['ccb'],diuK);
   if(mono){
     let opts='אחת מ: '+F.rasList+', CCB (DHP)'+((F.gout||F.naThz)?'':', thiazide-like')+'.', s;
+    const ckdRas=x.ckd&&!F.albRAS&&!F.eld85;   // v17.3: in CKD the one drug is a RAS blocker (Israeli nephrology society 2024, 3.3.1; user decision, 23.12.2026)
     if(F.eld85) opts='CCB (DHP) ארוך טווח או '+(F.noACE?'ARB':'RAS (ACEi/ARB)')+(F.naThz?'':', ואחר כך משתן במינון נמוך')+'. לא BB ולא אלפא כקו ראשון.';
+    else if(ckdRas){ opts=(F.noACE?'ARB':'ACEi או ARB')+' (הבחירה הראשונה ב-CKD).'; monoKeys=F.rasKeys.slice(); }
     else if(S.dm||x.cadAny||S.pad){ opts=F.rasList+' או CCB (DHP).'; monoKeys=F.rasKeys.concat(['ccb']); }
     else if(S.stroke) opts=F.rasList+', CCB (DHP)'+((F.gout||F.naThz)?'':' או thiazide-like')+'.';
     if(F.albRAS){ opts=(F.noACE?'ARB':'ACEi או ARB')+' (אלבומינוריה).'; monoKeys=F.rasKeys.slice(); }
-    s=F.albRAS?(F.noACE?'ARB':'ACEi או ARB')+', בגלל האלבומינוריה.':F.eld85?'CCB (DHP) ארוך טווח או '+ras+', במינון נמוך.':opts.replace(/^אחת מ: /,'').replace(', thiazide-like.',' או thiazide-like.');
+    s=F.albRAS?(F.noACE?'ARB':'ACEi או ARB')+', בגלל האלבומינוריה.':ckdRas?(F.noACE?'ARB':'ACEi או ARB')+', הבחירה הראשונה ב-CKD.':F.eld85?'CCB (DHP) ארוך טווח או '+ras+', במינון נמוך.':opts.replace(/^אחת מ: /,'').replace(', thiazide-like.',' או thiazide-like.');
     if(F.noACE&&!/לא ACEi/.test(s)) s+=' לא ACEi: '+F.noACEwhy+'.';
-    nxt(old||frailish?'להתחיל תרופה אחת, בזהירות':'להתחיל תרופה אחת',s,it(O.plan,'מונותרפיה. '+opts,why+(F.eld85?' · '+P(93):''),'key'));
+    nxt(old||frailish?'להתחיל תרופה אחת, בזהירות':'להתחיל תרופה אחת',s,it(O.plan,'מונותרפיה. '+opts,why+(F.eld85?' · '+P(93):'')+(ckdRas?'; האיגוד לנפרולוגיה 2024':''),'key'));
     if(old&&!frailish&&c.rank>=4) it(O.plan,'קשיש במצב טוב עם ל״ד גבוה: אפשר בכל זאת להתחיל בשילוב במינון נמוך.',P(92));
   } else {
     nxt('להתחיל שתי תרופות',ras+' + '+second+'. '+(F.noACE?'':'ACEi או ARB, אף פעם לא שניהם. ')+(prefCCB?'השילוב המועדף ב'+(/^[A-Z]/.test(prefWhy)?'-':'')+prefWhy+'. ':'')+'עדיף בכדור אחד.'+(F.noACE?' לא ACEi: '+F.noACEwhy+'.':''),
@@ -1248,19 +1339,27 @@ function initialRegimen(x,act,elevRange,ph){
 
 function cardioRenalProtection(x){
   const {S,O,it,ckd,alb,preg}=x;
-  if(preg==='pregnant'||preg==='nocontra') return;
+  if(preg==='pregnant'||preg==='nocontra'||x.crp) return; x.crp=true;   // v17.3: once per patient (it was listed twice when the first regimen or the HFrEF plan already had it)
   const hfAny=S.hfref||S.hfpef, a200=S.acr!=null&&S.acr>=200;   // v17.1: KDIGO 2024 3.7.1-3.7.3
+  if(alb&&!S.hfref&&(S.mode==='treated'?!S.t_acei&&!S.t_arb&&TXK.some(k=>S[k]):x.noDrug)){   // v17.3: "CKD gets an ACEi anyway" (user, 23.12.2026): the tool checks that he does, also when the BP itself needs no drug
+    const F=regimenFlags(x), n=F.noACE?'ARB':'ACEi או ARB';
+    if(!F.noRAS&&!F.breast&&!(x.next&&/ACEi|ARB/.test(x.next.h+x.next.s))) x.rasKid=true,O.also.unshift(n+(x.noDrug&&S.sbp<120?' במינון נמוך':' במינון מרבי נסבל')+' (אלבומינוריה)'),it(O.plan,'אלבומינוריה בלי ACEi/ARB: לשלב '+n+' במינון המרבי הנסבל, להגנה על הכליה, גם כשהל״ד '+(x.noDrug?'לא דורש תרופה':'ביעד')+'.'+(x.noDrug&&S.sbp<120?' SBP מתחת ל-120: להתחיל במינון נמוך, עם מעקב ל״ד.':'')+' לא DHP בלי חוסם RAS.','האיגוד לנפרולוגיה 2024; KDIGO 2024; '+P('70, 142'),'',true);
+  }
   if(ckd&&S.egfr!=null&&S.egfr<20){
     if(alb||S.dm||hfAny) it(O.plan,'CKD עם eGFR מתחת ל-20: לא מתחילים SGLT2i חדש (ניתן להמשיך אם כבר מטופל עד דיאליזה).','KDIGO 2024; '+P(143),'',true);
   }
-  else if(ckd&&S.dm) O.also.push('SGLT2i (סוכרת עם CKD)'),it(O.plan,'הגנה כלייתית וקרדיווסקולרית: סוכרת סוג 2 עם CKD, לשקול SGLT2i (מותווה להתחלה ב-eGFR 20 ומעלה).','KDIGO 2024; '+P(143),'',true);
-  else if(ckd&&(a200||hfAny)) O.also.push('SGLT2i (CKD עם '+(a200?'ACR 200 ומעלה':'אי-ספיקת לב')+')'),it(O.plan,'הגנה כלייתית וקרדיווסקולרית: CKD עם '+(a200?'ACR 200 ומעלה':'אי-ספיקת לב')+', לשקול SGLT2i (מותווה להתחלה ב-eGFR 20 ומעלה).','KDIGO 2024; '+P(143),'',true);
-  else if(ckd&&S.egfr!=null&&S.egfr<=45) it(O.plan,'CKD בלי סוכרת עם eGFR 20-45: אפשר לשקול SGLT2i (המלצה חלשה יותר).','KDIGO 2024; '+P(143),'',true);
+  else if(ckd&&S.dm) O.also.push('SGLT2i (סוכרת עם CKD)'),it(O.plan,'סוכרת סוג 2 עם CKD: SGLT2i מומלץ, אם עוד לא ניתן (התחלה ב-eGFR 20 ומעלה).',(a200||(S.egfr!=null&&S.egfr<=45)?'האיגוד לנפרולוגיה 2024; ':'')+'KDIGO 2024; '+P(143),'',true);   // the Israeli paper: eGFR 20-45, or ACR 200 and more
+  else if(ckd&&(a200||hfAny)) O.also.push('SGLT2i (CKD עם '+(a200?'ACR 200 ומעלה':'אי-ספיקת לב')+')'),it(O.plan,'CKD עם '+(a200?'ACR 200 ומעלה':'אי-ספיקת לב')+': SGLT2i מומלץ, אם עוד לא ניתן (התחלה ב-eGFR 20 ומעלה).',(a200?'האיגוד לנפרולוגיה 2024; ':'')+'KDIGO 2024; '+P(143),'',true);
+  else if(ckd&&S.egfr!=null&&S.egfr<=45) O.also.push('SGLT2i (CKD עם eGFR 20-45)'),it(O.plan,'CKD עם eGFR 20-45: SGLT2i מומלץ גם בלי אלבומינוריה, לפי האיגוד הישראלי לנפרולוגיה. ב-KDIGO ההמלצה חלשה יותר.','האיגוד לנפרולוגיה 2024; KDIGO 2024; '+P(143),'',true);   // v17.3
   if(S.dm&&ckd&&alb){
     if(S.t_mra) it(O.plan,'סוכרת סוג 2 עם CKD ואלבומינוריה: אין לשלב finerenone (קרנדיה) יחד עם MRA סטרואידלי (ספירונולקטון או אפלרנון).','KDIGO 2024; ADA 2027; '+P(143),'warn',true);
     else if(S.egfr!=null&&S.egfr<25) it(O.plan,'סוכרת סוג 2 עם CKD ואלבומינוריה (eGFR מתחת ל-25): לא מתחילים finerenone (קרנדיה) מתחת ל-eGFR 25.','KDIGO 2024; ADA 2027; '+P(143),'warn',true);
     else if(S.k!=null&&S.k>4.8) it(O.plan,'סוכרת סוג 2 עם CKD ואלבומינוריה (K '+S.k+'): יש לאזן אשלגן ל-4.8 ומטה לפני שקילת finerenone (קרנדיה).','KDIGO 2024; ADA 2027; '+P(143),'warn',true);
-    else O.also.push('finerenone (סוכרת, CKD ואלבומינוריה)'),it(O.plan,'סוכרת סוג 2 עם CKD ואלבומינוריה: לשקול finerenone (קרנדיה) להגנה כלייתית וקרדיווסקולרית על גבי ACEi/ARB במינון מרבי נסבל (ב-eGFR 25 ומעלה ו-K עד 4.8; מינון התחלה 10 מ״ג ב-eGFR 25-59 או 20 מ״ג ב-eGFR 60 ומעלה, עם בדיקת K ו-eGFR אחרי 4 שבועות).','KDIGO 2024; ADA 2027; '+P(143),'',true);
+    else{   // v17.3: only after an SGLT2 inhibitor (guideline p. 143; Israeli nephrology society 2024, 2.4.1.1), and what the basket covers
+      O.also.push('finerenone, רק אחרי ACEi/ARB ו-SGLT2i (סוכרת, CKD ואלבומינוריה)');
+      it(O.plan,'סוכרת סוג 2 עם CKD ואלבומינוריה: לשקול finerenone (קרנדיה), רק אחרי ACEi/ARB במינון מרבי נסבל ואחרי SGLT2i. תנאים: eGFR 25 ומעלה ו-K עד 4.8. מינון התחלה 10 מ״ג ב-eGFR 25-59 או 20 מ״ג ב-eGFR 60 ומעלה, עם בדיקת K ו-eGFR אחרי 4 שבועות.','האיגוד לנפרולוגיה 2024; KDIGO 2024; ADA 2027; '+P(143),'',true);
+      it(O.plan,'finerenone בסל 2026: סוכרת סוג 2 עם CKD דרגה 3-4, ACR 300 ומעלה עם eGFR 25-90 או ACR 100-300 עם eGFR 25-60, אחרי SGLT2i שלא הביא ליעד או כשאי אפשר לתת אותו.','סל 2026','',true);
+    }
   }
 }
 
@@ -1310,7 +1409,8 @@ const RAISER={
  r_alc:{n:'אלכוהול',stop:1,t:'אלכוהול מוגבר: מעלה ל״ד. להפחית.',r:P(15)},
  r_ster:{n:'סטרואידים',t:'סטרואידים מעלים ל״ד תלוי מינון: לבדוק אם אפשר להפחית.',r:P(83)},
  r_adhd:{n:'תרופות ל-ADHD',t:'תרופות ל-ADHD: מעלות ל״ד. לבדוק חלופה או מינון.',r:P(83)},
- r_snri:{n:'SNRI',t:'ונלפקסין ודולוקסטין: עלייה תלוית מינון. לבדוק חלופה או מינון.',r:P(178)},
+ r_venla:{n:'ונלפקסין',t:'ונלפקסין: אסור לשלב עם אמלודיפין. מעלה ל״ד תלוי מינון: לבדוק חלופה (למשל SSRI) או מינון.',r:'החלטה; '+P(178)},   // v17.3: user decision, 23.12.2026
+ r_snri:{n:'SNRI',t:'דולוקסטין ו-SNRI אחרים: עלייה תלוית מינון. לבדוק חלופה או מינון. ונלפקסין מסמנים בנפרד.',r:P(178)},
  r_cni:{n:'ציקלוספורין / טקרולימוס',t:'ציקלוספורין / טקרולימוס: מעלים ל״ד. לתאם עם הרופא המטפל.',r:P(83)},
  r_vegf:{n:'נוגדי VEGF / TKI',t:'נוגדי VEGF / TKI: לא סיבה להפסיק טיפול מציל חיים. ניטור והתאמת טיפול.',r:P(175)},
  r_epo:{n:'אריתרופויאטין',t:'אריתרופויאטין: מעלה ל״ד. לתאם עם הרופא המטפל.',r:P(15)}
@@ -1350,8 +1450,8 @@ function followNew(x,act,willTreat){
   if(act==='homeAbpm') it(O.follow,'אחרי ABPM: אם גבוה, להתחיל מונותרפיה. אם תקין, מעקב.','החלטה; '+P('9, 12'),'key');
   if(willTreat){
     const life=act==='life3';
-    if(life) it(O.follow,'הערכה חוזרת אחרי 3 חודשי אורח חיים. אם עדיין מעל הסף: להתחיל תרופה.',P(50),'key');
-    const cond=life||act==='consider80'||act==='wch'||x.abpmFirst||act==='homeAbpm'||act==='homeConsider';
+    if(life) it(O.follow,'אם קודם אורח חיים: הערכה חוזרת אחרי 3 חודשים. עדיין מעל הסף: להתחיל תרופה.',P(50),'key');
+    const cond=life||act==='consider80'||act==='considerDem'||act==='consider65'||act==='considerLow'||act==='wch'||x.abpmFirst||act==='homeAbpm'||act==='homeConsider';
     const pre=cond?'אם יוחל טיפול: ':'';
     it(O.follow,pre+'אחרי התחלה או שינוי של ACEi/ARB/משתן: קריאטינין ואלקטרוליטים אחרי 2-3 שבועות.',P(66),cond?'':'key');
     it(O.follow,'ירידה ב-GFR עד 30% צפויה, ממשיכים. מעל 30%: הפסקה ושלילת RAS דו״צ.',P('66, 71'));
@@ -1391,18 +1491,18 @@ function treatedBranch(x){
   const relT=old||demT, T=relT?{s:150,d:89,hs:145,hd:85}:ckdLess?{s:139,d:89,hs:135,hd:85}:{s:130,d:80,hs:130,hd:80};
   const sHigh=sbp>T.s, dHigh=dbp>T.d, own=relT||ckdLess;
   /* with a Holter (day or 24-h mean) the Holter decides and not the home readings, as for a new patient */
-  const ab=hasDay||(!own&&x.has24), hm=hasHome&&!ab, d1=hasDay, n1=!own&&x.hasNight, a1=!own&&x.has24;
+  const ab=hasDay||x.has24, hm=hasHome&&!ab, d1=hasDay, n1=!own&&x.hasNight, a1=x.has24&&(!own||!hasDay), t24=own?{s:T.hs,d:T.hd}:{s:130,d:80};   // v17.3: on the lenient tracks a 24-h mean without a day mean is held against the home limit
   const outKnown=hm||d1||n1||a1;
-  const oS=(hm&&S.hs>=T.hs)||(d1&&S.ads>=T.hs)||(n1&&S.ans>=120)||(a1&&S.a24s>=130), oD=(hm&&S.hd>=T.hd)||(d1&&S.add>=T.hd)||(n1&&S.and>=70)||(a1&&S.a24d>=80);
-  const abpmDone=hasDay||x.has24||x.hasNight;
+  const oS=(hm&&S.hs>=T.hs)||(d1&&S.ads>=T.hs)||(n1&&S.ans>=120)||(a1&&S.a24s>=t24.s), oD=(hm&&S.hd>=T.hd)||(d1&&S.add>=T.hd)||(n1&&S.and>=70)||(a1&&S.a24d>=t24.d);
+  const abpmDone=hasDay||x.has24||(!own&&x.hasNight);
   const low=relT?130:120;   // SBP below this: no added drug for the DBP alone
   const outSBP=Math.min(hm?S.hs:999,d1?S.ads:999,a1?S.a24s:999), decS=Math.min(sbp,outSBP);
-  const mD=relT?90:85, mildD=!(hm&&S.hd>=mD)&&!(d1&&S.add>=mD)&&!(a1&&S.a24d>=85)&&!(n1&&S.and>=75);   // a little over the DBP target, everywhere
+  const mD=relT?90:85, mildD=!(hm&&S.hd>=mD)&&!(d1&&S.add>=mD)&&!(a1&&S.a24d>=mD)&&!(n1&&S.and>=75);   // a little over the DBP target, everywhere
   const dTx=relT||ckdLess?'מעל היעד':'מעל 80';
   const outTx=hm?'בבית '+S.hs+'/'+S.hd:hasDay?'בהולטר ביום '+S.ads+'/'+S.add:x.has24?'בהולטר 24 שעות '+S.a24s+'/'+S.a24d:x.hasNight?'בהולטר בלילה '+S.ans+'/'+S.and:'';
   let status;
   if(outKnown){
-    const clear=!relT||(hm&&(S.hs>=150||S.hd>=90))||(d1&&(S.ads>=150||S.add>=90));   // from 80 and in dementia, at target in the clinic: only a clearly high home BP (150/90) steps treatment up
+    const clear=!relT||(hm&&(S.hs>=150||S.hd>=90))||(d1&&(S.ads>=150||S.add>=90))||(a1&&(S.a24s>=150||S.a24d>=90));   // from 80 and in dementia, at target in the clinic: only a clearly high home BP (150/90) steps treatment up
     if((!oS&&!oD)||(!sHigh&&!dHigh&&!clear)) status=(sHigh||dHigh)?'uwch':'ctrl';
     else if(oS) status=(!sHigh&&sbp<120&&!abpmDone)?'verify':(sHigh||dHigh)?'unc':'muh';
     else status=decS<low?(sHigh?'uwch':'dlow'):mildD?'dcons':(sHigh||dHigh)?'unc':'muh';   // only the DBP is high outside the clinic
@@ -1415,34 +1515,41 @@ function treatedBranch(x){
 
   targets(x);
   if(ab&&hasHome&&!oS&&!oD&&(S.hs>=(own?T.hs:135)||S.hd>=85)) it(O.decision,'בבית '+S.hs+'/'+S.hd+' אבל ההולטר תקין, והוא הקובע: לבדוק את המכשיר ואת טכניקת המדידה בבית.','החלטה; '+P(12),'warn');
-  const floorD=(age>=65&&!old&&!frailish)?60:70;   // v12: 120/60 at 65-79 (p. 92). User decision, Dec 2026
+  /* v17.3 (user decisions, 23.12.2026). CKD without another reason: no added drug for 5 mmHg of DBP. Dementia: case by case, nothing automatic for the DBP */
+  const dOut=outKnown?Math.max(hm?S.hd:0,d1?S.add:0,a1?S.a24d:0):dbp;
+  if(status==='dcons'&&ckd&&!x.dz&&!own&&dOut<=84) status='dckd';
+  if(status==='ctrl'&&S.dementia&&dbp>80&&dOut>80){ status='demd'; O.chips[O.chips.length-1]={t:'יעד פרטני',c:'acc'}; }
+  O.txStatus=status;
   if(relT&&outKnown) it(O.decision,(old?'מגיל 80':'בדמנציה')+' ל״ד בבית נספר: היעד בבית מתחת ל-145/85, לפי NICE. ההנחיה הישראלית ממליצה על מדידה ביתית בגיל הזה, בלי מספר.','NICE NG136; החלטה; '+P(old?'92, 96':'94'),'',true);
   else if(ckdLess&&outKnown) it(O.decision,'CKD ביעד המקל: ל״ד בבית נספר, עם יעד מתחת ל-135/85. ההנחיה לא מגדירה יעד ביתי למסלול הזה.','החלטה; '+P(140));
 
-  if(status==='ctrl'||status==='dlow'){
+  if(status==='ctrl'||status==='dlow'||status==='dckd'||status==='demd'){
     const crit=O.plan.filter(i=>i.l==='crit'), geri=old||frailish||S.oh;
     const lowS=sbp<120||(geri&&hasHome&&S.hs<120), lowD=dbp<60||(geri&&hasHome&&S.hd<60);
-    const cvLow=ckd&&!ckdLess&&!relT&&x.cvExtra&&sbp>=110&&dbp>=60;   // the CKD target of 120/80 is an exception to the floor
-    const reduce=geri?(lowS||lowD||((frailish||S.oh)&&sbp<130)||(S.oh&&status==='ctrl')):(cadAny&&dbp<60);
-    const below=!cvLow&&(sbp<120||dbp<floorD);
-    const main=it(O.decision,status==='dlow'?'SBP '+decS+', כבר מתחת ל-'+low+': לא להגביר טיפול בגלל ה-DBP לבדו ('+(outKnown?outTx:'DBP '+dbp)+').':crit.length?'ביעד, אבל צריך לשנות את המשלב.':'ביעד. להמשיך את הטיפול.',status==='dlow'?'החלטה; '+P('52, 96'):P(13),'key');
+    const cvLow=ckd&&!ckdLess&&!relT&&x.cvExtra&&sbp>=110&&dbp>=70;   // the CKD target of 120/80 is an exception to the systolic floor only (v17.3)
+    const reduce=geri?(lowS||lowD||((frailish||S.oh)&&sbp<130)||(S.oh&&(status==='ctrl'||status==='demd'))):(cadAny&&dbp<60);
+    const below=!cvLow&&(sbp<120||dbp<70);   // v17.3: 120/70 at every age
+    const main=it(O.decision,status==='dlow'?'SBP '+decS+', כבר מתחת ל-'+low+': לא להגביר טיפול בגלל ה-DBP לבדו ('+(outKnown?outTx:'DBP '+dbp)+').':status==='dckd'?'CKD: SBP ביעד ורק ה-DBP 81-84 ('+(outKnown?outTx:'DBP '+dbp)+'). לא מוסיפים תרופה כדי להוריד 5 ממ״כ.':status==='demd'?'דמנציה, DBP '+dbp+': כל מקרה לגופו, בלי הגברה אוטומטית. ההנחיה מכוונת לסביבות 140-150/70-80.':crit.length?'ביעד, אבל צריך לשנות את המשלב.':'ביעד. להמשיך את הטיפול.',status==='dlow'?'החלטה; '+P('52, 96'):status==='dckd'?'החלטה; '+P('52, 139'):status==='demd'?'החלטה; '+P(94):P(13),'key');
     if(cadAny&&dbp<60) it(O.decision,'מחלה כלילית ו-DBP מתחת ל-60: לשקול הפחתת טיפול, בגלל הזילוח הכלילי.',P(222),'warn');
     if(below&&(old||frailish)) it(O.decision,'מתחת ל-120/70 במבוגר, בשבריריות או בדמנציה: לשקול הפחתת טיפול.',P('93, 96'),reduce?'':'warn');
-    else if(below) it(O.decision,'מתחת לרצפה של 120/'+floorD+': לשאול על תסמיני ל״ד נמוך, ולשקול הפחתה.',floorD===60?'החלטה; '+P('92, 222'):P('52, 222'),'');
+    else if(below) it(O.decision,'מתחת לרצפה של 120/70: לשאול על תסמיני ל״ד נמוך, ולשקול הפחתה.',P('52, 222'),'');
     if(frailish&&(sbp<130||S.oh)) it(O.decision,'שבריריות או דמנציה עם SBP מתחת ל-130 או OH: לשקול הפחתה הדרגתית.',P('93-94'),reduce?'':'warn');
     if(old&&!frailish&&sbp>139) it(O.decision,'מגיל 80, בשלב ראשון ביעד (140-150). אם נסבל, אפשר לרדת ל-130-139.',P(52));
     it(O.decision,'להפחית טיפול אפשר רק בהדרגה. לא בסיכון גבוה, ב-HMOD או ביל״ד שהתפתח מהר.',P(87));
     if(S.hfref) it(O.plan,'HFrEF: גם כשל״ד ביעד, לוודא שהטיפול באי-ספיקת הלב שלם: ACEi/ARB/ARNI, BB, MRA ו-SGLT2i.',P('70, 222')+'; החלטה');
     const atHome=geri&&hasHome&&!(sbp<120||dbp<60)&&(lowS||lowD);
-    O.belowTx=atHome?'בבית '+S.hs+'/'+S.hd+', מתחת לרצפה של 120/70':lowS||lowD||below?'ל״ד '+O.bp+', מתחת לרצפה של 120/'+floorD:'';
+    O.belowTx=atHome?'בבית '+S.hs+'/'+S.hd+', מתחת לרצפה של 120/70':lowS||lowD||below?'ל״ד '+O.bp+', מתחת לרצפה של 120/70':'';
     const why=O.belowTx?'':S.oh?'OH תסמיני. ':'שבריריות או דמנציה עם SBP מתחת ל-130. ';
     const bpTx=reduce||below?'ל״ד '+O.bp+', מתחת לרצפה.':'ל״ד ביעד.';
     let lab;
     if(crit.length&&/^(HFrEF, )?דופק/.test(crit[0].t)&&!reduce){ hero(O,S.hfref&&S.t_bb&&!S.t_ndhp?'להפחית מינון BB':'להפחית '+(S.t_bb?'BB':'NDHP')+', או להפסיק בהדרגה',S.hfref&&S.t_bb&&!S.t_ndhp?'דופק '+S.hr+' ב-HFrEF: להפחית, לא להפסיק. אק״ג, ולעדכן קרדיולוג. '+bpTx:'דופק '+S.hr+'. '+bpTx,{i:crit[0],used:[main]}); lab='דופק איטי: להפחית מינון'; }
+    else if(crit.length&&/^ונלפקסין/.test(crit[0].t)&&!reduce){ hero(O,'לבדוק איזה CCB','ונלפקסין עם אמלודיפין אסור. אם זה אמלודיפין או לבאמלודיפין: '+ccbAlt(x)+'. '+bpTx,{i:crit[0],used:[main]}); lab='לבדוק איזה CCB'; }   // v17.3
     else if(crit.length){ hero(O,'לשנות את המשלב',noEnd(crit[0].t)+'. '+bpTx,{i:crit[0],used:[main]}); lab='לשנות משלב'; }
     else if(reduce){ hero(O,'לשקול הפחתת טיפול',(geri?why:'מחלה כלילית ו-DBP מתחת ל-60. ')+'בהדרגה, עם מדידה בעמידה.',{i:O.decision.find(i=>/לשקול הפחת/.test(i.t))||main,used:[main]}); lab='לשקול הפחתה'; O.below=true; }
     else if(status==='dlow'){ hero(O,'לא להגביר טיפול',(outKnown?outTx.charAt(0)+outTx.slice(1)+': ':'')+'SBP '+decS+' כבר מתחת ל-'+low+', גם אם ה-DBP '+dTx+'. לוודא גודל שרוולית'+(hasHome?'.':', ולמדוד בבית.'),{i:main}); lab='לא להגביר'; }
+    else if(status==='dckd'){ hero(O,'לא להגביר טיפול','CKD: SBP ביעד, ורק ה-DBP מעל 80 ('+(outKnown?outTx:dbp)+'). לא מוסיפים תרופה כדי להוריד 5 ממ״כ.',{i:main}); lab='לא להגביר'; }   // v17.3
     else if(below){ hero(O,'להמשיך, ולשאול על תסמינים','סחרחורת, נפילות או OH: להפחית טיפול. בלי תסמינים: אפשר להמשיך.',{i:O.decision.find(i=>/מתחת לרצפה/.test(i.t))||main,used:[main]}); lab='מתחת לרצפה'; O.below=true; }
+    else if(status==='demd'){ hero(O,'לא להגביר אוטומטית','דמנציה, DBP '+dbp+': כל מקרה לגופו, לפי תפקוד, OH, נפילות, תחלואה וריבוי תרופות. בהנחיה: סביב 140-150/70-80.',{i:main}); lab='יעד פרטני'; }   // v17.3
     else { O.ladder=true; hero(O,'ביעד. להמשיך',outKnown?(oS||oD?outTx+', מעט מעל '+T.hs+'/'+T.hd+': לעקוב.':'גם במרפאה וגם '+(hm?'בבית':'בהולטר')+'.'):'',{i:main}); lab='מאוזן'; }
     cardioRenalProtection(x);
     followTreated(x,O.plan.length>0||reduce); finishTreated(x,lab); return;
@@ -1471,13 +1578,17 @@ function treatedBranch(x){
   if(S.adh!=='ok') it(O.decision,'קודם לבדוק היענות: נתוני ניפוק, ספירת טבליות, שיחה לא שיפוטית. אי-היענות היא הסיבה השכיחה לעמידות מדומה.',P('82, 88'),'');
   it(O.decision,'לוודא טכניקת מדידה, צריכת מלח ותרופות מעלות ל״ד.',P('82-83'));
 
-  const k0=O.plan.length;
+  const k0=O.plan.length, crit0=O.plan.find(i=>i.l==='crit');
+  /* v17.3 (user decisions, 23.12.2026): only "consider" when SBP is a little over the target and the DBP is already below 70, and in dementia below 160 */
+  const sDec=status==='muh'&&outSBP<999?outSBP:decS, softD=!severe&&!S.hfref&&S.dementia&&sDec<160, softL=!severe&&!S.hfref&&!own&&dbp<70&&!oD&&sDec<140, soft=(x.cad60||softD||softL)&&!(x.preg==='nocontra'&&onRASMRA(S));
+  x.softUp=soft;
+  if(status!=='verify') lowDbp(x,softL?'':'warn');
   escalate(x);
   cardioRenalProtection(x);
   const stops=severe?[]:stopFirst(S), poor=S.adh==='poor', nx=x.next||{h:'להגביר טיפול',s:''}, nl=noEnd(nextLine(nx));
-  const cond=again?'אם נשאר גבוה:':status==='verify'?'אם הולטר גבוה:':stops.length?'אם עדיין מעל היעד אחרי ההפסקה:':poor?'אם עדיין מעל היעד עם היענות טובה:':needHome?(status==='dcons'?'אם גם בבית ה-DBP גבוה:':'אם חוסר האיזון יאושר במדידות ביתיות:'):status==='dcons'?'אם מגבירים:':'';
+  const cond=again?'אם נשאר גבוה:':status==='verify'?'אם הולטר גבוה:':stops.length?'אם עדיין מעל היעד אחרי ההפסקה:':poor?'אם עדיין מעל היעד עם היענות טובה:':needHome?(status==='dcons'?'אם גם בבית ה-DBP גבוה:':'אם חוסר האיזון יאושר במדידות ביתיות:'):status==='dcons'||soft?'אם מגבירים:':'';
   if(cond) O.plan.splice(k0,0,{t:cond,r:P('9, 88'),l:'key',ext:false});
-  const used=O.plan.filter(i=>i.t===cond||i===nx.i), rest=()=>cond.replace(/:$/,'')+': '+(status==='dcons'&&needHome?'לשקול ':'')+nl+'.';
+  const used=O.plan.filter(i=>i.t===cond||i===nx.i), rest=()=>cond.replace(/:$/,'')+': '+((status==='dcons'&&needHome)||(soft&&cond!=='אם מגבירים:')?'לשקול ':'')+nl+'.';
   const onlyAlc=stops.length===1&&stops[0]==='אלכוהול';
   let lab='להגביר טיפול';
   if(again){ hero(O,'מדידות חוזרות, או הולטר','לא מצב חירום: אין תסמינים. למדוד שוב אחרי מנוחה, ולחפש סיבה הפיכה: כאב, חרדה, תרופות שהופסקו.',{then:rest(),i:main,used}); O.askRep='180/110'; lab='מדידות חוזרות או הולטר'; }
@@ -1488,6 +1599,8 @@ function treatedBranch(x){
   } else if(poor){ const ai=O.decision.find(i=>/^קודם לבדוק היענות/.test(i.t)); hero(O,'קודם לטפל בהיענות','היענות חלקית. ניפוק, ספירת טבליות, שיחה לא שיפוטית, ומשטר פשוט ככל האפשר.',{then:rest(),i:ai,used:used.concat(main)}); lab='היענות לפני הגברה'; }
   else if(needHome){ hero(O,'לאשר בבית לפני הגברה',(status==='dcons'?'SBP ביעד, ורק ה-DBP '+dbp+' '+dTx+'. ':'')+'מדידות בית 4-7 ימים, או הולטר ל״ד.',{then:rest(),i:main,used}); lab='לאשר בבית, ואז להגביר טיפול'; }
   else if(status==='dcons'){ hero(O,'לשקול הגברה',(outKnown?outTx+': ':'')+'SBP ביעד, ורק ה-DBP '+dTx+'. קודם היענות, מלח וטכניקת מדידה.',{then:rest(),i:main,used}); lab='לשקול הגברה'; }
+  else if(soft&&crit0){ hero(O,'לשנות את המשלב',noEnd(crit0.t)+'.',{then:'אחר כך להעריך שוב, לפני הגברה.',i:crit0,used:used.concat(main)}); lab='לשנות משלב'; }   // v17.3
+  else if(soft){ hero(O,'לשקול הגברה',(outKnown?outTx+'. ':'')+(x.cad60?'מחלה כלילית, וה-DBP כבר '+dbp+': רק אחרי הערכה קרדיולוגית. ההנחיה מבקשת לשמור מעל 60.':softD?'דמנציה: כל מקרה לגופו, לפי תפקוד, OH, נפילות, תחלואה וריבוי תרופות.':'SBP מעט מעל היעד, אבל ה-DBP כבר '+dbp+', ולא יורדים מתחת ל-70.'),{then:rest(),i:main,used:used.concat(x.lowI||[])}); lab='לשקול הגברה'; }
   else { O.ladder=true; hero(O,nx.h,nx.s,{then:O.resist?(/מומחה/.test(nx.h+nx.s)?'במקביל: בירור יל״ד שניוני.':'במקביל: הפניה למומחה ליל״ד ובירור יל״ד שניוני.'):severe&&stopFirst(S).length?'במקביל להפסיק: '+andList(stopFirst(S))+'.':S.adh==='ok'?'':'לפני שמוסיפים: היענות, טכניקת מדידה ומלח.',i:nx.i||main,used:[nx.i].filter(Boolean)}); }
   followTreated(x,true);
   finishTreated(x,lab);
@@ -1535,7 +1648,7 @@ function escalate(x){
   const rasNow=S.t_arb||F.noACE?'ARB':'ACEi', thzOK=!F.gout&&!F.naThz&&!F.loopInstead;
   const tail=()=>{ if(ndhpSwap&&!O.drugs.includes('ccb')) O.drugs.unshift('ccb'); bbIndications(x); };
   if(n===0){
-    initialRegimen(x,'drug',false);
+    initialRegimen(x,'drug',!!x.softUp);   // v17.3
     it(O.plan,'אין תרופת קו ראשון במשלב, ולכן מתחילים כמו באבחנה חדשה.',P(66));
     return;
   }
@@ -1717,10 +1830,12 @@ const XSRC={
  bmj13:{tag:'BMJ 2013',title:'Concurrent use of diuretics, angiotensin converting enzyme inhibitors, and angiotensin receptor blockers with non-steroidal anti-inflammatory drugs and risk of acute kidney injury',cite:'Lapi F, et al. BMJ 2013;346:e8525',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3541472/'},
  lactmed:{tag:'LactMed',title:'Drugs and Lactation Database (LactMed): Hydrochlorothiazide',cite:'NLM / NICHD, revised September 2025',url:'https://www.ncbi.nlm.nih.gov/books/NBK500965/'},
  ramipril:{tag:'עלון Ramipril',title:'Ramipril 10 mg tablets: Summary of Product Characteristics',cite:'emc (medicines.org.uk), last updated 9 January 2025',url:'https://www.medicines.org.uk/emc/product/10157/smpc'},
+ isn24:{tag:'האיגוד לנפרולוגיה 2024',title:'מניעה, אבחון וטיפול במחלת כליות כרונית. נייר עמדה',cite:'האיגוד הישראלי לנפרולוגיה ויתר לחץ דם, 2024',url:'https://www.isnh.org.il/images/CKD-guidelines.pdf'},
+ sal26:{tag:'סל 2026',title:'חוזר המנהל הכללי 2/2026: הרחבת סל שירותי הבריאות',cite:'משרד הבריאות, 8 במרץ 2026',url:'https://www.gov.il/BlobFolder/policy/mk02-2026/he/files_circulars_mk_mk02-2026.pdf'},
  kerendia:{tag:'עלון Kerendia',title:'Kerendia (finerenone): Summary of Product Characteristics',cite:'EMA, EPAR: Summary of Product Characteristics',url:'https://www.ema.europa.eu/en/medicines/human/EPAR/kerendia'}
 };
 // name in the tool's reference text -> source ids (longest first)
-const XKEYS=[['ADA 2027',['ada27']],['KDIGO 2024',['kdigo24']],['ESC 2024',['esc24']],['ESH 2023',['esh23']],['AFP 2023',['afp23']],['NICE NG136',['nice136']],['NICE NG201',['nice201']],['SIGN 147',['sign147']],['BMJ 2013',['bmj13']],['LactMed',['lactmed']],['עלון Ramipril',['ramipril']]];
+const XKEYS=[['האיגוד לנפרולוגיה 2024',['isn24']],['סל 2026',['sal26']],['ADA 2027',['ada27']],['KDIGO 2024',['kdigo24']],['ESC 2024',['esc24']],['ESH 2023',['esh23']],['AFP 2023',['afp23']],['NICE NG136',['nice136']],['NICE NG201',['nice201']],['SIGN 147',['sign147']],['BMJ 2013',['bmj13']],['LactMed',['lactmed']],['עלון Ramipril',['ramipril']]];
 const XLBL=[
  ['ההנחיה לא מפרטת','ההנחיה הישראלית לא מתייחסת למצב הזה במפורש.'],
  ['פרקטיקה מקובלת','נוהג קליני מקובל, בלי מקור ספציפי.'],
@@ -1745,6 +1860,12 @@ const XNOTE=[
  ['kdigo24',/נפרולוג/,'נקודת פרקטיקה 5.1.1: בין הסיבות להפניה לנפרולוגיה: eGFR מתחת ל-30, או ACR מעל 700 שאינו מוסבר בסוכרת מטופלת.'],
  ['kdigo24',/SGLT2i/,'המלצות 3.7.1-3.7.3: SGLT2i ב-eGFR 20 ומעלה (סוכרת סוג 2 עם CKD; CKD עם ACR 200 ומעלה או אי-ספיקת לב; eGFR 20-45 גם עם ACR נמוך יותר). אפשר להמשיך מתחת ל-20 עד דיאליזה או השתלה.'],
  ['kdigo24',/finerenone|קרנדיה/,'המלצה 3.8.1: nsMRA בסוכרת סוג 2 עם eGFR מעל 25, K תקין ואלבומינוריה (מעל 30 מ״ג/ג׳) למרות RASi במינון מרבי נסבל.'],
+ ['isn24',/SGLT2i/,'סעיפים 2.3.1.1-2.3.1.2: SGLT2i מומלץ ב-CKD, עם סוכרת ובלעדיה: ב-eGFR 20-45 בלי תלות באלבומינוריה, וב-eGFR 45-90 מ-ACR 200.'],
+ ['isn24',/finerenone|קרנדיה/,'סעיף 2.4.1.1: לפני finerenone צריך גם חוסם RAS במינון המרבי הנסבל וגם SGLT2i. עוד תנאים: אשלגן תקין, eGFR 25 ומעלה ו-ACR מעל 30.'],
+ ['isn24',/אלבומינוריה[: ]|הבחירה הראשונה/,'סעיף 2.2.1: בפרוטאינוריה מעל 500 מ״ג ליממה מומלץ חוסם RAS במינון המרבי הנסבל. סעיף 3.3.1: ביל״ד עם CKD חוסם RAS הוא הבחירה הראשונה, עם סוכרת ובלעדיה.'],
+ ['kdigo24',/אלבומינוריה: |אלבומינוריה בלי/,'המלצות 3.6.1-3.6.3: ACEi או ARB ב-CKD עם אלבומינוריה, בלי תנאי של ל״ד גבוה. ההמלצה חזקה ב-A3, ובסוכרת גם ב-A2; ב-A2 בלי סוכרת היא חלשה.'],
+ ['kdigo24',/^אין אלבומינוריה|^לבדוק ACR/,'נקודת פרקטיקה 3.6.6: ב-CKD בלי אלבומינוריה (A1) שוקלים RASi בהתוויה ספציפית, למשל יל״ד או אי-ספיקת לב עם מקטע פליטה ירוד. באלבומינוריה: המלצות 3.6.1-3.6.3, בלי תנאי של ל״ד גבוה.'],
+ ['sal26',/./,'נספח ב, פריט 39: CKD הקשורה בסוכרת סוג 2, דרגות 3-4. ACR 300 ומעלה עם eGFR 25-90, או ACR 100-300 עם eGFR 25-60. נדרש טיפול ב-SGLT2i שלא הביא ליעד, או מצב שאי אפשר לתת אותו.'],
  ['ada27',/finerenone|קרנדיה/,'המלצה 11.13: בסוכרת עם CKD ואלבומינוריה מומלץ nsMRA שיעילותו הוכחה, ב-eGFR 25 ומעלה, עם בדיקת K חודש אחרי ההתחלה.'],
  ['afp23',/./,'אבחנה לפי ממוצע של 3 ביקורים או יותר, אלא אם ל״ד מעל 180/110, או מעל 160/100 עם עדות לנזק לאיברי מטרה.'],
  ['lactmed',/./,'הידרוכלורותיאזיד עד 50 מ״ג ליום מקובל בהנקה. דיורזה חזקה במינון גבוה עלולה להפחית את ייצור החלב.'],
@@ -1846,45 +1967,48 @@ const RULES=[
  ['אישור אבחנה','מדידות ביתיות חוזרות (כולל ABPM) או שני ביקורים נפרדים.','החלטה; '+P('6, 8, 11, 50')],
  ['אבחנה בביקור ראשון','180/110 ומעלה, או 160/100 ומעלה עם HMOD, שנשארו גם במדידות חוזרות באותו ביקור. בהנחיה הישראלית: רק 180/110 בסוכרת עם רקע CV.','AFP 2023; החלטה; '+P(197)],
  ['ל״ד חמור לא תסמיני','לא למיון. קודם מדידות חוזרות או הולטר. סיבה הפיכה, טיפול פומי, ירידה של 10-20% ב-24-48 שעות, בלי ניפדיפין תת-לשוני, ביקור תוך שבועיים.',P('64, 183-188')],
- ['התחלת טיפול, כללי','מדרגה 1 מיד, בלי קשר לסיכון. חריג: 140-149/90-94 עם סיכון נמוך, 3 חודשי אורח חיים. ל״ד גבוה מחוץ למרפאה בחריג הזה, או MH בסיכון נמוך-בינוני: בלי ABPM, סיסטולי בבית עד 150, ABPM לפני החלטה; מעל 150, לשקול מונותרפיה ו/או ABPM. עם ABPM: גבוה, מונותרפיה; תקין, מעקב. MH בסיכון גבוה: להתחיל טיפול או לאשר ב-ABPM.','פרק 6, '+P(50)+'; החלטה'],
- ['ל״ד 130-139/80-89 עם סיכון גבוה','טיפול מיד. מחלה כלילית: מ-130/80. אחרי שבץ בלבד: לא בטווח הזה. DBP 80-84 עם SBP מתחת ל-130 לא מפעיל את המסלול (בסיווג זה ל״ד תקין).',P('50-52')+'; החלטה'],
- ['סוכרת או CKD','140/90 ומעלה: מיד (בסוכרת שתי תרופות). 130-139/80-89: תרופה מיד, במקביל לאורח חיים, כמו בשלושת הפרקים (ב-ESC 2024: קודם 3 חודשי אורח חיים). DBP 80-84 עם SBP מתחת ל-130: לא מפעיל (החלטה).','החלטה; '+P('52, 139, 201')+'; ESC 2024'],
- ['גיל 80 ומעלה, סף','140-160 לפי שבריריות ותחלואה. SBP 160 ומעלה: לטפל. 140-159: עם מחלת כליה, לב או שבץ לטפל, אחרת לשקול. אובדן ADL חלקי: מעל 160, או ל״ד חמור (180/110 ומעלה). אובדן קשה: פרטני. מתחת ל-140: בלי תרופה.',P('51, 92-93, 96')+'; החלטה'],
+ ['התחלת טיפול, כללי','מדרגה 1 מיד, בלי קשר לסיכון, לפי עמ׳ 50 (בעמ׳ 64 כתוב 3-6 חודשי אורח חיים בסיכון נמוך-בינוני, והכלי לא הולך לפיו). חריג מעמ׳ 50: 140-149/90-94 עם סיכון נמוך, אפשר לשקול קודם 3 חודשי אורח חיים. ל״ד גבוה מחוץ למרפאה בחריג הזה, או MH בסיכון נמוך-בינוני: בלי ABPM, סיסטולי בבית עד 150, ABPM לפני החלטה; מעל 150, לשקול מונותרפיה ו/או ABPM. עם ABPM: גבוה, מונותרפיה; תקין, מעקב. MH בסיכון גבוה: להתחיל טיפול או לאשר ב-ABPM.','פרק 6, '+P('50, 64')+'; החלטה'],
+ ['ל״ד 130-139/80-89 עם סיכון גבוה','תרופה אחת מיד מ-130 סיסטולי או מ-80 דיאסטולי, גם כשהסיסטולי מתחת ל-130: סוכרת, מחלה כלילית, אי-ספיקת לב, PAD, HMOD, FH או סיכון גבוה. לא יורדים מתחת ל-120/70: SBP מתחת ל-120 (בשבריריות או ב-OH: מתחת ל-130), לא מתחילים בגלל ה-DBP לבדו; SBP 130-139 עם DBP מתחת ל-70, לשקול. אחרי שבץ בלבד: לא בטווח הזה.',P('50-52')+'; החלטה'],
+ ['גיל 65-79 עם 130-139/80-89','סיכון גבוה לפי חישוב בלבד (SCORE2), בלי מחלת רקע ובלי HMOD: לשקול תרופה. תקין מחוץ למרפאה: בלי תרופה. בפרק המבוגרים הסף הוא 140/90, ובפרק 6 טיפול מיד בסיכון גבוה.','החלטה; '+P('50-51, 92')],
+ ['סוכרת','140/90 ומעלה: שתי תרופות מיד. מ-130 סיסטולי או מ-80 דיאסטולי: תרופה אחת מיד, במקביל לאורח חיים (ב-ESC 2024: קודם 3 חודשי אורח חיים).',P('52, 201')+'; ESC 2024'],
+ ['CKD','הסף 130/80 לפי פרק 6. פרק הכליות מציע 140/90, כהצעה ולא כהמלצה. SBP מתחת ל-130 ו-DBP 80-84: לא מתחילים ולא מוסיפים תרופה כדי להוריד 5 ממ״כ. אלבומינוריה: ACEi או ARB להגנה על הכליה, בלי קשר לל״ד. כשנותנים תרופה אחת ב-CKD: ACEi או ARB.','החלטה; האיגוד לנפרולוגיה 2024; KDIGO 2024; '+P('52, 139, 142')],
+ ['גיל 80 ומעלה, סף','140-160 לפי שבריריות ותחלואה. SBP 160 ומעלה: לטפל. 140-159: עם מחלת כליה, לב או שבץ לטפל, אחרת לשקול. בעמ׳ 93 קשיש עצמאי מושווה לגיל 65-79, והכלי נשאר ב״לשקול״. אובדן ADL חלקי: מעל 160, או ל״ד חמור (180/110 ומעלה). אובדן קשה: פרטני. מתחת ל-140: בלי תרופה.',P('51, 92-93, 96')+'; החלטה'],
  ['יעד','במרפאה 130/80, בבית ובניטור יום מתחת ל-130/80, בלילה מתחת ל-120/70.',P(13)],
- ['רצפה','עד גיל 65: 120/70 (עמ׳ 52). גיל 65-79: 120/60, לפי פרק המבוגרים (עמ׳ 92). בעמ׳ 52 ו-96 כתוב 120/70, והכלי הולך לפי הפרק הייעודי לגיל. שבריריות או דמנציה בגיל 65-79: 120/70, כמו מגיל 80 (החלטה). מגיל 80: מתחת ל-120/70 לשקול הפחתה, DBP 60-69 בזהירות. שבריריות או דמנציה: הפחתה הדרגתית מתחת ל-130 או ב-OH. מחלה כלילית: DBP מעל 60 והורדה איטית. CKD עם סיכון CV: מתחת ל-120/80 כחריג. בכל ערך: להפחית בתסמיני תת-זילוח.','החלטה; '+P('52, 92-94, 96, 140, 222')],
- ['דמנציה','כמו שבריריות בכל גיל: יעד סביב 140-150/70-80, מונותרפיה, מדידה בעמידה.','החלטה; '+P(94)],
- ['יעד מגיל 80','לפי שבריריות ותפקוד: עצמאי 140-150, ואם נסבל 130-139 עם DBP 70 לפחות. שברירי או אובדן ADL חלקי 140-150. דמנציה 140-150/70-80. אובדן קשה: פרטני. גובר על יעדי סוכרת ו-CKD.','החלטה; '+P('52, 93-94, 96')],
- ['יעד ב-CKD','מתחת ל-130/80. עם סיכון CV נוסף: לשקול מתחת ל-120/80, כחריג לרצפה 120/70. שבריריות, OH או eGFR מתחת ל-30: מתחת ל-140/90.',P('52, 140-141')],
+ ['רצפה','120/70 בכל גיל. בפרק המבוגרים (עמ׳ 92) כתוב 120/60 לגיל 65-79, והכלי נשאר ב-70. SBP מעל היעד ו-DBP כבר מתחת ל-70: עד SBP 139 לשקול, בלי הגברה אוטומטית; מ-140 להוריד לאט, עם אזהרה. מגיל 80, בשבריריות ובדמנציה: מתחת ל-120/60, או SBP מתחת ל-130 בשבריריות או ב-OH, לשקול הפחתה. מחלה כלילית עם DBP מתחת ל-60: ביעד, לשקול הפחתה; מעל היעד, הערכה קרדיולוגית לפני תרופה (הערכה של הכלי). CKD עם סיכון CV: SBP מתחת ל-120 כחריג, אבל לא DBP מתחת ל-70. בכל ערך: להפחית בתסמיני תת-זילוח.','החלטה; '+P('52, 92-94, 96, 140, 222')],
+ ['דמנציה','כל מקרה לגופו, לפי תפקוד, OH, נפילות, תחלואה וריבוי תרופות. ההנחיה מכוונת לסביבות 140-150/70-80, כמו בשבריריות, עם מדידה בעמידה. בכלי: מתחת ל-140/90 לא מתחילים תרופה, עד SBP 159 לשקול, ומ-160 תרופה אחת בזהירות. בטיפול: מתחת ל-160 בלי הגברה אוטומטית, גם לא בגלל DBP של 81-89.','החלטה; '+P('94, 96')],
+ ['יעד מגיל 80','לפי שבריריות ותפקוד: עצמאי 140-150, ואם נסבל 130-139 עם DBP 70 לפחות. שברירי או אובדן ADL חלקי 140-150. דמנציה: כל מקרה לגופו. אובדן קשה: פרטני. גובר על יעדי סוכרת ו-CKD.','החלטה; '+P('52, 93-94, 96')],
+ ['יעד ב-CKD','מתחת ל-130/80. עם סיכון CV נוסף: לשקול SBP מתחת ל-120, כחריג לרצפה הסיסטולית, ולא DBP מתחת ל-70. שבריריות, OH או eGFR מתחת ל-30: מתחת ל-140/90.',P('52, 140-141')+'; החלטה'],
  ['WCH עם סיכון גבוה או HMOD','ABPM לאישור, ואז לשקול מונותרפיה.','החלטה; '+P('9, 12')],
  ['היצרות דו״צ או בכליה יחידה','בלי חוסמי RAS (ACEi, ARB): סכנת AKI. בהנחיה זה מופיע להיצרות דו״צ (עמ׳ 72). כליה יחידה נוספה לפי עלון Ramipril. ב-Ramipril פועלים לפי עלון היצרן, ובו שני המצבים הם התווית נגד. ביל״ד רנו-וסקולרי ההנחיה ממליצה על ACEi/ARB כקו ראשון, עם מעקב קריאטינין ו-K אחרי 1-2 שבועות (עמ׳ 156-157). היצרות חד-צדדית עם כליה שנייה: ACEi/ARB מותרים, עם אזהרה שההיצרות עלולה להתקדם לדו״צ. עליית קריאטינין מעל 30%: להפסיק ולשלול היצרות דו״צ (עמ׳ 71). CCB ומשתן, ובעמידות או בצקת ריאות חוזרת: הפניה לשקילת רה-וסקולריזציה (עמ׳ 157). תרופה שלישית (ספירונולקטון, BB, אלפא) מוצעת רק כשהכללים שלה מתקיימים: K, eGFR, אסתמה, NDHP ותרופות קיימות.','החלטה; '+P('71-72, 156-157')+'; עלון Ramipril'],
  ['אנגיואדמה או שיעול מ-ACEi','אנגיואדמה: לא ACEi. ARB רק 6 שבועות אחרי, ואנגיואדמה נדירה גם בו. שיעול: לשלול גורמים אחרים לשיעול, ואז ניסיון מעבר ל-ARB, בלי המתנה. בטבלה 2 (עמ׳ 71) ההערה על 6 שבועות יושבת בין שורת השיעול לשורת האנגיואדמה, והכלי משייך אותה לאנגיואדמה (החלטה).','החלטה; '+P(71)],
  ['אלקטרוליטים','Na מתחת ל-135 או K מתחת ל-3.5: אזהרה בולטת על משתנים. היפונתרמיה מתיאזיד: להפסיק ולבחור חלופה; משתן לולאה רק באי-ספיקת לב. K מעל 5: לא להתחיל ACEi/ARB עד בדיקה חוזרת ובירור, ולא MRA. Na מתחת ל-130: לא להתחיל תיאזיד ולברר; 130-134: זהירות.','החלטה; '+P('63, 71, 73')],
  ['תסמינים חריפים','אפשר לסמן בכל ל״ד. מ-180/110, ובהריון או אחרי לידה מ-140/90, השאלה מופיעה לפני ההמלצה. הריון או אחרי לידה עם תסמין ול״ד 140/90 ומעלה: חשד לרעלת, הפניה דחופה למיון יולדות. תסמין חריף מתחת ל-180/110: הערכה דחופה של התסמין עצמו.','החלטה; '+P('183-184, 245-246, 249')],
  ['הנקה במטופלת שכבר מקבלת טיפול','הגברה רק מתוך הרשימה הבטוחה: אמלודיפין, ניפדיפין, מתילדופה, קפטופריל ואנלפריל. ARB: לשקול מעבר לאנלפריל או קפטופריל.','החלטה; '+P(249)],
- ['ל״ד 130-139/80-89 במרפאה, תקין מחוץ למרפאה','ABPM לפני החלטה על טיפול. ABPM תקין: בלי תרופה, מעקב שנתי.','החלטה; '+P('9, 12')],
+ ['ל״ד 130-139/80-89 במרפאה, תקין מחוץ למרפאה','כשהיינו מתחילים תרופה: ABPM לפני החלטה. ABPM תקין: בלי תרופה, מעקב שנתי. כשרק שוקלים תרופה (גיל 65-79 לפי חישוב בלבד, או DBP מתחת ל-70): מדידות בית תקינות מספיקות כדי לא להתחיל.','החלטה; '+P('9, 12')],
  ['הערכת תפקוד','גיל 65-79: שאלה אם צריך הערכת ADL. מגיל 80: שדה תפקוד שקובע סף ויעד.',P('91, 93, 95-96')],
- ['מונו מול שילוב','מונותרפיה: SBP 140-150 עם סיכון נמוך, גיל 80 ומעלה, או שבריריות. אחרים: שתי תרופות, עדיף בכדור אחד.',P(65)],
+ ['מונו מול שילוב','מונותרפיה: SBP 140-150 עם סיכון נמוך, גיל 80 ומעלה, או שבריריות. ל״ד 130-139/80-89 עם סיכון גבוה: תרופה אחת. אחרים: שתי תרופות, עדיף בכדור אחד.',P(65)+'; ESC 2024'],
  ['תרופה ראשונה מגיל 85 או בשבריריות','CCB או RAS, אחר כך משתן במינון נמוך. לא BB ולא אלפא כקו ראשון.','החלטה; '+P(93)+'; ESC 2024'],
  ['יל״ד עמיד','לא ביעד 130/80 על ACEi/ARB + CCB + משתן במינון מרבי, 3-6 חודשים, באישור ABPM/HBPM. משתן לולאה נספר רק ב-eGFR מתחת ל-45; מעל זה להחליף ל-thiazide-like.',P('8, 82, 84')+'; החלטה'],
  ['תרופה רביעית','K עד 4.5 ו-eGFR מעל 45: ספירונולקטון 12.5-25 עד 50 (ב-eGFR 30-45 בזהירות; מתחת ל-30 להימנע בשגרה). דופק מעל 80: BB. דופק מתחת ל-60 ו-K מעל 4.5: אלפא.','החלטה; ESC 2024; '+P('63, 73, 83-84')],
- ['הגנה כלייתית: קרנדיה ו-SGLT2i','SGLT2i ב-eGFR 20 ומעלה, לפי KDIGO 2024: סוכרת סוג 2 עם CKD, CKD עם ACR 200 ומעלה, או CKD עם אי-ספיקת לב. ב-eGFR 20-45 בלי אלה: המלצה חלשה יותר. בסוכרת סוג 2 עם CKD ואלבומינוריה על RAS מרבי (eGFR 25 ומעלה ו-K עד 4.8, ללא MRA סטרואידלי): לשקול finerenone (קרנדיה).','KDIGO 2024; ADA 2027; '+P(143)],
+ ['הגנה כלייתית: קרנדיה ו-SGLT2i','SGLT2i ב-CKD, התחלה ב-eGFR 20 ומעלה: סוכרת סוג 2, ACR 200 ומעלה, אי-ספיקת לב, או eGFR 20-45 גם בלי אלבומינוריה (מומלץ לפי האיגוד הישראלי לנפרולוגיה; ב-KDIGO המלצה חלשה יותר). finerenone (קרנדיה) בסוכרת סוג 2 עם CKD ואלבומינוריה: רק אחרי ACEi/ARB במינון מרבי נסבל ואחרי SGLT2i, ב-eGFR 25 ומעלה ו-K עד 4.8, בלי MRA סטרואידלי. בסל 2026: ACR 300 ומעלה עם eGFR 25-90, או ACR 100-300 עם eGFR 25-60.','האיגוד לנפרולוגיה 2024; סל 2026; KDIGO 2024; ADA 2027; '+P(143)],
  ['BB באסתמה','להימנע. עם התוויה מחייבת: סלקטיבי ללב, עם אזהרה.','החלטה; '+P('70, 74')],
  ['ל״ד נמוך','SBP מתחת ל-90: ל״ד נמוך, לא "מיטבי". לחזור על המדידה ולשלול סיבה חריפה. במטופל: להפחית או לעצור טיפול.','החלטה'],
- ['יעד DBP מגיל 80','מגיל 80 ובדמנציה: DBP מתחת ל-90. מתחת לגיל 80: עד 80. SBP לפי היעד המקל של הגיל.','החלטה; '+P(52)],
- ['רק ה-DBP מעל היעד','SBP ביעד ו-DBP 81-89: לשקול הגברה, לא חובה (ב-ESC 2024 יעד DBP של 70-79 הוא class IIb). מגיל 80 ובדמנציה: DBP מתחת ל-90 הוא ביעד. SBP מתחת ל-120, או מתחת ל-130 מגיל 80 ובדמנציה: לא מגבירים בגלל DBP לבדו.','החלטה; ESC 2024; '+P('13, 52')],
- ['ל״ד בבית בטיפול','קובע בכל גיל. כשיש הולטר, ההולטר קובע. מגיל 80 ובדמנציה: יעד ביתי מתחת ל-145/85. CKD ביעד המקל: מתחת ל-135/85. גבוה במרפאה וביעד בבית: לא מגבירים. ביעד במרפאה וגבוה בבית: מגבירים (מגיל 80 ובדמנציה רק מ-150/90 בבית); אם SBP במרפאה מתחת ל-120, קודם ABPM.','החלטה; NICE NG136; '+P('9, 92')],
+ ['יעד DBP מגיל 80','מגיל 80 בלי דמנציה: DBP מתחת ל-90. בדמנציה: כל מקרה לגופו. מתחת לגיל 80: עד 80. SBP לפי היעד המקל של הגיל.','החלטה; '+P('52, 94')],
+ ['רק ה-DBP מעל היעד','SBP ביעד ו-DBP 81-89: לשקול הגברה, לא חובה (ב-ESC 2024 יעד DBP של 70-79 הוא class IIb). CKD בלי סוכרת, מחלת לב או סיבה אחרת, DBP 81-84: לא מוסיפים. מגיל 80: DBP מתחת ל-90 הוא ביעד. SBP מתחת ל-120, או מתחת ל-130 מגיל 80 ובדמנציה: לא מגבירים בגלל DBP לבדו.','החלטה; ESC 2024; '+P('13, 52')],
+ ['ל״ד בבית בטיפול','קובע בכל גיל. כשיש הולטר, ההולטר קובע. מגיל 80 ובדמנציה: יעד ביתי מתחת ל-145/85. CKD ביעד המקל: מתחת ל-135/85. גבוה במרפאה וביעד בבית: לא מגבירים. ביעד במרפאה וגבוה בבית: מגבירים (מגיל 80 רק מ-150/90 בבית, ובדמנציה לפי הכלל שלה); אם SBP במרפאה מתחת ל-120, קודם ABPM.','החלטה; NICE NG136; '+P('9, 92')],
  ['קודם לסלק סיבות','NSAIDs, גלולות עם אסטרוגן, נוגדי גודש, ליקוריץ׳, ממריצים או אלכוהול: להפסיק ולמדוד שוב לפני הוספת תרופה, חוץ מל״ד 180/110 ומעלה. היענות חלקית: קודם לטפל בה.','החלטה; '+P('82, 88, 175-176')],
+ ['ונלפקסין ואמלודיפין','אסור לשלב. ההנחיה ממליצה להימנע מהשילוב בגלל אינטראקציה במטבוליזם, ובכלי זה איסור. אם צריך CCB: לרקנידיפין או ניפדיפין ER. האיסור חל גם על לבאמלודיפין, תוספת של הכלי (אותה מולקולה).','החלטה; '+P(178)],
  ['ACEi ו-ARB','אף פעם לא יחד, ולא תוספת של האחד לשני. בכלי ACEi/ARB פירושו אחד מהשניים.','החלטה; '+P(65)],
  ['ל״ד 180/110 ומעלה בלי תסמינים','קודם שאלה על תסמינים. אין: מדידות חוזרות או הולטר לפני התחלה או הגברה של טיפול, גם כשהבית תקין. ערך שנשאר במדידות חוזרות באותו ביקור, בשני ביקורים או מחוץ למרפאה: מטפלים.','החלטה; AFP 2023; '+P('9, 183')],
  ['הריון עם 140/90 ומעלה','קודם שאלה על תסמינים, כולל כאב חזק ברום הבטן. משבוע 20, או כשהשבוע לא ידוע: מיון יולדות היום, לשלילת רעלת. לפני שבוע 20: מרפאת היריון בסיכון, והתרופה בתיאום. 160/110 ומעלה או תסמין: דחוף. בבית נספר מ-135/85.','החלטה; NICE NG201; '+P('245-248')],
  ['HFrEF','קודם GDMT: ACEi/ARB/ARNI, BB, MRA ו-SGLT2i, כל אחת לפי הכללים שלה. רק אחריהן תרופה נוספת, בהתייעצות עם קרדיולוג. NDHP: להפסיק.','החלטה; '+P('70, 222')],
- ['ABPM של 24 שעות בטיפול','ממוצע 130/80 ומעלה: מעל היעד. מתחת לזה: ביעד. ההנחיה לא קובעת יעד ל-24 שעות.','החלטה; '+P(13)],
+ ['ABPM של 24 שעות בטיפול','ממוצע 130/80 ומעלה: מעל היעד. מתחת לזה: ביעד. ההנחיה לא קובעת יעד ל-24 שעות. מגיל 80, בדמנציה וב-CKD ביעד המקל, כשאין ממוצע יום: לפי היעד הביתי של אותו מטופל.','החלטה; '+P(13)],
  ['אחרי לידה, 160/110 ומעלה','הפניה דחופה, כמו בהריון.','החלטה; '+P('245, 249')],
  ['גיל 80 ומעלה עם אובדן תפקודי משמעותי, בטיפול','החלטה פרטנית, בלי הגברה אוטומטית.',P(93)],
  ['BB ודופק','דופק מתחת ל-60: לא להתחיל BB (התווית נגד ב-ESH 2023), גם עם התוויה. HFrEF: 55 ומטה לא; 56-59 בזהירות, מינון נמוך וניטור. מקבל BB עם דופק 55 ומטה: להפחית או להפסיק בהדרגה; ב-HFrEF להפחית ולא להפסיק, עם אק״ג ועדכון קרדיולוג (החלטה). AF עם דופק מתחת ל-60: לא BB ולא NDHP לבקרת קצב. בהריון: לא לבטלול.','ESH 2023; '+P(84)+'; החלטה'],
  ['מעקב אחרי שינוי','מעבדה אחרי 2-3 שבועות, ביקור אחרי 2-4 שבועות, חודשי עד איזון.',P('66, 86')],
  ['מעקב אחרי איזון','2-4 ביקורים בשנה הראשונה, אחר כך 1-2 בשנה. מעבדה שנתית.',P('86-87')],
- ['הערכת סיכון','גבוה אוטומטית: סוכרת, CKD, CVD, HMOD, FH, SCORE2 10% ומעלה, ודרגה 3 (ESH 2023). בשאר המקרים: שיקול קליני. SCORE2/SCORE2-OP ככלי עזר.',P(17)+'; ESC 2024; ESH 2023'],
+ ['הערכת סיכון','גבוה אוטומטית: סוכרת, CKD, CVD, HMOD, FH, SCORE2 10% ומעלה, ודרגה 3 (ESH 2023). בשאר המקרים: שיקול קליני. SCORE2/SCORE2-OP ככלי עזר; ההנחיה הישראלית לא בוחרת מחשבון. אחרי שבץ SCORE2 לא נספר.',P(17)+'; ESC 2024; ESH 2023'],
  ['מינונים','טווחים מטבלה 3. קצה תחתון מגיל 80, בשבריריות, ב-CKD ובשילוב ראשוני.','החלטה; '+P('72-76')],
  ['מחוץ להיקף','ילדים, דיאליזה והשתלה, טיפול באשפוז.','פרקים 12, 14, 19']
 ];
@@ -1896,7 +2020,7 @@ const SAMPLES={
  g3:{mode:'new',age:52,sex:'m',sbp:188,dbp:112,visits:'1',hr:82,k:3.9,na:140,risk:'moderate'},
  preg:{mode:'new',age:31,sex:'f',preg:'pregnant',sbp:148,dbp:96,visits:'2',hr:84}
 };
-const LBL={"s_chest": "כאב בחזה", "s_dysp": "קוצר נשימה", "s_head": "כאב ראש פתאומי וחמור", "s_neuro": "חסר נוירולוגי חדש", "s_conf": "בלבול", "s_vis": "הפרעת ראייה", "s_renal": "רמז לפגיעה כלייתית חריפה", "s_epi": "כאב חזק ברום הבטן", "ckd": "מחלת כליות (CKD)", "dm": "סוכרת", "metsyn": "תסמונת מטבולית", "fh": "היפרכולסטרולמיה משפחתית (FH)", "cad": "מחלה כלילית / תעוקה", "mi": "אוטם בעבר", "lvh": "LVH", "hfref": "HFrEF", "hfpef": "HFpEF", "stroke": "אירוע מוחי / TIA", "af": "פרפור פרוזדורים", "pad": "מחלת כלי דם היקפית", "aorta": "הרחבת אאורטה", "frail": "שבריריות", "dementia": "דמנציה", "oh": "תת ל״ד תנוחתי תסמיני", "asthma": "אסתמה", "gout": "שגדון פעיל בלי טיפול", "angio": "אנגיואדמה בעבר מ-ACEi", "cough": "שיעול מ-ACEi", "ras": "היצרות דו״צ של עורקי הכליה או בכליה יחידה", "retino": "רטינופתיה היפרטנסיבית", "sudden": "הופעה פתאומית או החמרה של יל״ד מאוזן", "t_acei": "ACEi", "t_arb": "ARB", "t_ccb": "CCB (DHP)", "t_thz": "Thiazide / thiazide-like", "t_loop": "משתן לולאה", "t_mra": "MRA", "t_bb": "BB", "t_alpha": "חוסם אלפא", "t_ndhp": "NDHP (ורפמיל / דילטיאזם)", "t_other": "אחר (קלונידין, מרחיב כלי דם)", "r_nsaid": "NSAIDs", "r_ocp": "גלולות עם אסטרוגן", "r_ster": "סטרואידים", "r_decong": "נוגדי גודש / סימפתומימטים", "r_adhd": "תרופות ל-ADHD", "r_snri": "SNRI (ונלפקסין, דולוקסטין)", "r_cni": "ציקלוספורין / טקרולימוס", "r_vegf": "נוגדי VEGF / TKI", "r_epo": "אריתרופויאטין", "r_lic": "ליקוריץ׳", "r_stim": "קוקאין / אמפטמינים", "r_alc": "אלכוהול מוגבר"}, OPT={"preg": [["none", "לא בהריון, לא מניקה, ויש אמצעי מניעה או אין צורך"], ["nocontra", "גיל פוריות, פעילה מינית, בלי אמצעי מניעה"], ["pregnant", "בהריון"], ["postpartum", "אחרי לידה (עד 6 שבועות)"], ["breast", "מניקה"]], "func80": [["indep", "עצמאי (ADL מעל 5/6, הולך, בלי דמנציה)"], ["partial", "אובדן ADL חלקי, נזקק לעזרה יומית"], ["severe", "אובדן תפקודי משמעותי והפרעה קוגניטיבית"]]}, SAMPLE_LBL={"dm": "סוכרת ואלבומינוריה", "g1low": "דרגה 1, סיכון נמוך", "tri": "3 תרופות, לא מאוזן", "old": "גיל 84, אובדן ADL", "g3": "ל״ד חמור 188/112", "preg": "הריון"};
+const LBL={"s_chest": "כאב בחזה", "s_dysp": "קוצר נשימה", "s_head": "כאב ראש פתאומי וחמור", "s_neuro": "חסר נוירולוגי חדש", "s_conf": "בלבול", "s_vis": "הפרעת ראייה", "s_renal": "רמז לפגיעה כלייתית חריפה", "s_epi": "כאב חזק ברום הבטן", "ckd": "מחלת כליות (CKD)", "dm": "סוכרת", "metsyn": "תסמונת מטבולית", "fh": "היפרכולסטרולמיה משפחתית (FH)", "cad": "מחלה כלילית / תעוקה", "mi": "אוטם בעבר", "lvh": "LVH", "hfref": "HFrEF", "hfpef": "HFpEF", "stroke": "אירוע מוחי / TIA", "af": "פרפור פרוזדורים", "pad": "מחלת כלי דם היקפית", "aorta": "הרחבת אאורטה", "frail": "שבריריות", "dementia": "דמנציה", "oh": "תת ל״ד תנוחתי תסמיני", "asthma": "אסתמה", "gout": "שגדון פעיל בלי טיפול", "angio": "אנגיואדמה בעבר מ-ACEi", "cough": "שיעול מ-ACEi", "ras": "היצרות דו״צ של עורקי הכליה או בכליה יחידה", "retino": "רטינופתיה היפרטנסיבית", "sudden": "הופעה פתאומית או החמרה של יל״ד מאוזן", "t_acei": "ACEi", "t_arb": "ARB", "t_ccb": "CCB (DHP)", "t_thz": "Thiazide / thiazide-like", "t_loop": "משתן לולאה", "t_mra": "MRA", "t_bb": "BB", "t_alpha": "חוסם אלפא", "t_ndhp": "NDHP (ורפמיל / דילטיאזם)", "t_other": "אחר (קלונידין, מרחיב כלי דם)", "r_nsaid": "NSAIDs", "r_ocp": "גלולות עם אסטרוגן", "r_ster": "סטרואידים", "r_decong": "נוגדי גודש / סימפתומימטים", "r_adhd": "תרופות ל-ADHD", "r_venla": "ונלפקסין", "r_snri": "SNRI אחר (דולוקסטין)", "r_cni": "ציקלוספורין / טקרולימוס", "r_vegf": "נוגדי VEGF / TKI", "r_epo": "אריתרופויאטין", "r_lic": "ליקוריץ׳", "r_stim": "קוקאין / אמפטמינים", "r_alc": "אלכוהול מוגבר"}, OPT={"preg": [["none", "לא בהריון, לא מניקה, ויש אמצעי מניעה או אין צורך"], ["nocontra", "גיל פוריות, פעילה מינית, בלי אמצעי מניעה"], ["pregnant", "בהריון"], ["postpartum", "אחרי לידה (עד 6 שבועות)"], ["breast", "מניקה"]], "func80": [["indep", "עצמאי (ADL מעל 5/6, הולך, בלי דמנציה)"], ["partial", "אובדן ADL חלקי, נזקק לעזרה יומית"], ["severe", "אובדן תפקודי משמעותי והפרעה קוגניטיבית"]]}, SAMPLE_LBL={"dm": "סוכרת ואלבומינוריה", "g1low": "דרגה 1, סיכון נמוך", "tri": "3 תרופות, לא מאוזן", "old": "גיל 84, אובדן ADL", "g3": "ל״ד חמור 188/112", "preg": "הריון"};
 const ST_CHIPS=['מאוזן','uncontrolled WCH','masked uncontrolled','לא מאוזן','לא מאוזן (מרפאה בלבד)','יעד פרטני','פער בין המרפאה לבית','SBP ביעד, DBP מעט מעל','SBP מתחת ליעד, DBP מעליו'];
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 
@@ -1924,6 +2048,12 @@ const DEEP=[
  ['kdigo24','נקודת פרקטיקה 5.1.1','page',XSRC.kdigo24.url+'#page=139','עמ׳ S255'],
  ['kdigo24','המלצות 3.7.1','page',XSRC.kdigo24.url+'#page=43','עמ׳ S159'],
  ['kdigo24','המלצה 3.8.1','page',XSRC.kdigo24.url+'#page=43','עמ׳ S159'],
+ ['kdigo24','המלצות 3.6.1','page',XSRC.kdigo24.url+'#page=42','עמ׳ S158'],
+ ['kdigo24','נקודת פרקטיקה 3.6.6','page',XSRC.kdigo24.url+'#page=43','עמ׳ S159'],
+ ['isn24','סעיפים 2.3.1.1','page',XSRC.isn24.url+'#page=19','סעיף 2.3.1'],
+ ['isn24','סעיף 2.4.1.1','page',XSRC.isn24.url+'#page=20','סעיף 2.4.1'],
+ ['isn24','סעיף 2.2.1','page',XSRC.isn24.url+'#page=18','סעיף 2.2.1'],
+ ['sal26','','page',XSRC.sal26.url+'#page=44','נספח ב, פריט 39'],
  ['ada27','המלצה 11.13','mark',tf(DURL.ada27,'that has been shown to be effective in clinical'),'המלצה 11.13'],
  ['afp23','','mark',tf(XSRC.afp23.url,'averaged over three or more separate visits'),'Screening and Diagnosis'],
  ['lactmed','','mark',tf(XSRC.lactmed.url,['Hydrochlorothiazide doses of 50 mg daily or less','decrease breastmilk production']),'Summary of Use during Lactation'],
@@ -1933,6 +2063,7 @@ const DEEP=[
 ];
 const deepOf=(id,note)=>DEEP.find(d=>d[0]===id&&note.startsWith(d[1]));
 const deepA=(href,txt,kind,sub)=>'<a class="deep '+kind+'" href="'+esc(href)+'" target="_blank" rel="noopener">'+(kind==='mark'?'<i aria-hidden="true"></i>':'')+'<span>'+esc(txt)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</a>';
+const ltr=t=>/[א-ת]/.test(t)?'':' dir="ltr"';   // v17.3: Hebrew sources read from right to left
 function srcB(t,r){
   const o=parseRef(r);
   if((o.ext.includes('kdigo24')||o.ext.includes('ada27'))&&/finerenone/.test(t)&&(/eGFR|K /.test(t)||/MRA סטרואידלי/.test(t))) o.ext.push('kerendia');
@@ -1947,7 +2078,7 @@ function srcB(t,r){
   o.ext.forEach(id=>{
     const X=XSRC[id]; if(!X) return;
     const notes=XNOTE.filter(n=>n[0]===id&&n[1].test(t)).map(n=>n[2]);
-    h+='<section class="sd-src ext"><h3>'+esc(X.tag)+'</h3><p class="sd-title" dir="ltr">'+esc(X.title)+'</p><p class="sd-cite" dir="ltr">'+esc(X.cite)+'</p>';
+    h+='<section class="sd-src ext"><h3>'+esc(X.tag)+'</h3><p class="sd-title"'+ltr(X.title)+'>'+esc(X.title)+'</p><p class="sd-cite"'+ltr(X.cite)+'>'+esc(X.cite)+'</p>';
     let linked=false;
     notes.forEach(n=>{const d=deepOf(id,n);h+='<div class="sd-note2"><p class="sd-note">'+esc(n)+'</p>'+(d?deepA(d[3],d[2]==='mark'?'פתיחה וסימון במקור':'פתיחת '+d[4]+' ב-PDF',d[2],d[2]==='mark'?d[4]:''):'')+'</div>';if(d){linked=true;if(d[2]==='mark')marks++;}});
     if(!linked) h+='<p class="sd-links">'+lnk(X.url,'פתיחת המקור')+'</p>'+(id==='esh23'?'<p class="sd-hint">בלי סימון: האתר חוסם בדיקה של הטקסט.</p>':'');
@@ -1965,7 +2096,7 @@ const isPP=S=>S.sex==='f'&&!(S.age>55)&&(S.preg==='pregnant'||S.preg==='postpart
 const symList=S=>isPP(S)?SYM_PREG:SYM;
 const GROUPS=[['סוכרת, כליות ומטבולי',['dm','ckd','metsyn','fh']],['לב',['cad','mi','lvh','hfref','hfpef','af']],['מוח וכלי דם',['stroke','pad','aorta','retino']],['גיל ושבריריות',['frail','dementia','oh']],['רגישויות ודגלים',['asthma','gout','angio','cough','ras','sudden']]];
 const DRUGK=TXK;
-const RAISE=['r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
+const RAISE=['r_nsaid','r_ocp','r_ster','r_decong','r_adhd','r_venla','r_snri','r_cni','r_vegf','r_epo','r_lic','r_stim','r_alc'];
 const SHORT={t_ccb:'CCB',t_thz:'thiazide',t_ndhp:'NDHP',t_other:'תרופה אחרת'};
 const PREG_TXT={none:'לא בהריון ולא מניקה',nocontra:'גיל פוריות בלי אמצעי מניעה',pregnant:'בהריון',postpartum:'אחרי לידה',breast:'מניקה'};
 const FUNC_TXT={indep:'עצמאי',partial:'אובדן ADL חלקי',severe:'אובדן תפקודי משמעותי'};
@@ -2071,7 +2202,7 @@ function assumeList(O){
   else if(S.sex==='f'&&!(S.age>55)&&!pregSet(S)) a.push(['preg','לא בהריון, לא מתכננת ולא מניקה']);
   if(S.age>=80&&!funcSet(S)) a.push(['func','תפקוד עצמאי']);
   if(!bgList(S).length&&!S.seen_bg) a.push(['bg','בלי מחלות רקע']);
-  if(!tx&&O.riskUnk&&!O.askRisk&&O.cat&&O.cat.rank>=2&&!isPP(S)&&!(S.age>=80)) a.push(['risk','סיכון נמוך']);
+  if(!tx&&O.riskUnk&&!O.askRisk&&O.cat&&(O.cat.rank>=2||(S.dbp>=80&&S.sbp>=120))&&!S.dementia&&!isPP(S)&&!(S.age>=80)) a.push(['risk','סיכון נמוך']);
   if(tx&&!S.maxdose&&firstLineN(S)===3) a.push(['tx','מינון לא מרבי']);
   if(O.askGw) a.push(['preg','שבוע 20 ומעלה']);
   return a;
@@ -2086,11 +2217,12 @@ function recHTML(){
 }
 
 /* the answer */
-const numLTR=h=>h.replace(/\d+(?:[-\/]\d+)+/g,'<bdi dir="ltr">$&</bdi>');
-const richHTML=t=>hasCombo(t)?comboHTML(esc(t)):nobrHTML(esc(t));
+const numLTR=h=>h.replace(/(?:[A-Za-z]+ )?\d+(?:\.\d+)?(?:[-\/]\d+(?:\.\d+)?)+%?/g,'<bdi dir="ltr">$&</bdi>');
+const numNW=h=>h.replace(/\d+(?:\.\d+)?(?:[-\/]\d+(?:\.\d+)?)+%?/g,'<span class="nw">$&</span>');   // v17.3: a range stays on one line, and the reading order is not touched
+const richHTML=t=>numNW(hasCombo(t)?comboHTML(esc(t)):nobrHTML(esc(t)));
 function itemHTML(i){   // v17.2: the text gets the whole width and the source sits under it
   const k=i.r?srcKey(i):'', c=i.t.indexOf(':'), t=(c>0&&c<=60)?'<b>'+esc(i.t.slice(0,c+1))+'</b>'+esc(i.t.slice(c+1)):esc(i.t);
-  return '<li class="l-'+(i.l||'n')+'"><span class="t">'+t+'</span>'+(k?'<button type="button" class="srcb" data-src="'+k+'" aria-label="מקור: '+esc(i.r)+'">'+esc(i.r)+'</button>':'')+'</li>';
+  return '<li class="l-'+(i.l||'n')+'"><span class="t">'+numNW(t)+'</span>'+(k?'<button type="button" class="srcb" data-src="'+k+'" aria-label="מקור: '+esc(i.r)+'">'+esc(i.r)+'</button>':'')+'</li>';
 }
 const itemsHTML=items=>'<ul class="items">'+items.map(itemHTML).join('')+'</ul>';
 function statusOf(O,S){   // v17.2: one line instead of a line and a row of tags
@@ -2098,15 +2230,16 @@ function statusOf(O,S){   // v17.2: one line instead of a line and a row of tags
   let c=first.c, parts=[first.t||''];
   const pg=pick(/^(הריון|אחרי לידה)$/), st=tx&&ch.find(x=>ST_CHIPS.includes(x.t)), ph=pick(/^(WCH|MH) /), risk=pick(/^סיכון /);
   if(O.cat&&O.cat.hypo) return {t:first.t,c:'crit'};
+  if(O.band80){ parts=['DBP 80-84']; c='acc'; }   // v17.3: "normal BP" would hide why there is a recommendation
   if(pg) parts=[pg.t,'ל״ד '+O.bp];
   else if(O.below&&O.belowTx){ parts=[O.belowTx]; c='warn'; }
   else if(tx){ if(st){ parts=st.t==='מאוזן'?['מאוזן','ל״ד '+O.bp]:[first.t,st.t]; c=st.c; } }
-  else { if(ph) parts.push(ph.t); if(risk&&O.cat&&O.cat.rank>=2) parts.push(risk.t); }
+  else { if(ph) parts.push(ph.t); if(risk&&O.cat&&(O.cat.rank>=2||O.band80)) parts.push(risk.t); }
   return {t:parts.filter(Boolean).map(noDot).join(', '),c};
 }
 function spcHTML(O){   // v17.2: only pills with drugs this patient can take, with their strengths
   const want=new Set(O.pairs||[]); if(!want.size) return '';
-  const rows=SPC.filter(r=>want.has(r[0])); if(!rows.length) return '';
+  const rows=SPC.filter(r=>want.has(r[0])&&!(O.noAml&&/Amlodipine/.test(r[1]))); if(!rows.length) return '';
   const k=srcKey({t:'תכשירים משולבים בכדור אחד: '+rows.map(r=>r[1]).join(', '),r:P(76)});
   return '<details class="spc"><summary>'+(O.triple?'כדורים של שתיים מהשלוש':'כדור משולב')+' ('+rows.length+')</summary>'+(O.triple?'<p class="hint">בדצמבר 2026 אין בישראל כדור של שלוש התרופות: כדור משולב ועוד כדור.</p>':'')+'<ul>'+rows.map(r=>'<li><span class="g" dir="ltr">'+esc(r[1])+'</span><span class="st" dir="ltr">'+esc(r[3])+'</span><span class="b">'+esc(r[2])+'</span></li>').join('')+'</ul><button type="button" class="why" data-src="'+k+'">מקור: עמ׳ 76</button></details>';
 }
@@ -2159,7 +2292,7 @@ function tgtHTML(O){   // v17.2: the target as a small table, not a paragraph
   const kt=(O.target||[]).find(i=>i.l==='key'), src=kt?'<button type="button" class="why" data-src="'+srcKey(kt)+'">מקור</button>':'';
   if(t.t) return '<section class="block"><h2>יעד</h2><p class="tfloor">'+esc(t.t)+'</p>'+src+'</section>';
   const cells=[['במרפאה',t.c,t.c2],['בבית וביום',t.h],['בלילה',t.n]].filter(x=>x[1]);
-  return '<section class="block"><h2>יעד</h2><div class="tcells">'+cells.map(c=>'<div><span>'+c[0]+'</span><b>'+numLTR(esc(c[1]))+'</b>'+(c[2]?'<small>'+numLTR(esc(c[2]))+'</small>':'')+'</div>').join('')+'</div>'+(t.f||t.note?'<p class="tfloor">'+numLTR(esc([t.f?'לא לרדת מתחת ל-'+t.f+'.':'',t.note||''].filter(Boolean).join(' ')))+'</p>':'')+src+'</section>';
+  return '<section class="block"><h2>יעד</h2><div class="tcells">'+cells.map(c=>'<div><span>'+c[0]+'</span><b>'+numLTR(esc(c[1])).replace(/\d+-\d+\/?/g,'<span class="nw">$&</span><wbr>')+'</b>'+(c[2]?'<small>'+numLTR(esc(c[2]))+'</small>':'')+'</div>').join('')+'</div>'+(t.f||t.note?'<p class="tfloor">'+numLTR(esc([t.f?'לא לרדת מתחת ל-'+t.f+'.':'',t.note||''].filter(Boolean).join(' ')))+'</p>':'')+src+'</section>';
 }
 function followHTML(O){
   const F=factsOf(O); if(!F.length) return '';
@@ -2174,12 +2307,13 @@ function alsoHTML(O){   // v17.2: kidney and heart protection, beside the BP dru
   if(!O.also||!O.also.length) return '';
   return '<section class="block"><h2>לשקול גם</h2><ul class="ticks">'+O.also.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><button type="button" class="more-l" data-open="plan">פירוט, תנאים ומקורות</button></section>';
 }
-function drugsHTML(keys,lowEnd){
+function drugsHTML(keys,lowEnd,noAml){   // noAml (v17.3): the patient takes venlafaxine
   const seen=new Set(); let h='';
   (keys||[]).forEach(k=>{
     if(seen.has(k)||k==='spc')return; seen.add(k);
     const D=DRUGS[k]; if(!D) return;
-    h+='<div class="dg"><h3>'+esc(D.label)+'</h3>'+D.items.map(r=>'<div class="row"><span class="gn">'+esc(r[0])+'</span><span class="he">'+esc(r[1])+'</span><span class="br">'+esc(r[2])+'</span><span class="mg">טבליות '+esc(r[3])+' מ״ג, טווח '+esc(r[4])+' מ״ג ליום, '+esc(r[5])+(r[5]==='1'?' פעם ביום':r[5]==='2'?' פעמיים ביום':' פעמים ביום')+'</span></div>').join('')+
+    const rows=D.items.filter(r=>!(noAml&&/amlodipine$/i.test(r[0]))), cut=rows.length<D.items.length;
+    h+='<div class="dg"><h3>'+esc(D.label)+'</h3>'+(cut?'<p class="note"><b>לא אמלודיפין ולא לבאמלודיפין: מקבל ונלפקסין (עמ׳ 178).</b></p>':'')+rows.map(r=>'<div class="row"><span class="gn">'+esc(r[0])+'</span><span class="he">'+esc(r[1])+'</span><span class="br">'+esc(r[2])+'</span><span class="mg">טבליות '+esc(r[3])+' מ״ג, טווח '+esc(r[4])+' מ״ג ליום, '+esc(r[5])+(r[5]==='1'?' פעם ביום':r[5]==='2'?' פעמיים ביום':' פעמים ביום')+'</span></div>').join('')+
       '<p class="note">'+esc(D.note)+(lowEnd?' <span class="low">להתחיל בקצה התחתון של הטווח.</span>':'')+'</p><button type="button" class="why" data-src="'+srcKey({t:D.label+': '+D.note,r:P(D.ref)})+'">מקור: '+esc(P(D.ref))+'</button></div>';
   });
   return h?h+'<p class="hint">† לא רשום במאגר התרופות, יבוא בתקנה 29ג. טווחים מטבלה 3; ההנחיה לא נותנת מינון התחלה.</p>':'';
@@ -2225,7 +2359,7 @@ function detailsHTML(O,S){
   const lowEnd=S.age>=80||S.frail||S.dementia||(S.egfr!=null&&S.egfr<60)||S.ckd||(O.plan||[]).some(i=>/שתי תרופות/.test(i.t));
   let h='<section class="block all"><h2>הכול, עם מקורות</h2>';
   SECS.forEach(x=>{
-    const k=x[0], items=O[k]||[], dr=k==='plan'?drugsHTML(O.drugs,lowEnd):'';
+    const k=x[0], items=O[k]||[], dr=k==='plan'?drugsHTML(O.drugs,lowEnd,O.noAml):'';
     if(!items.length&&!dr) return;
     h+='<details id="sec-'+k+'"><summary>'+esc(x[1])+' <span class="n">'+items.length+'</span></summary>'+(items.length?itemsHTML(items):'')+dr+'</details>';
   });
@@ -2451,7 +2585,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeLa
 const RD=$('rules');
 function rulesHTML(){
   const bib=[['ההנחיה הישראלית 2026',GL.name+'. '+GL.ed,GL.pdf,'ספר ההנחיות (PDF)']]
-    .concat(['esh23','esc24','kdigo24','ada27','afp23','lactmed','kerendia','ramipril'].map(id=>{const X=XSRC[id];return X?[X.tag,X.title+'. '+X.cite,X.url,'פתיחה']:null;}).filter(Boolean));
+    .concat(['isn24','sal26','esh23','esc24','kdigo24','ada27','nice136','nice201','sign147','afp23','bmj13','lactmed','kerendia','ramipril'].map(id=>{const X=XSRC[id];return X?[X.tag,X.title+'. '+X.cite,X.url,'פתיחה']:null;}).filter(Boolean));
   return '<p class="rules-sub">ההחלטות שאושרו בבניית הכלי. כשההנחיה סותרת את עצמה, כתוב מה נבחר ולמה.</p>'
     +'<h3 class="rules-h3">הכללים שהכלי מפעיל</h3>'
     +RULES.map((r,n)=>'<div class="rule"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p><button type="button" class="srcb" data-rsrc="'+n+'" aria-label="מקור: '+esc(r[2])+'">'+esc(r[2])+'</button></div>').join('')
