@@ -197,6 +197,15 @@ button.fld:hover{border-color:var(--rule2)}
 .tree ol li.hit{background:var(--warn);color:var(--sheet);font-weight:700}
 .tr-sick{margin:12px 0 0;font-size:16px;line-height:1.5}
 .ladder-cap{margin:0;font-size:16px}
+.tabs{margin-top:26px;scroll-margin-top:60px}
+.tablist{position:sticky;top:calc(env(safe-area-inset-top,0px) + 59px);z-index:10;display:flex;gap:4px;margin:0 -4px;padding:4px;border-radius:14px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+.tab{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border:0;border-radius:10px;background:none;color:var(--ink2);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--pen);color:var(--on-pen)}
+.tab>span{position:relative;display:inline-block}
+.tab .mk{position:absolute;inset-inline-end:-14px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--crit)}
+.tab[aria-selected="true"] .mk{background:var(--on-pen)}
+.pan>.block:first-child{margin-top:20px}
+.all details{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 118px)}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{position:relative;padding:0 26px 16px 0}
 .tl li::before{content:"";position:absolute;right:5px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--sheet);border:2.5px solid var(--pen)}
@@ -535,7 +544,7 @@ bdi[dir=ltr]:not(.combo){white-space:nowrap}
   <section id="answer" class="answer" aria-label="ההמלצה"></section>
 </main>
 <div id="bar2" class="bar2" hidden><button type="button" id="go" class="go"><span class="go-t"><span class="go-s" id="go-s"></span><span class="go-h" id="go-h"></span></span><span class="go-cta" aria-hidden="true">להמלצה <i>↓</i></span></button><button type="button" id="copy" class="btn">העתקה לרשומה</button></div>
-<footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל: אבחנה, טיפול ואיזון״, מהדורה שנייה (2026). מספרי העמודים לפי ספר ההנחיות. המקרה נשמר רק בדפדפן הזה, ונמחק אחרי 20 דקות בלי שימוש. גרסה 17.4, דצמבר 2026. <a href="https://0101-wq.github.io/Htn/v16/" target="_blank" rel="noopener">הגרסה הקודמת (16.1)</a></footer>
+<footer class="disc">כלי עזר בלבד, לא תחליף לשיקול דעת קליני. מבוסס על ״יתר לחץ דם בישראל: אבחנה, טיפול ואיזון״, מהדורה שנייה (2026). מספרי העמודים לפי ספר ההנחיות. המקרה נשמר רק בדפדפן הזה, ונמחק אחרי 20 דקות בלי שימוש. גרסה 17.5, דצמבר 2026. <a href="https://0101-wq.github.io/Htn/v16/" target="_blank" rel="noopener">הגרסה הקודמת (16.1)</a></footer>
 <dialog id="ed" class="sheet" aria-labelledby="ed-h"><div class="sh-head"><h2 id="ed-h"></h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="ed-body" class="sh-body"></div></dialog>
 <dialog id="src" class="sheet" aria-labelledby="src-h"><div class="sh-head"><h2 id="src-h">מקור</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="src-body" class="sh-body src-body"></div></dialog>
 <dialog id="rules" class="sheet" aria-labelledby="rules-h"><div class="sh-head"><h2 id="rules-h">כללים ומקורות</h2><button type="button" class="x" data-close aria-label="סגירה">×</button></div><div id="rules-body" class="sh-body"></div></dialog>
@@ -2353,7 +2362,8 @@ function moreHTML(O){
   const cs=bgList(S), labs=LABS.filter(x=>S[x[1]]!=null), ab=ab3.filter(x=>has(S[x[1]],S[x[2]])), rs=RAISE.filter(k=>S[k]).map(k=>LBL[k]), sy=symList(S).filter(k=>S[k]).map(k=>LBL[k]);
   const rk=RISK_TXT[S.risk], bgs=cs.length?cs.join(', '):S.seen_bg?'אין':rk?'':'לא סומן';
   it.push(['bg','רקע וסיכון',[bgs,cs.length&&O&&O.auto&&O.auto.length?'':rk].filter(Boolean).join(', '),cs.length||rk?'has':!S.seen_bg&&live?'nudge':'']);
-  it.push(['labs','מעבדה',labs.length?labs.map(x=>x[0]+' '+S[x[1]]).join(', '):'לא הוזן',labs.length?'has':'']);
+  const crs=S.mode==='treated'&&(S.t_acei||S.t_arb)&&S.cr0>0&&S.cr1>0?['Cr '+S.cr0+'→'+S.cr1]:[], lb=crs.concat(labs.map(x=>x[0]+' '+S[x[1]]));
+  it.push(['labs','מעבדה',lb.length?lb.join(', '):'לא הוזן',lb.length?'has':'']);
   if(S.mode!=='treated') it.push(['home','ל״ד בבית',has(S.hs,S.hd)?S.hs+'/'+S.hd:'לא הוזן',has(S.hs,S.hd)?'has':'']);
   it.push(['abpm','הולטר ל״ד',ab.length?ab.map(x=>x[0]+' '+S[x[1]]+'/'+S[x[2]]).join(', '):'לא הוזן',ab.length?'has':'']);
   it.push(['raise','תרופות שמעלות ל״ד',rs.length?rs.join(', '):S.seen_raise?'אין':'לא סומן',rs.length?'has':'']);
@@ -2578,8 +2588,27 @@ function answerHTML(O,S){
   if(H.src) h+='<button type="button" class="why" data-src="'+H.src+'">למה? מקור</button>';
   h+='</section>';
   if(rest.length) h+='<section class="block"><h2>לשים לב</h2><ul class="items notes">'+rest.map(itemHTML).join('')+'</ul></section>';
-  h+=(O.ladder?ladderHTML(O,S):'')+alsoHTML(O)+tgtHTML(O)+testsHTML(O)+followHTML(O)+rasCheckHTML(O,S)+recHTML()+'<section class="block"><h2>מפת לחץ הדם</h2>'+mapHTML(O,S)+'</section>'+detailsHTML(O,S);
-  return h;
+  return h+tabsHTML({
+    plan:alsoHTML(O)+tgtHTML(O)+testsHTML(O)+followHTML(O)+recHTML(),
+    charts:rasCheckHTML(O,S)+(O.ladder?ladderHTML(O,S):'')+'<section class="block"><h2>מפת לחץ הדם</h2>'+mapHTML(O,S)+'</section>',
+    src:detailsHTML(O,S)},rasAlert(O,S));
+}
+/* v17.5: three tabs under the recommendation. The case, the warnings, the headline and the copy button are never inside a tab */
+const TABS=[['plan','תוכנית'],['charts','גרפים'],['src','מקורות']];
+let TAB='plan';
+function rasAlert(O,S){   // something out of range in the check after an ACEi/ARB: a mark on the charts tab
+  const C=O.cr||{}; return !!C.on&&!S.ras&&!(S.preg==='pregnant'||S.preg==='nocontra')&&(!!C.up||!!C.bad||(S.k!=null&&S.k>5));
+}
+function tabsHTML(p,mark){
+  return '<div class="tabs" id="tabs"><div class="tablist" role="tablist" aria-label="פירוט ההמלצה">'+TABS.map(t=>'<button type="button" role="tab" class="tab" id="tab-'+t[0]+'" data-tab="'+t[0]+'" aria-controls="pan-'+t[0]+'" aria-selected="'+(t[0]===TAB)+'" tabindex="'+(t[0]===TAB?0:-1)+'"><span>'+t[1]+(mark&&t[0]==='charts'?'<i class="mk" aria-hidden="true"></i><span class="vh">, יש ערך חריג</span>':'')+'</span></button>').join('')+'</div>'
+    +TABS.map(t=>'<div class="pan" role="tabpanel" id="pan-'+t[0]+'" aria-labelledby="tab-'+t[0]+'"'+(t[0]===TAB?'':' hidden')+'>'+p[t[0]]+'</div>').join('')+'</div>';
+}
+function tabGo(k,stay){
+  TAB=k; const w=$('tabs'); if(!w) return;
+  w.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
+  w.querySelectorAll('.pan').forEach(q=>{q.hidden=q.id!=='pan-'+k;});
+  if(!stay&&w.getBoundingClientRect().top<60) w.scrollIntoView({block:'start'});   // switched from deep inside a long tab: back to its start
+  goSync();
 }
 function detailsHTML(O,S){
   const lowEnd=S.age>=80||S.frail||S.dementia||(S.egfr!=null&&S.egfr<60)||S.ckd||(O.plan||[]).some(i=>/שתי תרופות/.test(i.t));
@@ -2686,7 +2715,7 @@ const EDITORS={
   abpm:{t:'הולטר ל״ד (ABPM)',open(){const i=Math.max(0,ABP.findIndex(x=>!has(ST[x[1]],ST[x[2]])));kpOpen('bp',[ABP[i][1],ABP[i][2]],has(ST[ABP[i][1]],ST[ABP[i][2]])?ST[ABP[i][1]]+'/'+ST[ABP[i][2]]:'');KP.seq=1;KP.i=i;return abTabs()+kpHTML()+'<p class="hint">מקלידים ברצף, הלוכסן נוסף לבד. אחרי כל ערך עוברים לתקופה הבאה.</p>';},after:kpShow},
   tx:{t:'טיפול נוכחי',open(){return chips(DRUGK)+'<div id="tx-mon" hidden>'+nums([['months','חודשים על המשלב הנוכחי']])+'</div><p class="grp">מינון</p>'+opts('maxdose',[['no','לא במינון מרבי נסבל'],['yes','במינון מרבי נסבל']],'seg')+'<p class="grp">היענות</p>'+opts('adh',[['unsure','לא נבדקה'],['ok','טובה'],['poor','חלקית או ירודה']],'seg')+'<div class="kp-foot sh-foot"><button type="button" class="btn" data-seen>סיום</button></div>';},sync(){pressed();pressedSet();const m=$('tx-mon');if(m)m.hidden=firstLineN(ST)!==3;}},
   bg:{t:'מחלות רקע וסיכון',open(){return '<input type="search" class="csearch" id="cond-q" placeholder="חיפוש מצב רפואי, למשל סוכרת" aria-label="חיפוש מצב רפואי" autocomplete="off" enterkeyhint="search"><div id="cond-res" class="chips cres" hidden></div>'+GROUPS.map(g=>'<p class="grp">'+g[0]+'</p>'+chips(g[1])).join('')+'<p class="grp">סיכון קרדיווסקולרי (כשאין מצב שקובע סיכון גבוה)</p>'+'<div id="risk-pick">'+opts('risk',[['low','נמוך'],['moderate','בינוני'],['high','גבוה']],'seg')+'</div>'+'<p class="hint" id="autorisk"></p>';},sync(){pressed();pressedSet();const a=CUR&&CUR.O.auto||[];const e=$('autorisk');if(e)e.textContent=a.length?'הסיכון נקבע כגבוה בגלל: '+a.join(', ')+'.':'';}},
-  labs:{t:'מעבדה',open(){return nums([['egfr','eGFR'],['acr','ACR (מ״ג/ג׳)'],['k','K'],['na','Na'],['score2','SCORE2 (%)']]);}},
+  labs:{t:'מעבדה',open(){return nums([['egfr','eGFR'],['acr','ACR (מ״ג/ג׳)'],['k','K'],['na','Na'],['score2','SCORE2 (%)']].concat(ST.mode==='treated'&&(ST.t_acei||ST.t_arb)?[['cr0','קריאטינין לפני ACEi/ARB'],['cr1','קריאטינין אחרי']]:[]));}},
   cr:{t:'בדיקות אחרי ACEi/ARB',open(){return nums([['cr0','קריאטינין לפני'],['cr1','קריאטינין אחרי'],['k','K']])+'<p class="hint">שני ערכי הקריאטינין באותן יחידות. לפני: הערך האחרון לפני ההתחלה או שינוי המינון.</p>'+SH_DONE;}},   // v17.4
   raise:{t:'תרופות וחומרים שמעלים ל״ד',open(){return chips(RAISE);},sync:pressed},
   sym:{t:'תסמין חריף',open(){return chips(symList(ST))+'<p class="hint">תסמין חריף נספר בכל ל״ד ומוביל להערכה דחופה (עמ׳ 183-184).</p>';},sync:pressed},
@@ -2798,7 +2827,7 @@ function loadHash(){
   const OKV={sex:['m','f'],preg:['none','nocontra','pregnant','postpartum','breast'],gw:['lt20','ge20'],func80:['indep','partial','severe'],visits:['1','2'],risk:['low','moderate','high'],maxdose:['no','yes'],adh:['unsure','ok','poor']};   // v17.1
   SEL.forEach(k=>{const v=p.get(k);if(v!=null&&(!OKV[k]||OKV[k].includes(v)))S[k]=v;});
   Object.keys(UIDEF).forEach(k=>{if(p.get(k)==='1')S[k]=true;});
-  ST=S; return true;
+  ST=S; TAB='plan'; return true;
 }
 addEventListener('hashchange',()=>{if(loadHash())render();});
 /* light or dark, chosen here instead of the phone's setting */
@@ -2884,8 +2913,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.rep!==undefined){ST.rep=!ST.rep;render();return;}
   if(b.dataset.undo!==undefined){if(UNDO){ST=UNDO;UNDO=null;$('toast').hidden=true;render();}return;}
   if(b.dataset.as){goField(b.dataset.as);return;}
-  if(b.dataset.open){const d=$('sec-'+b.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:smooth(),block:'start'});}return;}
-  if(b.dataset.sample){ST=Object.assign(blank(),SAMPLES[b.dataset.sample],{seen_bg:true,seen_raise:true,seen_sym:true,seen_preg:true,seen_func:true});render();window.scrollTo({top:0});return;}   // a sample is a whole case
+  if(b.dataset.tab){tabGo(b.dataset.tab);return;}   // v17.5
+  if(b.dataset.open){const d=$('sec-'+b.dataset.open);if(d){tabGo('src',true);d.open=true;d.scrollIntoView({behavior:smooth(),block:'start'});}return;}
+  if(b.dataset.sample){TAB='plan';ST=Object.assign(blank(),SAMPLES[b.dataset.sample],{seen_bg:true,seen_raise:true,seen_sym:true,seen_preg:true,seen_func:true});render();window.scrollTo({top:0});return;}   // a sample is a whole case
   if(b.dataset.rung!==undefined){const w=b.closest('section');w.querySelectorAll('.stair').forEach(q=>q.setAttribute('aria-pressed',String(q===b)));w.querySelectorAll('.rung-p').forEach(q=>{q.hidden=q.id!=='rung-'+b.dataset.rung;});return;}   // v17.4
   if(b.dataset.src){openSource(b.dataset.src);return;}
   if(b.dataset.abi!==undefined){abGo(+b.dataset.abi);return;}
@@ -2899,7 +2929,7 @@ document.addEventListener('click',e=>{
   if(k) {openEd(k);return;}
   if(b.id==='copy'||b.dataset.copy!==undefined){copyText(noteText());return;}
   if(b.id==='go'){$('answer').scrollIntoView({behavior:smooth(),block:'start'});return;}
-  if(b.id==='clear'){const old=JSON.stringify(ST)===JSON.stringify(blank())?null:ST;ST=blank();if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}render();window.scrollTo({top:0});if(old)toast('המקרה נוקה',old);return;}
+  if(b.id==='clear'){TAB='plan';const old=JSON.stringify(ST)===JSON.stringify(blank())?null:ST;ST=blank();if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}render();window.scrollTo({top:0});if(old)toast('המקרה נוקה',old);return;}
   if(b.id==='share-btn'){menuOpen(MENU.hidden);return;}
   if(b.dataset.rsrc!==undefined){openRuleSource(+b.dataset.rsrc);return;}
   if(b.closest('#share-menu')&&b.id) menuAct(b.id);
@@ -2918,6 +2948,11 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='/'&&KP.type==='bp'){kpKey('/');e.preventDefault();}
   else if(e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return;kpCommit();closeEd();e.preventDefault();}   // v17.2: Enter on a focused key presses that key
 });
+document.addEventListener('keydown',e=>{   // v17.5: arrow keys, Home and End move between the tabs
+  if(!e.target.matches||!e.target.matches('[role=tab]')||!/^(Arrow(Left|Right)|Home|End)$/.test(e.key)) return;
+  const i=TABS.findIndex(t=>t[0]===e.target.dataset.tab), n=e.key==='Home'?0:e.key==='End'?TABS.length-1:(i+(e.key==='ArrowLeft'?1:TABS.length-1))%TABS.length;
+  e.preventDefault(); tabGo(TABS[n][0]); $('tab-'+TABS[n][0]).focus({preventScroll:true});
+});
 document.addEventListener('keydown',e=>{   // v17.2: arrow keys move inside a choice
   if(!/^Arrow/.test(e.key)||!e.target.matches||!e.target.matches('[role=radio]')) return;
   const g=[...e.target.closest('[role=radiogroup]').querySelectorAll('[role=radio]')], i=g.indexOf(e.target), n=g[(i+(e.key==='ArrowLeft'||e.key==='ArrowDown'?1:g.length-1))%g.length];
@@ -2929,7 +2964,7 @@ render();
 function expireCheck(){
   if(Date.now()-LAST<TTL) return false;
   if(JSON.stringify(ST)===JSON.stringify(blank())) return false;
-  ST=blank(); if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}
+  TAB='plan'; ST=blank(); if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}
   if(ED.open) closeEd();
   render(); window.scrollTo({top:0}); toast('המקרה נמחק אחרי 20 דקות בלי שימוש'); return true;
 }
